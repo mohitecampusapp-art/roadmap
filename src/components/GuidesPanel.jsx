@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { guides, topicGuides } from '../data/deep/index.js';
 import Md from '../lib/Md.jsx';
+import ReadingControls from './ReadingControls.jsx';
 
 export const dpKey = (id, i) => `dp-${id}-${i}`;
 
@@ -68,6 +69,8 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
           </div>
           <button type="button" className="x" onClick={onClose} aria-label="Band karo">✕</button>
         </div>
+
+        <ReadingControls />
 
         {!g && (
           <div className="glist">

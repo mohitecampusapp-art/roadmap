@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTrackState } from '../hooks/useTrackState.js';
 import { computeStats } from '../lib/game.js';
 import Phase from './Phase.jsx';
+import ReadingControls from './ReadingControls.jsx';
 import Toast from './Toast.jsx';
 
 const hay = (t) =>
@@ -121,6 +122,7 @@ export default function TrackView({ track }) {
       </div>
 
       <div className="toolbar">
+        <ReadingControls />
         <input
           type="search"
           placeholder="🔍 Topic, notes ya Q&A mein dhundo..."
