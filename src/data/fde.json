@@ -1,0 +1,2602 @@
+[
+ {
+  "n": 0,
+  "col": "var(--c0)",
+  "title": "Foundation",
+  "weeks": "Week 1-2",
+  "goal": "Setup aur basics clear.",
+  "tasks": [
+   {
+    "t": "Git + GitHub account, roz commit",
+    "d": "Git tumhare code ka poora history track karta hai (kisne, kab, kya badla). GitHub us repo ko online rakhta hai taaki backup ho aur doosre dekh sakein.",
+    "k": [
+     "Git local tool hai, GitHub ek website hai. Dono alag cheezein hain.",
+     "Flow: edit karo, git add (stage), git commit (snapshot), git push (online bhejo).",
+     "Branch = alag line of work, taaki main code na bigde. Merge/PR se wapas jodte hain.",
+     "Commit message chhota aur clear likho: kya badla aur kyun."
+    ],
+    "c": "git add . && git commit -m 'add csv cleaner' && git push",
+    "q": [
+     "Git aur GitHub mein kya fark hai?",
+     "Git version control tool hai jo laptop par chalta hai. GitHub us par bana hosting aur collaboration platform hai jahan repo online rakhte hain aur pull request se review hota hai."
+    ],
+    "x": "Git har commit ko ek snapshot ki tarah save karta hai, jisme parent commit ka link hota hai, isliye poori history ek chain ban jaati hai. Staging area (add) wo jagah hai jahan tum decide karte ho ki agle commit mein kya jayega. Remote (origin) sirf ek online copy hai; push aur pull se dono sync hote hain. Galti se commit kiya secret (password) history mein hamesha rehta hai, isliye .gitignore pehle bana lo.",
+    "cp": [
+     "Naya repo banao, 3 commits karo aur git log --oneline dikhao",
+     "Ek branch banao, usme change karo aur main mein merge karo",
+     "Ek galat commit ko git revert se undo karo"
+    ],
+    "q2": [
+     "git pull aur git fetch mein fark?",
+     "fetch sirf remote ka naya data laata hai, tumhari files nahi badalta. pull = fetch + merge, yaani files bhi update karta hai."
+    ],
+    "n": [
+     "## Git kya hai",
+     "Git ek version control system hai: tumhare project ki har saved state (commit) ko yaad rakhta hai. Galti ho to purani state par ja sakte ho, aur kai log ek hi code par bina ek dusre ka kaam toote kaam kar sakte hain.",
+     "## 3 jagah jahan code rehta hai",
+     "- **Working directory:** tumhari files jaisi abhi hain.",
+     "- **Staging area:** `git add` se jo files agle commit ke liye chuni.",
+     "- **Repository:** `git commit` ke baad ka permanent history.",
+     "- **Remote (GitHub):** online copy, `git push` aur `git pull` se sync.",
+     "## Roz ka flow",
+     "$ git status && git add . && git commit -m 'msg' && git push",
+     "- Pehle `git status` se dekho kya badla.",
+     "- Branch banane ke liye `git switch -c naam`, wapas jaane ke liye `git switch main`.",
+     "- Dusre ka kaam laane ke liye `git pull`.",
+     "## Galtiyan jo log karte hain",
+     "- Ek hi commit mein 10 alag kaam daal dena. Chhote, ek-kaam wale commits rakho.",
+     "- Password ya API key commit kar dena. History se hatana mushkil hai, pehle `.gitignore` banao.",
+     "- Main branch par seedha kaam karna. Feature ke liye branch banao.",
+     "> Yaad rakho: **add = chuno, commit = save, push = upload.**"
+    ],
+    "f": [
+     "## Git andar se kaise kaam karta hai",
+     "Git files ka diff nahi, har commit par poore project ka **snapshot** (content ke hash ke saath) save karta hai. Har commit ka ek unique ID (SHA hash, jaise `a1b2c3d`) hota hai aur wo apne parent commit ko point karta hai. Isi se history ek chain (graph) ban jaati hai.",
+     "- **Branch** sirf ek naam hai jo kisi commit ko point karta hai. Branch banana bahut sasta hai, kyunki koi file copy nahi hoti.",
+     "- **HEAD** batata hai ki tum abhi kaun si branch/commit par ho.",
+     "- **Remote** (origin) doosre computer par wahi repo. `push` apni commits bhejta hai, `fetch` doosron ki laata hai, `pull` = fetch + merge.",
+     "## Step by step: pehla project",
+     "- 1) Folder banao aur andar jao. 2) `git init` karo. 3) File banao. 4) `git status` dekho: file 'untracked' dikhegi. 5) `git add file`. 6) `git commit -m 'first commit'`. 7) GitHub par khaali repo banao. 8) `git remote add origin URL`. 9) `git push -u origin main`.",
+     "$ git init && git add . && git commit -m 'first commit' && git remote add origin URL && git push -u origin main",
+     "## Branch aur merge ka poora flow",
+     "- `git switch -c feature/login` naya branch. Kaam karo, commits karo. `git push -u origin feature/login`. GitHub par Pull Request kholo. Review ke baad merge. Local mein `git switch main && git pull` aur branch delete `git branch -d feature/login`.",
+     "- **Fast-forward merge:** main aage nahi badha tha, to sirf pointer aage. **Merge commit:** dono taraf kaam hua to ek naya commit jo dono ko jode.",
+     "## Merge conflict kaise sulajhaein",
+     "- File kholo, `<<<<<<< HEAD` se `=======` tak tumhara version, uske baad `>>>>>>> branch` tak dusra. Sahi final text rakho, markers hatao, `git add file`, `git commit`.",
+     "## .gitignore",
+     "- Jo files commit nahi karni (venv, node_modules, .env, __pycache__, *.log) unke patterns `.gitignore` mein. Ye commit se pehle banao. Jo file pehle hi track ho gayi use `git rm --cached file` se hatao.",
+     "## Undo ke tareeke (kab kaun sa)",
+     "- Commit nahi kiya, file badli: `git restore file`. - Staged hata do: `git restore --staged file`. - Last commit ka message badlo: `git commit --amend`. - Push ho chuka commit undo: `git revert HASH` (safe). - Local history peeche: `git reset --hard HASH` (khatarnak, push ke baad mat karo).",
+     "## Aise sawaal poochte hain",
+     "- 'Git aur GitHub mein fark?' 'Rebase vs merge?' 'Merge conflict kaise sulajhaya?' 'Galti se secret commit ho gaya to?' (jawab: secret turant rotate karo, history se hatane se pehle maan lo wo leak ho chuka hai).",
+     "## Errors aur fix",
+     "- `fatal: not a git repository` -> galat folder mein ho ya `git init` nahi kiya. - `rejected (non-fast-forward)` -> pehle `git pull`, phir push. - `Permission denied (publickey)` -> SSH key GitHub par add nahi, ya HTTPS URL use karo.",
+     "## Mini exercise",
+     "- Ek repo banao, 3 commits, ek branch, jaan bujhke conflict banao aur sulajhao, ek commit `revert` karo. Phir `git log --oneline --graph` dekho."
+    ]
+   },
+   {
+    "t": "VS Code aur terminal comfortable",
+    "d": "VS Code code likhne ka editor hai. Terminal text commands se computer chalane ki jagah hai, jo servers par ekmaatra raasta hota hai.",
+    "k": [
+     "cd = folder badlo, ls/dir = files dekho, mkdir = folder banao.",
+     "Ctrl+P file dhundho, Ctrl+Shift+P command palette, Ctrl+` terminal kholo.",
+     "Extensions: Python, GitLens, Prettier jaise useful hain.",
+     "Terminal mein Tab se autocomplete aur Up arrow se purani command milti hai."
+    ],
+    "c": "cd projects && mkdir fde-practice && cd fde-practice",
+    "q": [
+     "Terminal GUI se behtar kyun hai?",
+     "Terminal se kaam script aur automate ho sakta hai, remote server par sirf wahi milta hai, aur commands tez aur repeat karne layak hoti hain."
+    ],
+    "x": "Terminal ek shell chalata hai (bash, PowerShell) jo tumhari command padhke program chalata hai. Har command ke options hote hain (flags), jaise ls -l. Current working directory yaad rakhna zaroori hai, kyunki relative paths wahin se chalte hain.",
+    "cp": [
+     "Terminal se naya folder banao, usme file banao aur wapas home par aao",
+     "VS Code mein ek project folder kholo aur terminal usi folder mein chalao",
+     "Ek keyboard shortcut se pure project mein ek word search karo"
+    ],
+    "q2": [
+     "Absolute aur relative path mein fark?",
+     "Absolute path root se shuru hota hai (C:/Users/...), kahin se bhi kaam karta hai. Relative path current folder se shuru hota hai, isliye folder badalne par toot sakta hai."
+    ],
+    "n": [
+     "## Terminal kyun zaroori hai",
+     "Server, cloud aur CI par GUI nahi hota. Wahan sab kaam commands se hota hai. Jo terminal mein tez hai wo FDE ke roz ke kaam mein tez hai.",
+     "## Sabse zaroori commands",
+     "- `pwd` abhi kahan ho, `ls` (ya `dir`) kya hai yahan, `cd folder` andar jao, `cd ..` ek level upar.",
+     "- `mkdir naam` folder banao, `rm file` hatao (wapas nahi aata, dhyan se).",
+     "- `cat file` file padho, `code .` is folder ko VS Code mein kholo.",
+     "- Tab dabao = naam autocomplete, Up arrow = pichli command, Ctrl+C = chalti command rokna.",
+     "## VS Code shortcuts jo time bachate hain",
+     "- `Ctrl+P` file dhundho, `Ctrl+Shift+P` kisi bhi command ka search, `Ctrl+Backtick` terminal toggle.",
+     "- `Ctrl+D` same word ke saare occurrences select, `Alt+Up/Down` line move.",
+     "## Galtiyan",
+     "- Galat folder mein command chalana. Pehle `pwd` dekho.",
+     "- Space wale folder ka naam bina quotes ke likhna. Hamesha `\"quotes\"` mein likho.",
+     "> Practice: ek din sirf terminal se kaam karo, mouse kam use karo."
+    ],
+    "f": [
+     "## Terminal kya hai aur shell kya hai",
+     "Terminal sirf ek window hai. Asli kaam **shell** karta hai (bash, zsh, PowerShell) jo tumhari likhi command ko padhta aur program chalata hai. Windows par PowerShell ya Git Bash, Mac/Linux par bash/zsh.",
+     "## Paths samjho",
+     "- **Absolute path:** root se shuru (`C:/Users/Raj/project` ya `/home/raj/project`). **Relative path:** abhi ke folder se (`./data/a.csv`, `../other`). `.` = abhi ka folder, `..` = ek upar, `~` = home.",
+     "- Windows mein `\\` aur Linux/Mac mein `/`. Git Bash aur Python dono mein `/` chal jaata hai.",
+     "## Command ka structure",
+     "- `command -flags arguments`. Jaise `ls -la folder`. `-l` long format, `-a` hidden files. Help: `command --help` ya `man command`.",
+     "## Roz ke commands (detail)",
+     "- Navigation: `pwd`, `ls`, `cd`. - Files: `touch f` (khaali file), `cp a b`, `mv a b` (rename/move), `rm f`, `rm -r folder` (folder ke saath, wapas nahi aata). - Dekhna: `cat`, `head`, `tail`. - Khojna: `grep text file`, `find . -name x`. - Info: `whoami`, `date`, `echo $PATH`.",
+     "## Environment variables aur PATH",
+     "- Environment variable = naam wali value jo programs padh sakte hain (`API_KEY`). `PATH` ek list hai folders ki jahan shell programs dhundhta hai. 'command not found' ka matlab aksar program PATH mein nahi.",
+     "$ export API_KEY=abc123   (PowerShell: $env:API_KEY='abc123')",
+     "## Redirect aur pipe",
+     "- `>` output file mein (overwrite), `>>` jodna, `|` output doosre command ko, `2>` errors alag file mein. `command > out.txt 2>&1` dono.",
+     "## VS Code ka acchha use",
+     "- `code .` folder kholta hai. Extensions: Python, Pylance, GitLens, Prettier/Ruff. Debugger: breakpoint (line ke left click), F5 chalao, F10 step over, F11 step into. Multi-cursor `Alt+Click`. Settings: format on save.",
+     "## Aise sawaal poochte hain",
+     "- 'Ek bade log file mein sabse zyada aane wala error kaise dhundhoge?' -> `grep ERROR app.log | sort | uniq -c | sort -rn | head`.",
+     "## Errors aur fix",
+     "- 'command not found' -> install nahi ya PATH mein nahi. - 'Permission denied' -> permissions (`chmod`) ya admin chahiye. - Space wale naam: `\"quotes\"` mein likho.",
+     "## Mini exercise",
+     "- Terminal se: folder banao, usme 3 files banao, ek mein text daalo (`echo hi > a.txt`), copy karo, grep se dhundho, delete karo. Phir ek chhota log file banao aur uski errors count karo."
+    ]
+   },
+   {
+    "t": "Python install, virtual env, pip",
+    "d": "Python install = computer par Python chalane ka setup. Virtual env = har project ka alag dabba taaki libraries ke versions aapas mein na takraayein. pip = libraries install karne ka tool.",
+    "k": [
+     "Bina venv ke sab libraries global install hoti hain, aur do projects ko alag versions chahiye to conflict.",
+     "venv banao, activate karo, phir pip install karo. Deactivate se bahar aao.",
+     "requirements.txt mein libraries ki list rakhte hain taaki koi aur wahi setup bana sake.",
+     "pip freeze > requirements.txt se list banti hai, pip install -r se install hoti hai."
+    ],
+    "c": "python -m venv venv && venv\\Scripts\\activate && pip install requests",
+    "q": [
+     "Virtual environment kyun use karte hain?",
+     "Har project ki dependencies alag rakhne ke liye, taaki versions ka conflict na ho aur project kisi bhi machine par same tarah dobara chal sake."
+    ],
+    "x": "python -m venv ek folder banata hai jisme Python ki ek alag copy aur alag site-packages hoti hai. Activate karne par terminal us folder ka python aur pip use karta hai. Is folder ko git mein nahi daalte (bahut bada hai), sirf requirements.txt daalte hain. Galti ka sabse common sign: command not found ya library install hui par import error aana, matlab tumne galat environment mein install kiya.",
+    "cp": [
+     "Naya venv banao, activate karo aur pip list se dikhao ki wo khaali hai",
+     "requests install karo, requirements.txt banao aur venv delete karke dobara install se wapas lao",
+     "where python (ya which python) se dikhao ki venv ka python chal raha hai"
+    ],
+    "q2": [
+     "pip install karne par ModuleNotFoundError aaye to?",
+     "Aksar galat Python ya environment use ho raha hai. Check karo which python aur pip list, venv activate hai ya nahi, aur python -m pip install se usi python mein install karo."
+    ],
+    "n": [
+     "## 3 alag cheezein, ek hi line mein mat milao",
+     "- **Python install:** computer par Python interpreter, jo `.py` files chalata hai.",
+     "- **Virtual env (venv):** ek project ke liye alag Python environment. Usme install ki hui libraries sirf us project ki hoti hain.",
+     "- **pip:** libraries install karne ka tool (PyPI se download).",
+     "## Kyun venv zaroori hai",
+     "Project A ko `requests 2.20` chahiye aur project B ko `requests 2.31`. Global install mein sirf ek version rahega aur ek project toot jayega. venv mein har project ka apna version.",
+     "## Step by step",
+     "$ python -m venv venv",
+     "$ venv\\Scripts\\activate   (Mac/Linux: source venv/bin/activate)",
+     "$ pip install requests pandas",
+     "$ pip freeze > requirements.txt",
+     "- Activate hone par terminal ke aage `(venv)` dikhta hai. Ye dekhna zaroori hai.",
+     "- Dusre computer par: venv banao, activate karo, `pip install -r requirements.txt`.",
+     "- Band karne ke liye `deactivate`.",
+     "## Galtiyan",
+     "- venv activate kiye bina `pip install` karna, library global chali jaati hai.",
+     "- `venv` folder ko git mein daalna. `.gitignore` mein `venv/` likho.",
+     "- ModuleNotFoundError: matlab galat Python chal raha hai. `python -c \"import sys;print(sys.executable)\"` se check karo.",
+     "> Rule: **ek project = ek venv = ek requirements.txt.**"
+    ],
+    "f": [
+     "## Python kaise chalta hai",
+     "Tum `.py` file likhte ho, **interpreter** use line by line chalata hai. `python --version` se version check. Ek computer par kai Python versions ho sakte hain, isliye galat wala chalne ka dar rehta hai. Windows par `py -3.12` launcher bhi hota hai.",
+     "## Virtual environment andar se",
+     "- `python -m venv venv` ek folder `venv/` banata hai jisme Python ki copy (ya link) aur khaali `site-packages` hota hai. Activate karne par terminal ka PATH badal jaata hai taaki `python` aur `pip` isi folder ke chalein. Deactivate karne par wapas global.",
+     "- Isliye `(venv)` prompt dikhna zaroori hai. Naya terminal kholo to dobara activate karna padta hai.",
+     "## pip ke zaroori commands",
+     "- `pip install package`, `pip install package==2.31.0` (exact version), `pip install -U package` (upgrade), `pip uninstall package`, `pip list`, `pip show package`, `pip freeze > requirements.txt`, `pip install -r requirements.txt`.",
+     "## requirements.txt ya pyproject",
+     "- `requirements.txt` simple list hai. Bade projects mein `pyproject.toml` (poetry/uv). Versions pin karo taaki kal ko update se code na toote.",
+     "## Windows par activate",
+     "$ venv\\Scripts\\Activate.ps1   (PowerShell, ho sakta hai pehle: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned)",
+     "## VS Code mein interpreter",
+     "- `Ctrl+Shift+P` -> 'Python: Select Interpreter' -> venv wala chuno, warna editor mein imports laal dikhenge.",
+     "## Dependency conflict",
+     "- Do libraries ek hi package ke alag versions maangein to pip error deta hai. Fix: compatible versions dhundo, ya alag venv, ya library update.",
+     "## Aise sawaal poochte hain",
+     "- 'venv kyun?' 'requirements.txt kyun?' 'pip install ke baad import error kyun?' (jawab: galat interpreter/venv). 'conda aur venv mein fark?' (conda Python versions aur non-Python packages bhi sambhalta hai).",
+     "## Errors aur fix",
+     "- `ModuleNotFoundError` -> venv activate nahi/galat interpreter. - `pip is not recognized` -> `python -m pip install ...`. - `externally-managed-environment` (Linux) -> venv use karo. - SSL error -> network/proxy ya certificate.",
+     "## Mini exercise",
+     "- Naya folder, venv, `pip install requests`, ek script jo ek API call kare, `pip freeze > requirements.txt`, venv delete, dobara bana ke `pip install -r` se wapas chalao."
+    ]
+   },
+   {
+    "t": "Basic Linux/CLI commands",
+    "d": "Servers aur cloud zyadatar Linux par chalte hain. FDE ko customer ke server par ssh karke kaam karna padta hai, isliye CLI aana zaroori hai.",
+    "k": [
+     "ls, cd, pwd, cat, less, head, tail se files dekhte hain.",
+     "grep text dhundhta hai. Pipe | se ek command ka output doosri ko dete hain.",
+     "curl API call karta hai, ssh remote server mein jaata hai.",
+     "chmod permissions badalta hai, ps/top processes dikhate hain."
+    ],
+    "c": "tail -f app.log | grep ERROR",
+    "q": [
+     "Ek log file mein sirf ERROR lines kaise dekhoge?",
+     "grep ERROR app.log se. Live dekhna ho to tail -f app.log | grep ERROR."
+    ],
+    "x": "Linux mein sab kuch file hai, aur har file ki permissions hoti hain (read, write, execute) owner, group aur others ke liye. Pipes (|) se chhote commands ko jodke bada kaam hota hai. Server par aksar GUI nahi hota, isliye logs aur config sab terminal se dekhna padta hai.",
+    "cp": [
+     "Ek log file mein se sirf ERROR lines grep se nikalo aur count karo",
+     "chmod se ek script ko executable banao aur chalao",
+     "curl se ek public API call karke JSON dekho"
+    ],
+    "q2": [
+     "chmod 755 ka matlab?",
+     "Owner ko read, write, execute (7), group aur others ko read aur execute (5). Script ya folder public karne ke liye common hai."
+    ],
+    "n": [
+     "## Linux kyun?",
+     "Zyadatar servers, containers aur cloud machines Linux par chalte hain. FDE ko customer ke server par ssh karke logs dekhne padte hain, isliye ye commands pakki honi chahiye.",
+     "## Files aur folders",
+     "- `ls -la` sab files permissions ke saath, `cd`, `pwd`, `cp a b` copy, `mv a b` move/rename.",
+     "- `cat`, `head -n 20`, `tail -n 20`, `tail -f` (live follow), `less` (scroll karke padhna).",
+     "## Dhundhna aur filter",
+     "- `grep 'ERROR' app.log` lines dhundho, `grep -i` case ignore, `grep -c` count.",
+     "- `|` pipe: ek command ka output doosri ko. `cat app.log | grep ERROR | wc -l` = kitne error.",
+     "- `find . -name '*.csv'` files dhundho.",
+     "## Network aur remote",
+     "- `curl url` API call, `ssh user@host` remote machine, `scp file user@host:path` file bhejo.",
+     "## Permissions",
+     "- `rwx` = read, write, execute. Teen groups: owner, group, others. `chmod 755 script.sh`.",
+     "- `sudo` admin ki tarah chalana. Dhyan se, galat command system bigaad sakti hai.",
+     "## Processes",
+     "- `ps aux`, `top`, `kill PID`, `df -h` disk, `free -h` memory.",
+     "> Trick: kuch yaad na aaye to `command --help` ya `man command`."
+    ],
+    "f": [
+     "## Linux ki file system",
+     "Sab kuch ek tree mein, root `/` se. Zaroori folders: `/home` (users), `/etc` (config), `/var/log` (logs), `/tmp` (temporary), `/usr/bin` (programs), `/opt` (extra software).",
+     "## Permissions samjho",
+     "- `ls -l` mein `-rwxr-xr--`: pehla char type, phir teen groups (owner, group, others), har ek mein r(4) w(2) x(1). `755` = owner rwx, baaki r-x. `644` = owner rw-, baaki r--.",
+     "- Script chalane ke liye `chmod +x script.sh` phir `./script.sh`. Owner badalna: `chown user file`.",
+     "## Processes aur services",
+     "- `ps aux | grep python` kaun chal raha. `top` ya `htop` live CPU/memory. `kill PID` band, `kill -9 PID` zabardasti. `systemctl status|start|stop|restart service` services manage. `journalctl -u service -f` service ke logs.",
+     "- Background mein: `command &`, `nohup command &` (logout ke baad bhi), `screen`/`tmux` session.",
+     "## Logs mein detective kaam",
+     "- `tail -n 100 app.log` aakhri lines, `tail -f` live. `grep -n 'ERROR' app.log` line number ke saath. `grep -B2 -A5 'ERROR'` aas paas ki lines. `grep -c` count. `awk '{print $1}' f` pehla column. `sort | uniq -c | sort -rn` sabse zyada aane wale.",
+     "$ grep ERROR app.log | awk '{print $5}' | sort | uniq -c | sort -rn | head",
+     "## Disk aur memory",
+     "- `df -h` disk bhari kitni, `du -sh *` kaun sa folder bada, `free -h` memory. Disk full hone par app aksar ajeeb tarah fail hoti hai.",
+     "## SSH aur files bhejna",
+     "- `ssh user@host`, key se: `ssh -i key.pem user@host`. `scp file user@host:/path` file bhejo, `scp user@host:/path/file .` laao. Keys ki file permission `chmod 600` honi chahiye.",
+     "## Package manager",
+     "- Ubuntu/Debian: `apt update && apt install pkg`. RedHat/CentOS: `yum` ya `dnf`. Alpine: `apk`.",
+     "## cron (scheduling)",
+     "- `crontab -e`, format: `min hour day month weekday command`. `0 6 * * * python job.py` roz 6 baje.",
+     "## Aise sawaal poochte hain",
+     "- 'Server slow hai, kahan se dekhoge?' -> `top` (CPU/mem), `df -h` (disk), logs, network. 'Port par kaun sun raha?' -> `ss -tulpn` ya `lsof -i :8000`.",
+     "## Errors aur fix",
+     "- `Permission denied` -> chmod/sudo. - `No space left on device` -> disk bhari. - `Connection refused` -> service nahi chal rahi ya firewall/port.",
+     "## Mini exercise",
+     "- Ek fake log file banao (50 lines), usme se top 3 errors nikalo; ek script ko chmod karke cron jaisa roz chalane ka entry likho."
+    ]
+   }
+  ],
+  "gate": [
+   "Naya GitHub repo banake terminal se code push kar sakta hoon",
+   "Naya Python project venv ke saath bina kisi se poochhe setup kar sakta hoon",
+   "Server par ssh karke log file mein se error dhundh sakta hoon"
+  ],
+  "proj": "GitHub profile ready + ek hello-world repo"
+ },
+ {
+  "n": 1,
+  "col": "var(--c1)",
+  "title": "Core Programming",
+  "weeks": "Week 3-8",
+  "goal": "Python aur SQL mein solid.",
+  "tasks": [
+   {
+    "t": "Python: types, functions, OOP, files, errors",
+    "d": "Python wo language hai jisme data, automation aur AI ka zyadatar kaam hota hai. Basics pakke hone chahiye taaki bina dekhe code likh sako.",
+    "k": [
+     "Types: int, float, str, bool, list, dict, set, tuple. Dict = key-value, list = ordered, set = unique.",
+     "Function def se banta hai, return se value deta hai. *args aur **kwargs variable arguments ke liye.",
+     "Class = blueprint, object = uska instance. __init__ constructor hai.",
+     "try/except se errors sambhalte hain. with open(...) file apne aap band kar deta hai."
+    ],
+    "c": "squares = [x*x for x in range(5) if x % 2 == 0]",
+    "q": [
+     "List aur tuple mein kya fark hai?",
+     "List mutable hai (badal sakti hai), tuple immutable. Tuple thoda tez hai aur dict key ban sakta hai."
+    ],
+    "x": "Python mein sab kuch object hai, aur variable sirf naam hai jo object ko point karta hai. Isliye mutable objects (list, dict) function mein pass karne par original badal sakte hain, ye bahut common bug hai. List comprehension aur dict comprehension chhote loops ko ek line mein likhne ka tareeka hain. Exceptions mein specific error pakdo (except ValueError), blanket except nahi.",
+    "cp": [
+     "Ek function likho jo list leke sorted unique values wapas de, bina original badle",
+     "Ek class banao jisme __init__ aur ek method ho",
+     "Ek file padho, line count karo aur error aane par friendly message do"
+    ],
+    "q2": [
+     "Mutable default argument ka bug kya hai?",
+     "def f(x, l=[]) mein default list ek hi baar banti hai aur har call mein share hoti hai. Fix: l=None rakho aur andar nayi list banao."
+    ],
+    "n": [
+     "## Python ke building blocks",
+     "- **Types:** `int`, `float`, `str`, `bool`, `list` (ordered, badal sakti), `tuple` (ordered, nahi badal sakti), `dict` (key-value), `set` (unique values).",
+     "- **Control flow:** `if/elif/else`, `for x in items`, `while`, `break`, `continue`.",
+     "- **Functions:** `def f(a, b=1): return a+b`. Default arguments aur keyword arguments (`f(a=2)`).",
+     "## Comprehensions (bahut use hote hain)",
+     "$ squares = {x: x*x for x in range(5) if x % 2 == 0}",
+     "## OOP basics",
+     "- **Class** blueprint hai, **object** uska ek instance. `__init__` object banate waqt chalta hai, `self` us object ko point karta hai.",
+     "- Inheritance se ek class doosri ka kaam reuse karti hai.",
+     "## Files aur errors",
+     "- `with open('a.txt') as f:` file apne aap band ho jaati hai.",
+     "- `try: ... except ValueError as e: ...` specific error pakdo. `finally` hamesha chalta hai.",
+     "## Galtiyan",
+     "- Mutable default argument (`def f(l=[])`), list sab calls mein share hoti hai.",
+     "- `==` (value same?) aur `is` (same object?) mein confuse hona.",
+     "- Blanket `except:` jo sab errors chhupa deta hai.",
+     "> Cheat: kuch bhi iterate karne ke liye `for`, kuch bhi transform karne ke liye comprehension."
+    ],
+    "f": [
+     "## Python ka data model (gehrai)",
+     "Python mein variable ek **label** hai jo object ko point karta hai, dabba nahi. `a = [1]; b = a` ka matlab dono ek hi list ko point karte hain. `b.append(2)` karoge to `a` bhi badlega. Copy ke liye `b = a.copy()` ya `list(a)`; nested ke liye `copy.deepcopy`.",
+     "- `id(x)` object ki pehchaan, `x is y` same object?, `x == y` value barabar?",
+     "- **Mutable:** list, dict, set. **Immutable:** int, float, str, tuple, frozenset. Immutable ko badalne par naya object banta hai.",
+     "## Strings aur formatting",
+     "- f-string: `f'{name} ne {amt:.2f} diye'`. Methods: `split`, `join`, `strip`, `replace`, `startswith`, `lower`. Slicing: `s[1:4]`, `s[::-1]` ulta.",
+     "## Collections ke operations",
+     "- list: `append`, `extend`, `pop`, `insert`, `sort`, `sorted(x)`. dict: `d.get(k, default)`, `d.items()`, `d.setdefault`, `{**a, **b}` merge. set: `a & b`, `a | b`, `a - b`.",
+     "- `collections.Counter`, `defaultdict(list)`, `deque` (dono taraf se tez pop).",
+     "## Functions gehri",
+     "- Arguments: positional, keyword, default, `*args` (tuple), `**kwargs` (dict). Return na ho to `None`. Functions first-class hain: variable mein rakho, argument bhejo. `lambda x: x*2` chhota anonymous function.",
+     "- **Scope (LEGB):** Local, Enclosing, Global, Built-in. Function ke andar global badalna ho to `global x` (bachne ki koshish karo).",
+     "## Iterators, generators, comprehensions",
+     "- `for` kisi bhi iterable par chalta hai. **Generator** (`yield`) ek ek value deta hai, poori list memory mein nahi rakhta, badi files ke liye best.",
+     "$ lines = (l.strip() for l in open('big.txt') if 'ERROR' in l)",
+     "## OOP detail",
+     "- `class A: def __init__(self, x): self.x = x`. Methods mein pehla argument `self`. `@classmethod`, `@staticmethod`, `@property`. Inheritance: `class B(A)`, `super().__init__()`. Dunder methods: `__str__`, `__repr__`, `__eq__`, `__len__`. `@dataclass` boilerplate hatata hai.",
+     "## Errors aur exceptions",
+     "- Hierarchy: `Exception` -> `ValueError`, `KeyError`, `TypeError`, `FileNotFoundError`. `raise ValueError('galat')`. Apna error: `class MyError(Exception): pass`. `try/except/else/finally`: else tab jab error na aaye, finally hamesha.",
+     "- Logging: `import logging; logging.error('x')`, print ki jagah.",
+     "## Aise sawaal poochte hain",
+     "- 'List aur tuple?' 'Mutable default argument bug?' 'Decorator kya hai?' (function ko wrap karne wala function). 'Generator kab?' 'GIL kya hai?' (ek time par ek thread Python bytecode chalata, CPU kaam ke liye multiprocessing).",
+     "## Errors aur fix",
+     "- `KeyError` -> `.get()` use. - `IndexError` -> length check. - `TypeError: 'NoneType'...` -> kisi function ne None return kiya. - `IndentationError` -> spaces/tabs mix.",
+     "## Mini exercise",
+     "- Ek program jo ek text file padhe, har word ki frequency `Counter` se nikale, top 5 print kare, aur file na mile to friendly error de."
+    ]
+   },
+   {
+    "t": "Libraries: requests, pandas, json, pydantic",
+    "d": "Ye 4 libraries FDE ka roz ka toolkit hain: API call, table data, JSON padhna, aur data validate karna.",
+    "k": [
+     "requests: HTTP call. status_code check karo aur .json() se data lo.",
+     "pandas: DataFrame = excel jaisi table. read_csv, groupby, merge, dropna.",
+     "json: json.loads (string se dict), json.dumps (dict se string).",
+     "pydantic: class mein types likho, galat data par error aata hai."
+    ],
+    "c": "df = pd.read_csv('sales.csv').dropna().groupby('city')['amount'].sum()",
+    "q": [
+     "pandas mein merge aur concat mein fark?",
+     "merge SQL JOIN jaisa hai, common column par do tables jodta hai. concat tables ko upar neeche ya side by side chipkata hai."
+    ],
+    "x": "requests mein hamesha timeout do, warna call atak sakti hai. pandas ka DataFrame columns ka collection hai jahan har column ek type ka hota hai; operations vectorized hote hain, isliye loop se tez. pydantic data ko parse aur validate karta hai, jisse galat API response jaldi pakad mein aata hai.",
+    "cp": [
+     "requests se ek API call karo, status check karo aur ek field print karo",
+     "pandas se CSV padho, null count karo aur city ke hisaab se sum nikalo",
+     "Ek pydantic model banao aur galat data par ValidationError dikhao"
+    ],
+    "q2": [
+     "pandas mein loop se apply tez kyun hota hai?",
+     "Vectorized operations C mein chalte hain aur poore column par ek saath kaam karte hain. Python loop har row par interpreter ka overhead lagata hai."
+    ],
+    "n": [
+     "## Chaaron ka kaam",
+     "- **requests:** web API se baat. **pandas:** table data. **json:** JSON padhna-likhna. **pydantic:** data ki shape check karna.",
+     "## requests",
+     "$ r = requests.get(url, params={'q': 'x'}, timeout=10); r.raise_for_status(); data = r.json()",
+     "- `raise_for_status()` 4xx/5xx par error deta hai, chupchap fail nahi hota.",
+     "- POST: `requests.post(url, json={...}, headers={...})`.",
+     "## pandas",
+     "- **DataFrame** = rows aur columns ki table. `pd.read_csv`, `df.head()`, `df.info()`, `df.describe()`.",
+     "- Filter: `df[df['amount'] > 100]`. Group: `df.groupby('city')['amount'].sum()`. Join: `df.merge(other, on='id', how='left')`.",
+     "- Safai: `dropna()`, `fillna(0)`, `drop_duplicates()`, `astype(int)`, `pd.to_datetime()`.",
+     "- Save: `df.to_csv('out.csv', index=False)`.",
+     "## json",
+     "- `json.loads(text)` string se dict, `json.dumps(obj)` dict se string. `json.load/dump` file ke liye.",
+     "## pydantic",
+     "$ class Order(BaseModel): id: int; amount: float",
+     "- `Order(**data)` galat type par ValidationError deta hai. API ka response safe parse karne ke liye best.",
+     "## Galtiyan",
+     "- timeout na dena, request atak jaati hai.",
+     "- pandas mein loop se rows badalna. Vectorized operation use karo.",
+     "- `df` ko galti se modify kar dena. Copy ke liye `df.copy()`.",
+     "> Pehla step hamesha: `df.info()` aur `df.head()`."
+    ],
+    "f": [
+     "## requests gehri",
+     "- `requests.get(url, params={...}, headers={...}, timeout=10)`. `r.status_code`, `r.text`, `r.json()`, `r.headers`. Session: `s = requests.Session()` connection reuse aur common headers. Auth: `auth=('user','pass')` ya header.",
+     "- Errors: `requests.exceptions.Timeout`, `ConnectionError`, `HTTPError` (`raise_for_status` se). Retry ke liye `urllib3 Retry` + `HTTPAdapter`.",
+     "- File upload: `files={'file': open('a.csv','rb')}`. Stream: `stream=True` bade download ke liye.",
+     "## pandas gehri",
+     "- **Series** ek column, **DataFrame** table. Select: `df['col']`, `df[['a','b']]`, `df.loc[row_label, col]`, `df.iloc[0:5]`. Filter: `df[(df.age > 18) & (df.city == 'Delhi')]` (`&`, `|`, brackets zaroori).",
+     "- Naya column: `df['total'] = df.price * df.qty`. Apply: `df['x'].apply(func)` (loop se tez, par vectorized sabse tez). String: `df['name'].str.upper()`. Date: `df['d'].dt.month`.",
+     "- **groupby:** `df.groupby('city').agg(total=('amt','sum'), n=('id','count'))`. **merge:** `how='inner|left|right|outer'`. **pivot_table**, **sort_values**, **value_counts**, **isna**, **fillna**, **drop**, **rename**, **astype**, **to_datetime**.",
+     "- Bade data: `chunksize` se tukdon mein padho, `dtype` batao, zaroori columns hi lo (`usecols`).",
+     "$ df.groupby('city').agg(total=('amount','sum'), orders=('id','count')).sort_values('total', ascending=False)",
+     "## json gehri",
+     "- JSON types: object (dict), array (list), string, number, true/false, null (None). Nested data ko `pd.json_normalize(data)` se table banao. Date/Decimal serialize nahi hote, `default=str` use karo.",
+     "## pydantic gehri",
+     "- `class Order(BaseModel): id: int; amount: float; tags: list[str] = []`. `Order(**data)` parse + validate, type convert bhi (`'5'` -> 5). `Field(gt=0)`, `@field_validator`. `order.model_dump()` dict, `model_dump_json()`. Optional: `str | None = None`.",
+     "## Pura mini-pipeline",
+     "- API se JSON laao -> pydantic se validate -> DataFrame -> clean -> CSV/DB. Ye FDE ka sabse common pattern hai.",
+     "## Aise sawaal poochte hain",
+     "- 'loc aur iloc?' (label vs position). 'merge aur join?' 'apply kab slow?' 'copy warning (SettingWithCopy) kya hai?' (slice par assign, `.copy()` ya `.loc` use).",
+     "## Errors aur fix",
+     "- `KeyError: 'col'` -> column naam/spaces. - `ValueError: cannot convert NaN` -> pehle `fillna`/`dropna`. - `JSONDecodeError` -> response JSON nahi (HTML error page), `r.text` dekho.",
+     "## Mini exercise",
+     "- Koi public API (jaise JSONPlaceholder) se 100 records laao, pydantic se validate, pandas mein user-wise count nikalo, CSV save karo."
+    ]
+   },
+   {
+    "t": "SQL: JOIN, GROUP BY, window functions, CTEs",
+    "d": "SQL database se data nikalne ki language hai. FDE interviews mein SQL lagbhag hamesha poochhi jaati hai.",
+    "k": [
+     "INNER JOIN sirf matching rows, LEFT JOIN left table ki saari rows (match na ho to NULL).",
+     "WHERE rows ko group se pehle filter karta hai, HAVING group ke baad.",
+     "Window function rows ko collapse nahi karta: ROW_NUMBER, RANK, SUM() OVER.",
+     "CTE (WITH) badi query ko naam wale parts mein todta hai."
+    ],
+    "c": "SELECT city, SUM(amount) FROM orders GROUP BY city HAVING SUM(amount) > 1000;",
+    "q": [
+     "WHERE aur HAVING mein kya fark hai?",
+     "WHERE grouping se pehle individual rows filter karta hai. HAVING grouping ke baad aggregate result par filter lagata hai."
+    ],
+    "x": "SQL query ka logical order hai: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT. Is order se samajh aata hai ki WHERE mein alias kyun nahi chalta. LEFT JOIN mein right table ke columns par WHERE lagane se wo INNER JOIN ban jaata hai (NULL rows hat jaati hain), ye interview ka favourite trap hai. Window functions PARTITION BY se groups banate hain bina rows ko collapse kiye.",
+    "cp": [
+     "Ek table mein har city ka top 3 order ROW_NUMBER se nikalo",
+     "Aise customers nikalo jinhone kabhi order nahi kiya (LEFT JOIN + IS NULL)",
+     "Ek CTE likho jo monthly total aur uske upar running total nikaale"
+    ],
+    "q2": [
+     "RANK, DENSE_RANK aur ROW_NUMBER mein fark?",
+     "ROW_NUMBER hamesha unique (1,2,3). RANK tie par same rank deta hai aur agla number chhod deta hai (1,1,3). DENSE_RANK tie par same deta hai par gap nahi (1,1,2)."
+    ],
+    "n": [
+     "## SQL ka order (isse sab samajh aata hai)",
+     "Query likhte aise ho: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. Par database chalata is order mein hai: **FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.** Isliye WHERE mein SELECT ka alias nahi chalta.",
+     "## Basics",
+     "$ SELECT city, SUM(amount) AS total FROM orders WHERE status='paid' GROUP BY city HAVING SUM(amount) > 1000 ORDER BY total DESC LIMIT 5;",
+     "- WHERE row filter karta hai, HAVING group filter.",
+     "## JOINs",
+     "- `INNER JOIN`: sirf match wali rows. `LEFT JOIN`: left ki saari rows, match na ho to NULL.",
+     "- 'Jinhone kabhi order nahi kiya': `LEFT JOIN orders ... WHERE orders.id IS NULL`.",
+     "- LEFT JOIN ke right table par WHERE lagane se wo INNER JOIN ban jaata hai. Condition `ON` mein rakho.",
+     "## Window functions",
+     "$ SELECT *, ROW_NUMBER() OVER (PARTITION BY city ORDER BY amount DESC) AS rn FROM orders;",
+     "- Rows collapse nahi hoti. `SUM() OVER (ORDER BY date)` = running total. `LAG()` pichli row ki value.",
+     "- Top N per group: window function CTE mein, bahar `WHERE rn <= 3`.",
+     "## CTE",
+     "$ WITH paid AS (SELECT * FROM orders WHERE status='paid') SELECT city, COUNT(*) FROM paid GROUP BY city;",
+     "## Galtiyan",
+     "- `NULL = NULL` false hota hai. `IS NULL` use karo.",
+     "- `COUNT(*)` sab rows, `COUNT(col)` sirf non-null.",
+     "- GROUP BY mein sab non-aggregated columns hone chahiye.",
+     "> Practice: har din 2 SQL sawaal, 3 hafte mein tez ho jaoge."
+    ],
+    "f": [
+     "## SQL data types aur DDL",
+     "- Types: `INTEGER`, `BIGINT`, `NUMERIC(10,2)` (paisa ke liye, float nahi), `TEXT/VARCHAR`, `BOOLEAN`, `DATE`, `TIMESTAMP`, `JSON/JSONB`. DDL: `CREATE TABLE`, `ALTER TABLE ... ADD COLUMN`, `DROP TABLE`.",
+     "## Query ke har clause ki detail",
+     "- `DISTINCT` duplicates hatao. `WHERE` operators: `=`, `<>`, `IN (..)`, `BETWEEN a AND b`, `LIKE '%x%'`, `IS NULL`. `ORDER BY a DESC, b`. `LIMIT n OFFSET m`. `CASE WHEN x THEN a ELSE b END` if-else.",
+     "- Aggregate: `COUNT, SUM, AVG, MIN, MAX`. `COUNT(DISTINCT col)` unique count.",
+     "## NULL ka dhyan",
+     "- `NULL` ka matlab 'pata nahi'. `NULL = NULL` -> NULL (true nahi). `NULL + 5` -> NULL. `COALESCE(col, 0)` pehla non-null deta hai. Aggregate NULL ko ignore karte hain (`AVG` mein NULL rows nahi gini jaati).",
+     "## JOINs gehri",
+     "- `INNER`: dono mein match. `LEFT`: left sab + match. `RIGHT`: ulta. `FULL OUTER`: dono ka sab. `CROSS`: har row ka har row se (combinations). **Self join:** table ko apne se jodna (employee aur manager).",
+     "- **Many-to-many join** mein rows multiply ho sakti hain; totals galat na ho (pehle aggregate phir join).",
+     "$ SELECT c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.name;",
+     "## Subqueries aur set operations",
+     "- Subquery: `WHERE id IN (SELECT ...)`, `EXISTS (SELECT 1 ...)` (aksar `IN` se tez). `UNION` (duplicate hataye), `UNION ALL` (sab), `INTERSECT`, `EXCEPT`.",
+     "## Window functions detail",
+     "- `OVER (PARTITION BY a ORDER BY b)`. Ranking: `ROW_NUMBER`, `RANK`, `DENSE_RANK`. Values: `LAG(col)`, `LEAD(col)`, `FIRST_VALUE`. Aggregate over window: `SUM(x) OVER (PARTITION BY a ORDER BY d ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)` running total. `NTILE(4)` quartiles.",
+     "## Date/time",
+     "- `DATE_TRUNC('month', ts)`, `EXTRACT(year FROM ts)`, `ts + INTERVAL '7 days'`, `CURRENT_DATE`. Timezone dhyan se.",
+     "## Aise sawaal poochte hain",
+     "- 'Second highest salary?' -> `DENSE_RANK` ya `OFFSET 1`. 'Duplicates dhundo' -> `GROUP BY col HAVING COUNT(*) > 1`. 'Har month ka running total'. 'Consecutive days login wale users' (window + date diff).",
+     "## Errors aur fix",
+     "- 'column must appear in GROUP BY' -> select ke sab non-aggregate columns group mein. - LEFT JOIN ke baad count galat -> `COUNT(o.id)` karo, `COUNT(*)` nahi. - Row count badh gaya -> join key unique nahi.",
+     "## Mini exercise",
+     "- 3 tables (customers, orders, items) banao, 20 rows daalo, 5 queries likho: top customer, month-wise revenue, jinhone order nahi kiya, har customer ka latest order, running total."
+    ]
+   },
+   {
+    "t": "PostgreSQL ya SQLite practice",
+    "d": "Asli database par haath lagao. SQLite file-based hai aur setup free; PostgreSQL production mein zyada use hota hai.",
+    "k": [
+     "Primary key = har row ki unique pehchaan. Foreign key = doosri table ki row se link.",
+     "Index search tez karta hai lekin insert thoda dheema.",
+     "Transaction = BEGIN se COMMIT tak sab ya kuch nahi.",
+     "EXPLAIN se dekhte hain query slow kyun hai."
+    ],
+    "c": "CREATE INDEX idx_orders_city ON orders(city);",
+    "q": [
+     "Index kab nahi lagana chahiye?",
+     "Jab table chhoti ho ya column par bahut writes hon aur read kam, kyunki har insert par index bhi update hota hai."
+    ],
+    "x": "Database engine data pages mein rakhta hai, aur index ek alag sorted structure (aksar B-tree) hai jisse bina poori table scan kiye row mil jaati hai. EXPLAIN dikhata hai ki query index use kar rahi hai ya poori table scan (Seq Scan). Composite index mein column ka order matter karta hai: pehla column filter mein ho tabhi kaam karega.",
+    "cp": [
+     "Ek table mein 100k rows daalo aur index ke bina aur index ke saath query time compare karo",
+     "EXPLAIN chalake Seq Scan aur Index Scan ka fark dikhao",
+     "Ek transaction mein do updates karo aur ROLLBACK karke dekho"
+    ],
+    "q2": [
+     "Primary key aur unique key mein fark?",
+     "Primary key table mein ek hi hoti hai aur NULL nahi ho sakti. Unique key kai ho sakti hain aur database ke hisaab se NULL allow kar sakti hain."
+    ],
+    "n": [
+     "## Do popular databases",
+     "- **SQLite:** ek file, koi install nahi. Seekhne aur chhote kaam ke liye. **PostgreSQL:** asli server, production mein common.",
+     "## Pehla database banana",
+     "$ CREATE TABLE customers (id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE);",
+     "- **Primary key:** har row ki unique pehchaan. **Foreign key:** doosri table ki primary key ka link. **NOT NULL, UNIQUE, DEFAULT** constraints data ko saaf rakhte hain.",
+     "## CRUD",
+     "- `INSERT INTO ... VALUES`, `SELECT`, `UPDATE ... SET ... WHERE`, `DELETE ... WHERE`.",
+     "- UPDATE/DELETE mein **WHERE bhoolna** poori table badal deta hai. Pehle SELECT se check karo.",
+     "## Index",
+     "Index ek alag sorted list hai jo search tez karti hai, jaise kitaab ka index. Par har insert par use bhi update karna padta hai.",
+     "$ CREATE INDEX idx_orders_cust ON orders(customer_id);",
+     "- Lagao: jo columns WHERE, JOIN, ORDER BY mein baar baar aate hain. Na lagao: chhoti table ya bahut write wale columns par.",
+     "## Transaction",
+     "$ BEGIN; UPDATE a SET bal = bal - 100; UPDATE b SET bal = bal + 100; COMMIT;",
+     "- Dono ho ya dono nahi. Gadbad par `ROLLBACK`.",
+     "## EXPLAIN",
+     "- `EXPLAIN ANALYZE query` dikhata hai Seq Scan (poori table) ya Index Scan. Seq Scan badi table par slow hai.",
+     "> Python se: `sqlite3.connect('a.db')` aur parameters `?` se bhejo, string jodke kabhi nahi (SQL injection)."
+    ],
+    "f": [
+     "## Database engine andar se (thoda)",
+     "Table disk par **pages** (jaise 8KB blocks) mein rehti hai. Bina index ke engine har page padhta hai (**sequential scan**). **Index** (aksar B-tree) sorted tree hai jo seedha sahi page tak le jaata hai. Planner decide karta hai kaunsa plan sasta hai (statistics se).",
+     "## Index ke types aur rules",
+     "- **B-tree:** `=`, `<`, `>`, `BETWEEN`, `ORDER BY`. **Hash:** sirf `=`. **GIN/GiST (Postgres):** JSON, text search, arrays. **Unique index:** duplicate rokta hai. **Composite:** `(city, created_at)`: pehla column filter mein ho tabhi poora kaam, **leftmost prefix rule**.",
+     "- Index tab nahi chalta jab column par function lagao (`WHERE LOWER(email)=...`, tab functional index) ya `LIKE '%abc'` (leading wildcard).",
+     "## EXPLAIN padhna",
+     "- `EXPLAIN ANALYZE SELECT ...` plan aur asli time dikhata hai. `Seq Scan` poori table, `Index Scan` index se, `Cost`, `rows`. Badi table par Seq Scan dikhe to index socho.",
+     "## Transactions aur isolation",
+     "- `BEGIN ... COMMIT/ROLLBACK`. **ACID.** Problems: **dirty read** (uncommitted padhna), **non-repeatable read**, **phantom read**. Levels: Read Committed (Postgres default), Repeatable Read, Serializable. Zyada strict = zyada safe par dheema.",
+     "- **Locks:** row lock `SELECT ... FOR UPDATE`. **Deadlock:** do transactions ek dusre ka wait; DB ek ko kill karta hai; fix: rows ko same order mein lock karo.",
+     "## Constraints aur design",
+     "- `PRIMARY KEY`, `FOREIGN KEY ... ON DELETE CASCADE`, `UNIQUE`, `NOT NULL`, `CHECK (amount > 0)`. Constraints data ko database level par sahi rakhte hain, sirf app par bharosa nahi.",
+     "## Python se database",
+     "- `sqlite3` built-in. Postgres ke liye `psycopg`. Hamesha **parameterized query** (`cursor.execute('... WHERE id = %s', (x,))`). ORM: SQLAlchemy. Connection ko `with` ya pool se.",
+     "## Backup aur safety",
+     "- Production par UPDATE/DELETE se pehle `SELECT` chalake rows dekho, transaction mein karo. Backups aur restore test.",
+     "## Aise sawaal poochte hain",
+     "- 'Index kaise kaam karta hai?' 'Index ke nuksaan?' 'Query slow hai, kya karoge?' (EXPLAIN, index, select kam columns, join check, statistics). 'ACID?' 'Primary vs unique?'",
+     "## Errors aur fix",
+     "- 'duplicate key value violates unique' -> upsert (`ON CONFLICT DO UPDATE`). - 'deadlock detected' -> lock order. - 'too many connections' -> pool.",
+     "## Mini exercise",
+     "- 200k rows ki table banao (generate_series), ek query ka EXPLAIN ANALYZE pehle aur index ke baad compare karo, time likho."
+    ]
+   },
+   {
+    "t": "DSA basics: ~40 easy-medium LeetCode",
+    "d": "Data structures aur algorithms ka basic. FDE mein pura hard DSA nahi, lekin easy-medium aana chahiye aur code efficient likhna aana chahiye.",
+    "k": [
+     "Hashmap (dict) lookup O(1) deta hai. Do-sum jaise sawaal isi se hote hain.",
+     "Sorting O(n log n), linear search O(n), binary search O(log n).",
+     "Patterns: two pointers, sliding window, hashmap counting.",
+     "Time complexity (Big-O) batana seekho, har solution ke baad."
+    ],
+    "c": "seen = {}; [seen.setdefault(x, i) for i, x in enumerate(nums)]",
+    "q": [
+     "Do Sum ko O(n) mein kaise karoge?",
+     "Ek hashmap mein dekhe hue numbers rakho. Har x ke liye check karo ki target-x pehle mil chuka hai ya nahi."
+    ],
+    "x": "DSA seekhne ka sahi tareeka: pattern pehchano, brute force likho, phir optimize. Zyadatar easy-medium sawaal hashmap, two pointers, sliding window ya sorting se ho jaate hain. Har solution ke baad time aur space complexity bolna ek habit banao, interview mein yahi poochte hain.",
+    "cp": [
+     "Two Sum, Valid Anagram aur Contains Duplicate hashmap se solve karo",
+     "Ek sorted array par binary search bina library ke likho",
+     "Har solved problem ki complexity ek line mein likhi ho"
+    ],
+    "q2": [
+     "Sliding window kab use karte hain?",
+     "Jab continuous subarray ya substring par kuch (max, min, count) nikalna ho. Window ko ek ek step aage badhate hain, har baar sab dobara nahi gin-na padta, isliye O(n) ban jaata hai."
+    ],
+    "n": [
+     "## FDE ko kitna DSA chahiye?",
+     "Hard DSA nahi, par easy-medium mein bina atke solve karna aana chahiye. Interviewer dekhta hai ki tum sochte kaise ho.",
+     "## 5 patterns jo zyadatar sawaal cover karte hain",
+     "- **Hashmap:** dekha hua yaad rakhna (Two Sum, anagram, duplicates). Lookup O(1).",
+     "- **Two pointers:** sorted array par left aur right se (pair sum, reverse).",
+     "- **Sliding window:** continuous subarray (longest substring without repeat).",
+     "- **Sorting + scan:** pehle sort, phir ek pass (merge intervals).",
+     "- **Stack:** brackets match, undo type problems.",
+     "## Big-O jaldi",
+     "- O(1) turant, O(log n) binary search, O(n) ek loop, O(n log n) sorting, O(n^2) nested loops.",
+     "## Har problem ka routine",
+     "- Problem apne shabdon mein repeat karo, ek example likho, brute force bolo, phir optimize.",
+     "- Code ke baad ek example se dry-run, aur complexity bolo.",
+     "- Edge cases: empty, ek element, duplicates, negative.",
+     "$ seen = {}; for i, x in enumerate(a): (t - x) in seen and print(seen[t-x], i); seen[x] = i",
+     "> Rozana 1-2 problems, 40 problems 6 hafton mein aaram se ho jaate hain."
+    ],
+    "f": [
+     "## DSA ka asli goal",
+     "FDE interview mein DSA ka maqsad hai ye dekhna ki tum structured soch sakte ho aur efficient code likh sakte ho. Isliye pattern pehchanne par zor do, 500 random problems par nahi.",
+     "## Pattern 1: Hashmap",
+     "- Idea: dekha hua yaad rakho, taaki doosre loop ki zarurat na pade. Problems: Two Sum, Valid Anagram, Group Anagrams, Contains Duplicate, Longest Consecutive. Template: ek pass, har element ke liye dekho complement dict mein hai ya nahi, phir element daalo.",
+     "## Pattern 2: Two pointers",
+     "- Sorted array par left aur right se. Problems: pair sum, remove duplicates, container with most water, palindrome check. Time O(n), space O(1).",
+     "## Pattern 3: Sliding window",
+     "- Continuous hissa (substring/subarray). Window badhao, shart toote to left se ghatao. Problems: longest substring without repeating, max sum subarray of size k, minimum window substring.",
+     "## Pattern 4: Sorting + intervals",
+     "- Merge intervals: pehle start par sort, phir ek pass mein overlap merge. Meeting rooms. `sorted(a, key=lambda x: x[0])`.",
+     "## Pattern 5: Stack",
+     "- Valid parentheses, next greater element, daily temperatures (monotonic stack). Jab 'sabse paas ka bada/chhota' ya matching pairs ho.",
+     "## Pattern 6: Binary search",
+     "- Sorted data ya answer par monotonic shart ho. `lo, hi` loop, `mid = (lo+hi)//2`. Problems: search insert position, find peak, minimum in rotated array.",
+     "## Pattern 7: BFS/DFS (basic)",
+     "- Grid ya graph. Islands count, shortest path. BFS queue (`deque`), DFS recursion ya stack. `visited` set zaroori.",
+     "## Complexity tabi sahi jab samjho",
+     "- Nested loop O(n^2). Sorting O(n log n). Hashmap lookup O(1). `x in list` O(n) par `x in set` O(1). String `+` loop mein O(n^2) ho sakta, `''.join` O(n).",
+     "## Interview routine",
+     "- Problem repeat, example, edge cases, brute force + complexity, optimize, code, dry-run, final complexity. Bolke karo.",
+     "## Errors aur galtiyan",
+     "- Off-by-one (`range(n)` vs `range(n+1)`). Original list ko loop mein badalna. Empty input na sochna.",
+     "## Mini exercise (2 hafte)",
+     "- Hafta 1: 10 hashmap + two pointers. Hafta 2: 10 sliding window + stack + binary search. Har solution ke neeche pattern ka naam aur complexity likho."
+    ]
+   }
+  ],
+  "gate": [
+   "Ek CSV (10k+ rows) ko pandas se clean karke naye file mein save kar sakta hoon",
+   "Do tables par JOIN aur GROUP BY wali query bina dekhe likh sakta hoon",
+   "Public API se data laake database mein store karne wala script chala sakta hoon",
+   "20 easy LeetCode problems kar chuka hoon"
+  ],
+  "proj": "1) CSV cleaner + report  2) Public API se data lekar database mein store"
+ },
+ {
+  "n": 2,
+  "col": "var(--c2)",
+  "title": "Backend + APIs",
+  "weeks": "Week 9-12",
+  "goal": "Real systems jodna aana chahiye.",
+  "tasks": [
+   {
+    "t": "REST APIs, status codes, auth (API key, OAuth, JWT)",
+    "d": "API do programs ke beech baat karne ka tareeka hai. REST mein URL resource hota hai aur HTTP method kaam batata hai.",
+    "k": [
+     "GET padho, POST banao, PUT/PATCH badlo, DELETE hatao.",
+     "200 OK, 201 Created, 400 galat request, 401 login nahi, 403 permission nahi, 404 nahi mila, 500 server error.",
+     "API key = simple secret. JWT = signed token jisme user info hoti hai. OAuth = bina password diye doosre app ko access dena.",
+     "Secrets header mein bhejo, URL mein nahi."
+    ],
+    "c": "requests.get(url, headers={'Authorization': 'Bearer ' + token}, timeout=10)",
+    "q": [
+     "401 aur 403 mein fark?",
+     "401 matlab tum authenticated nahi ho (login ya token nahi). 403 matlab tum ho to, par is cheez ki permission nahi."
+    ],
+    "x": "HTTP stateless hai: har request akeli hoti hai, server pichli request yaad nahi rakhta, isliye auth token har request mein jaata hai. Idempotent methods (GET, PUT, DELETE) ko dobara chalane par same result milta hai; POST nahi. Isliye payment jaise kaam mein idempotency key lagate hain.",
+    "cp": [
+     "Ek public API ko GET aur POST dono se call karo aur status codes samjhao",
+     "API key ko header mein bhejke protected endpoint call karo",
+     "JWT ko jwt.io jaisi jagah par decode karke uske 3 hisse samjhao"
+    ],
+    "q2": [
+     "JWT mein kya kya hota hai?",
+     "Header (algorithm), payload (user info, expiry) aur signature. Signature se server verify karta hai ki token badla nahi gaya. Payload encrypted nahi hota, sirf encoded hota hai."
+    ],
+    "n": [
+     "## API kya hai",
+     "API = do programs ke beech baat karne ka tareeka. Web API mein tum URL par HTTP request bhejte ho aur data (aksar JSON) wapas milta hai.",
+     "## HTTP methods",
+     "- `GET` padho, `POST` banao, `PUT` poora replace, `PATCH` thoda badlo, `DELETE` hatao.",
+     "- GET, PUT, DELETE idempotent hain: dobara chalane par wahi result. POST nahi.",
+     "## Status codes",
+     "- **2xx** sab theek (200 OK, 201 Created). **3xx** redirect. **4xx** tumhari galti (400 bad request, 401 login nahi, 403 permission nahi, 404 nahi mila, 429 bahut requests). **5xx** server ki galti.",
+     "## Authentication ke tareeke",
+     "- **API key:** ek secret string, header ya query mein. Simple.",
+     "- **Bearer token / JWT:** `Authorization: Bearer <token>`. JWT mein header.payload.signature hota hai, payload encoded hai (chhupa nahi).",
+     "- **OAuth 2.0:** user bina password diye kisi app ko limited access deta hai (Google se login).",
+     "## Request ke hisse",
+     "- URL (+ query params), headers, body (JSON). Response mein status, headers, body.",
+     "## Galtiyan",
+     "- API key code ya GitHub mein daalna. Environment variable use karo.",
+     "- Status code check na karna aur seedha `.json()` karna.",
+     "$ requests.post(url, json={'name': 'A'}, headers={'Authorization': 'Bearer ' + token})",
+     "> 401 = tum kaun ho pata nahi. 403 = pata hai par permission nahi."
+    ],
+    "f": [
+     "## HTTP request/response ki bareekiyan",
+     "Request: **method + URL + headers + (optional) body.** Response: **status + headers + body.** Important headers: `Content-Type` (data ka format, `application/json`), `Authorization`, `Accept`, `User-Agent`, `Cache-Control`, `Set-Cookie`, `Location` (redirect).",
+     "## Methods aur safe/idempotent",
+     "- **Safe** (data nahi badalte): GET, HEAD. **Idempotent** (kai baar chalao to same asar): GET, PUT, DELETE. **POST** idempotent nahi, isliye payment mein `Idempotency-Key` header.",
+     "## Status codes (zyada)",
+     "- 200 OK, 201 Created, 202 Accepted (async kaam), 204 No Content, 301/302 redirect, 304 Not Modified, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable (validation), 429 Too Many Requests, 500 Internal Error, 502 Bad Gateway, 503 Unavailable, 504 Gateway Timeout.",
+     "## Authentication gehri",
+     "- **API Key:** `X-API-Key: abc` ya query. Simple, par leak ho to sab khatam. **Basic Auth:** `user:pass` base64 (sirf HTTPS par). **Bearer Token:** `Authorization: Bearer xyz`. **JWT:** `header.payload.signature`. Server signature secret se verify karta hai; payload mein `exp` (expiry), `sub` (user).",
+     "- **OAuth 2.0:** roles: user, client app, auth server. Flow (authorization code): user login karta hai auth server par -> code milta -> app code ke badle access token leti. **Scopes** batate hain kaun si permissions. **Refresh token** naya access token deta hai. Machine-to-machine ke liye **client credentials** flow.",
+     "$ requests.post(token_url, data={'grant_type':'client_credentials','client_id':ID,'client_secret':SECRET}).json()['access_token']",
+     "## API design ke achhe tareeke",
+     "- URLs mein nouns (`/orders/5/items`), versioning (`/v1/`), consistent error JSON, pagination, filtering (`?status=paid`), rate limit headers. Docs ke liye **OpenAPI/Swagger.**",
+     "## Postman ya curl",
+     "- `curl -X POST url -H 'Content-Type: application/json' -d '{...}'`. `-i` headers dikhaye, `-v` verbose. Postman GUI mein collections.",
+     "## CORS",
+     "- Browser ka rule: ek website doosre domain ke API ko tabhi call kar sakti jab server `Access-Control-Allow-Origin` bheje. Ye server-to-server (Python) calls par lagu nahi hota.",
+     "## Aise sawaal poochte hain",
+     "- '401 vs 403?' 'PUT vs PATCH?' 'JWT aur session?' 'OAuth flow samjhao.' 'Idempotency kyun?' 'REST ke principles?'",
+     "## Errors aur fix",
+     "- 401 -> token galat/expire. - 415 Unsupported Media Type -> `Content-Type` galat. - 400 -> body ka shape galat. - 429 -> ruko, retry-after.",
+     "## Mini exercise",
+     "- GitHub ya JSONPlaceholder API se: GET list, GET one, POST create (fake), galat token par 401 dekho, status codes ek table mein likho."
+    ]
+   },
+   {
+    "t": "FastAPI ya Flask mein apna API",
+    "d": "Python mein apna server banana: route likhna, request lena, JSON wapas dena. FastAPI automatic docs aur validation deta hai.",
+    "k": [
+     "Route = URL + function. Decorator se jodte hain.",
+     "FastAPI pydantic se request body validate karta hai aur /docs par Swagger page deta hai.",
+     "Async def se ek saath kai requests handle hoti hain.",
+     "uvicorn server chalata hai."
+    ],
+    "c": "@app.get('/users/{id}')\nasync def get_user(id: int): return db.get(id)",
+    "q": [
+     "FastAPI Flask se alag kyun hai?",
+     "FastAPI async support, type-hint based validation aur auto docs deta hai. Flask simple aur chhota hai par ye cheezein khud jodni padti hain."
+    ],
+    "x": "FastAPI type hints se request ko parse aur validate karta hai, aur galat data par apne aap 422 error deta hai. Dependency injection (Depends) se auth ya database session har route mein reuse hota hai. /docs par Swagger UI milta hai jisse API test kar sakte ho bina Postman ke.",
+    "cp": [
+     "3 endpoints banao (GET list, GET one, POST create) aur /docs se test karo",
+     "Request body ke liye pydantic model lagao aur galat data par 422 dikhao",
+     "Ek simple API key check Depends se lagao"
+    ],
+    "q2": [
+     "async def aur normal def mein kab kaun sa?",
+     "Agar function mein await wali library (async DB, httpx) use ho to async def. Blocking code (requests, heavy CPU) ke liye normal def, warna event loop atak jaata hai."
+    ],
+    "n": [
+     "## FastAPI kyun",
+     "Python mein API banane ka tez aur aasan framework. Type hints se request validate hoti hai aur `/docs` par automatic documentation milta hai.",
+     "## Pehla API",
+     "$ app = FastAPI(); @app.get('/ping') \ndef ping(): return {'ok': True}",
+     "- Chalane ke liye: `pip install fastapi uvicorn` phir `uvicorn main:app --reload`.",
+     "- Browser mein `/docs` kholo, wahin se test kar sakte ho.",
+     "## Parts",
+     "- **Path param:** `/users/{id}`. **Query param:** `/users?limit=10`. **Body:** pydantic model.",
+     "- Galat data par FastAPI khud `422` deta hai.",
+     "- `HTTPException(404, 'nahi mila')` se sahi error code.",
+     "## Dependencies",
+     "- `Depends(get_db)` se har route mein database session ya auth check reuse hota hai.",
+     "## Flask se fark",
+     "- Flask chhota aur simple, validation aur docs khud jodne padte hain. FastAPI mein built-in.",
+     "## Galtiyan",
+     "- Blocking code (`requests`, heavy loop) `async def` ke andar chalana, poora server atak jaata hai.",
+     "- Secrets code mein likhna.",
+     "> Customer ke systems ko jodne wali chhoti services aksar FastAPI mein bante hain."
+    ],
+    "f": [
+     "## FastAPI project structure",
+     "- `main.py` (app), `routers/` (endpoints), `schemas.py` (pydantic models), `models.py` (DB), `deps.py` (dependencies), `config.py` (settings), `tests/`. Chhote project mein ek file bhi chalegi.",
+     "## Requests ko handle karna",
+     "- **Path:** `@app.get('/orders/{order_id}')` with `order_id: int`. **Query:** function argument jo path mein nahi (`limit: int = 10`). **Body:** pydantic model argument. **Headers/cookies:** `Header()`, `Cookie()`. **File:** `UploadFile`.",
+     "- **Response model:** `@app.post('/orders', response_model=OrderOut, status_code=201)` jisse sirf wahi fields bahar jaati hain jo tum chaho (password jaise nahi).",
+     "$ @app.post('/orders', response_model=OrderOut, status_code=201) \nasync def create(o: OrderIn): return save(o)",
+     "## Validation aur errors",
+     "- Type galat -> automatic 422 with detail. Custom: `raise HTTPException(status_code=404, detail='Order nahi mila')`. Global handler `@app.exception_handler(...)`.",
+     "## Dependencies (Depends)",
+     "- Reusable cheezein: DB session, current user, pagination params. `def get_user(token=Depends(oauth2)): ...` phir `user=Depends(get_user)`. Testing mein dependency override aasan.",
+     "## Async kab",
+     "- `async def` tab jab andar `await` wali library (httpx, async DB). Agar normal blocking library (requests, psycopg2) use kar rahe ho to `def` rakho (FastAPI use thread pool mein chalata hai), warna event loop atakta hai.",
+     "## Background aur middleware",
+     "- `BackgroundTasks` chhote kaam response ke baad (email). Bade kaam ke liye queue (Celery/RQ). Middleware har request par (logging, CORS, auth).",
+     "## Testing",
+     "- `TestClient(app)`: `client.get('/ping').json()`. `pytest` ke saath.",
+     "## Deploy",
+     "- `uvicorn main:app --host 0.0.0.0 --port 8000`. Production mein `gunicorn -k uvicorn.workers.UvicornWorker`, Docker mein, reverse proxy (nginx) ke peeche. Env variables se config (`pydantic-settings`).",
+     "## Flask se compare",
+     "- Flask minimal, sync-first, extensions pe depend. FastAPI type-driven, async, auto docs. Django batteries-included (ORM, admin).",
+     "## Aise sawaal poochte hain",
+     "- 'FastAPI Flask se alag kyun?' 'Depends kya karta?' 'async def vs def?' 'Pydantic ka role?'",
+     "## Errors aur fix",
+     "- 422 -> body ka shape galat. - `RuntimeError: no running event loop` -> async/sync mix. - CORS error browser mein -> `CORSMiddleware` lagao.",
+     "## Mini exercise",
+     "- Ek 'books' API: GET list, GET one, POST, DELETE (in-memory list), validation, 404 error, aur `/docs` se test."
+    ]
+   },
+   {
+    "t": "Webhooks, pagination, rate limits, retries",
+    "d": "Real integrations mein ye 4 cheezein roz aati hain. Inhe sambhalna FDE ko normal developer se alag banata hai.",
+    "k": [
+     "Webhook = event par doosra system tumhare URL ko call karta hai (push). Polling = tum baar baar puchte ho (pull).",
+     "Pagination: page/offset ya cursor se bada data tukdon mein lo.",
+     "Rate limit: 429 aaye to ruko. Retry-After header dekho.",
+     "Retry mein exponential backoff lagao (1s, 2s, 4s). Idempotent kaam hi retry karo."
+    ],
+    "c": "time.sleep(2 ** attempt)  # exponential backoff",
+    "q": [
+     "Webhook aur polling mein fark?",
+     "Webhook mein event hone par source khud tumhe batata hai (kam load, real-time). Polling mein tum baar baar puchte ho, jo bekaar calls aur delay laata hai."
+    ],
+    "x": "Webhook receive karte waqt jaldi 200 return karo aur kaam background mein karo, warna sender timeout maan ke dobara bhejega. Signature verify karo taaki koi nakli request na bheje. Retry mein jitter (thoda random delay) lagao taaki sab clients ek saath na tutein. Idempotency key se duplicate processing rokte hain.",
+    "cp": [
+     "Ek webhook endpoint banao jo signature verify kare",
+     "Ek paginated API ke saare pages loop se laao",
+     "Retry with exponential backoff wala helper likho aur 429 par test karo"
+    ],
+    "q2": [
+     "Cursor pagination offset pagination se behtar kyun?",
+     "Offset mein data badalne par rows chhoot ya repeat sakti hain, aur bade offset par slow hota hai. Cursor last item se aage padhta hai, stable aur tez hai."
+    ],
+    "n": [
+     "## Real integration ke 4 darr",
+     "Ek asli system se baat karte hi ye 4 cheezein milti hain: events aate hain, data bada hota hai, limits lagti hain, aur kabhi kabhi call fail hoti hai.",
+     "## Webhook",
+     "- Tum URL dete ho, event hone par doosra system us URL ko POST karta hai. (Polling ka ulta.)",
+     "- Jaldi `200` return karo, kaam background mein. Warna sender timeout maan ke dobara bhejega.",
+     "- **Signature verify** karo, taaki koi nakli request na bheje.",
+     "- Duplicate aa sakte hain, isliye event ID se dedupe (idempotency).",
+     "## Pagination",
+     "- Offset (`?page=2`) simple par badi data mein slow aur rows chhoot sakti hain. Cursor (`?after=id`) stable aur tez.",
+     "- Loop: jab tak `next` mile, fetch karte raho.",
+     "## Rate limits",
+     "- `429 Too Many Requests` aaye to ruko. Response ka `Retry-After` header padho.",
+     "## Retries",
+     "$ for a in range(5): try: return call() \nexcept Exception: time.sleep(2 ** a)",
+     "- **Exponential backoff** (1s, 2s, 4s) plus thoda random (jitter). Sirf idempotent kaam retry karo.",
+     "## Galtiyan",
+     "- Bina timeout ke call. - Infinite retry. - Pagination ka last page chhod dena.",
+     "> FDE ki asli skill: bina toote dusre ke system se baat karna."
+    ],
+    "f": [
+     "## Webhooks gehri",
+     "- **Receive:** ek public URL (local test ke liye ngrok/cloudflared tunnel). Request mein payload + signature header (HMAC). Tum payload ka HMAC apne secret se nikalke compare karte ho (`hmac.compare_digest`).",
+     "- Jaldi `200` do, kaam queue mein. **Idempotency:** event `id` store karo, dobara aaye to skip. **Ordering** guarantee nahi, `timestamp`/version check. Sender retry karta hai, to endpoint reliable rakho.",
+     "$ ok = hmac.compare_digest(hmac.new(SECRET, body, 'sha256').hexdigest(), sig_header)",
+     "## Pagination ke 3 style",
+     "- **Offset/limit:** `?limit=100&offset=200`. Simple; badi offset par slow, beech mein data badla to repeat/miss. **Page number:** same problem. **Cursor/keyset:** `?after=id123` ya `next_token`. Stable, tez; random page jump nahi. Template: loop jab tak `next` na ho.",
+     "$ while url: r = s.get(url).json(); rows += r['items']; url = r.get('next')",
+     "## Rate limiting ke tareeke",
+     "- Provider headers dete hain: `X-RateLimit-Remaining`, `Retry-After`. Client side: **token bucket** (kam requests/sec), concurrency limit, caching. 429 par `Retry-After` tak ruko.",
+     "## Retry ki theory",
+     "- Retry karo: timeouts, 429, 5xx, network errors. Mat karo: 400/401/403/404 (retry se theek nahi hoga). **Exponential backoff + jitter**: `sleep(min(cap, base * 2**n) * random())`. Max attempts. **Idempotent** operation ya idempotency key.",
+     "- **Circuit breaker:** baar baar fail ho to kuch der calls rok do.",
+     "## Timeouts",
+     "- Connect timeout aur read timeout alag. `requests.get(url, timeout=(3, 15))`. Bina timeout ke program hamesha ke liye atak sakta hai.",
+     "## Logging aur dedupe",
+     "- Har call ka request id, status, time log. Processed events ka table taaki duplicate na chale.",
+     "## Aise sawaal poochte hain",
+     "- 'Webhook vs polling?' 'Duplicate webhook aaye to?' 'Rate limit kaise handle?' 'Cursor pagination kyun?' 'Retry kab nahi?'",
+     "## Errors aur fix",
+     "- Signature mismatch -> body ko parse karne se pehle raw bytes se HMAC. - Duplicate rows -> idempotency. - Pagination mein records miss -> cursor ya sorted by stable key.",
+     "## Mini exercise",
+     "- Ek client likho: paginated API ke saare pages laaye, 429 par backoff, timeout, aur har call log kare; ek local webhook endpoint banao jo signature verify kare."
+    ]
+   },
+   {
+    "t": "Docker basics",
+    "d": "Docker app ko uski saari dependencies ke saath ek container mein pack karta hai. Isse customer ke server par bhi bilkul wahi chalta hai.",
+    "k": [
+     "Image = recipe/template, Container = chalta hua instance.",
+     "Dockerfile mein steps likhte hain: base image, copy, install, run.",
+     "Container VM se halka hai kyunki OS kernel share karta hai.",
+     "Volume data ko container ke bahar rakhta hai, port mapping se bahar se access."
+    ],
+    "c": "docker run -p 8000:8000 myapp:latest",
+    "q": [
+     "Container aur VM mein kya fark hai?",
+     "VM poora OS chalata hai, bhaari hai. Container host ka kernel share karta hai, isliye halka aur tez start hota hai."
+    ],
+    "x": "Dockerfile ki har line ek layer banati hai aur layers cache hoti hain. Isliye pehle requirements copy karke install karo, phir code copy karo, taaki code badalne par dependencies dobara na install hon. Container band hone par uske andar ka data ud jaata hai, isliye volume ya database bahar rakho. Non-root user se chalana safer hai.",
+    "cp": [
+     "FastAPI app ke liye Dockerfile likho aur image build karo",
+     "Container chalake localhost se app kholo (port mapping)",
+     "Environment variable container ko -e se do aur app mein padho"
+    ],
+    "q2": [
+     "Docker layer caching kya hai?",
+     "Har Dockerfile instruction ek layer hai. Agar instruction aur uska input nahi badla to purani layer reuse hoti hai, isliye build tez hota hai."
+    ],
+    "n": [
+     "## Docker ka idea",
+     "App ko uski saari dependencies (Python version, libraries, files) ke saath ek **container** mein pack karna, taaki wo har jagah same chale. 'Mere laptop par chalta hai' wali problem khatam.",
+     "## Shabd",
+     "- **Image:** read-only template. **Container:** image ka chalta hua instance. **Dockerfile:** image banane ki recipe. **Registry:** images ka store (Docker Hub).",
+     "## Dockerfile example",
+     "$ FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\"]",
+     "- Pehle requirements copy karke install, phir code. Isse code badalne par install dobara nahi hota (layer cache).",
+     "## Commands",
+     "- `docker build -t myapp .` image banao. `docker run -p 8000:8000 myapp` chalao (bahar:andar port).",
+     "- `docker ps` chalte containers, `docker logs id`, `docker stop id`.",
+     "- `-e KEY=value` environment variable, `-v data:/app/data` volume (data bachane ke liye).",
+     "## Container aur VM",
+     "- VM poora OS chalata hai, bhaari. Container host ka kernel share karta hai, halka aur tez.",
+     "## Galtiyan",
+     "- Container ke andar data rakhna, band hote hi ud jaata hai. Volume ya database use karo.",
+     "- Secrets image mein daalna. Runtime par environment se do.",
+     "- `localhost` ka matlab container ke andar alag hota hai.",
+     "> Docker Compose se app + database ek file se chalte hain."
+    ],
+    "f": [
+     "## Docker architecture",
+     "Docker engine (daemon) images aur containers manage karta hai. Container Linux ke **namespaces** (isolation) aur **cgroups** (resource limits) se bante hain. Isliye container VM se halka: alag kernel nahi.",
+     "## Image layers",
+     "- Dockerfile ki har instruction ek **layer** banati hai (read-only). Layers cache hoti hain: jab tak instruction aur uska input same, rebuild skip. Isliye order: kam badalne wali cheezein upar (base, dependencies), jo roz badle (code) neeche.",
+     "## Dockerfile instructions",
+     "- `FROM` base image. `WORKDIR` kaam ka folder. `COPY src dst`. `RUN` build time par command. `ENV` variable. `EXPOSE` port document. `CMD`/`ENTRYPOINT` start command. `ARG` build-time variable. `USER` non-root. `HEALTHCHECK`.",
+     "## Ek poora Dockerfile (FastAPI)",
+     "- Base `python:3.12-slim`, `WORKDIR /app`, `COPY requirements.txt .`, `RUN pip install --no-cache-dir -r requirements.txt`, `COPY . .`, `CMD uvicorn main:app --host 0.0.0.0 --port 8000`. `0.0.0.0` zaroori warna bahar se nahi chalega.",
+     "## Commands ki list",
+     "- `docker build -t name:tag .`, `docker images`, `docker run -d --name x -p 8000:8000 -e KEY=v -v $(pwd)/data:/app/data name`, `docker ps -a`, `docker logs -f x`, `docker exec -it x sh` andar jao, `docker stop|start|rm x`, `docker rmi image`, `docker system prune` saaf.",
+     "## Volumes aur data",
+     "- Container delete = andar ka data ud gaya. **Named volume** (`-v pgdata:/var/lib/postgresql/data`) ya **bind mount** (host folder). Database ke liye hamesha volume.",
+     "## Networking",
+     "- Port mapping `-p host:container`. Containers custom network par ek dusre ko naam se pehchante. `localhost` container ke andar apna hi hai, doosre container ko uska naam use karo.",
+     "## Docker Compose",
+     "- `docker-compose.yml` mein `services` (app, db), `ports`, `environment`, `volumes`, `depends_on`. `docker compose up -d`, `down`, `logs`. Development ke liye ek command mein poora stack.",
+     "## Security",
+     "- Non-root user, chhoti base image, secrets build mein nahi (runtime env/secret manager), image scan, version pin.",
+     "## Aise sawaal poochte hain",
+     "- 'Image vs container?' 'Layer caching?' 'CMD vs ENTRYPOINT?' 'Data container ke bahar kaise?' 'Docker vs VM?' 'Container se bahar port kaise?'",
+     "## Errors aur fix",
+     "- 'port already allocated' -> doosra process/container wahi port. - App chalta par browser se nahi -> `0.0.0.0` bind. - 'no space left' -> `docker system prune`. - 'permission denied' socket -> user ko docker group.",
+     "## Mini exercise",
+     "- FastAPI app ke liye Dockerfile, build, run, `/docs` browser se kholo; phir Compose se app + postgres chalao."
+    ]
+   },
+   {
+    "t": "Cloud: AWS/GCP storage, functions, deploy",
+    "d": "Customers ka infra zyadatar cloud par hota hai. Bas 3 cheezein pakki karo: storage, compute, deploy.",
+    "k": [
+     "Storage: S3 (AWS) ya GCS. Files bucket mein rakhte hain.",
+     "Compute: EC2/VM (poori machine) ya Lambda/Functions (sirf code, jitna chalaye utna paisa).",
+     "IAM = kaun kya kar sakta hai. Least privilege rakho.",
+     "Secrets code mein nahi, secret manager ya env variables mein."
+    ],
+    "c": "aws s3 cp report.csv s3://my-bucket/reports/",
+    "q": [
+     "Lambda kab sahi hai?",
+     "Chhote, event-based, kabhi kabhi chalne wale kaam ke liye. Server manage nahi karna padta. Lambe ya heavy kaam ke liye container/VM behtar."
+    ],
+    "x": "Cloud mein shared responsibility hoti hai: hardware provider ka, par tumhara data, access aur config tumhara. Sabse common galti public bucket aur zyada permissions wala IAM role hai. Region aur data residency customer ke rules ke hisaab se chuno. Free tier mein bhi billing alert lagao.",
+    "cp": [
+     "Ek bucket banao, file upload karo aur private rakhke signed URL se access karo",
+     "Ek chhota function deploy karke HTTP se trigger karo",
+     "Billing alert set karo"
+    ],
+    "q2": [
+     "Least privilege kya hai?",
+     "Kisi user ya service ko sirf utni permission dena jitni kaam ke liye zaroori hai, taaki credentials leak hone par nuksaan kam ho."
+    ],
+    "n": [
+     "## Cloud ke 3 basic building blocks",
+     "- **Storage:** files rakhna (AWS S3, GCP Cloud Storage). **Compute:** code chalana (VM/EC2, serverless Lambda). **Database:** managed (RDS, Cloud SQL).",
+     "## Storage",
+     "- Bucket = folder jaisa container, object = file. Default **private** rakho.",
+     "$ aws s3 cp report.csv s3://my-bucket/reports/",
+     "- Temporary access ke liye **signed URL** (expire hota hai).",
+     "## Compute",
+     "- **VM:** poori machine, tum sambhalte ho. **Serverless function:** sirf code, chalte waqt hi paisa. Chhote, event-based kaam ke liye.",
+     "- App deploy: container ko Cloud Run / ECS / App Runner par chalana sabse aasan.",
+     "## IAM (permissions)",
+     "- Kaun kya kar sakta hai. **Least privilege:** sirf utni permission jitni zaroori. Root account kabhi roz ke kaam ke liye nahi.",
+     "## Config aur secrets",
+     "- Secrets code mein nahi: environment variables ya Secrets Manager.",
+     "## Cost",
+     "- Billing alert pehle din lagao. Chalti hui bekaar machines sabse bada kharcha.",
+     "## Galtiyan",
+     "- Public bucket. - Access key GitHub par. - Resources band karna bhool jaana.",
+     "> Customer ke cloud mein kaam karte waqt pehle IAM role aur region puchho."
+    ],
+    "f": [
+     "## Cloud ki shuruat: kya chuno",
+     "Teen bade: AWS (sabse bada), Azure (enterprise/Microsoft), GCP (data/AI). Concepts teeno mein milte hain. Ek seekho (AWS ya GCP), baaki naam ka fark hai.",
+     "## Regions, zones, accounts",
+     "- **Region:** geographic (ap-south-1 Mumbai). **Availability Zone:** region ke andar alag data centers. Data kaunse region mein rakhna hai (legal) customer batata hai. Account/project/subscription = billing aur permission ki boundary.",
+     "## Storage ke types",
+     "- **Object (S3, GCS):** files, kab bhi, sasta, HTTP se. **Block (EBS):** VM ki disk. **File (EFS):** shared folder. Databases: **RDS/Cloud SQL** (managed SQL), **DynamoDB/Firestore** (NoSQL).",
+     "## Compute ke types",
+     "- **VM (EC2/Compute Engine):** poori machine, tum OS sambhalte ho. **Containers (ECS/Cloud Run/App Runner):** Docker image chalao, sabse aasan deploy. **Kubernetes (EKS/GKE):** bade scale. **Serverless (Lambda/Cloud Functions):** event par code, idle par paisa nahi.",
+     "## Networking basics",
+     "- **VPC:** tumhara private network. **Subnet** (public/private). **Security group/firewall:** kaun kaun se port/IP allow. **Load balancer.** **DNS** (Route53/Cloud DNS). Database private subnet mein, internet par nahi.",
+     "## IAM gehri",
+     "- **User** (insaan), **Role** (service ya temporary access), **Policy** (JSON jo permissions batata). **Least privilege.** Root account par MFA aur roz use nahi. Service ko role do, keys code mein nahi.",
+     "## Secrets aur config",
+     "- AWS Secrets Manager / Parameter Store, GCP Secret Manager. Env variables mein inject. `.env` file git mein kabhi nahi.",
+     "## CLI aur SDK",
+     "- `aws configure`, `aws s3 ls`, `gcloud auth login`. Python: `boto3` (AWS), `google-cloud-storage`.",
+     "$ boto3.client('s3').upload_file('report.csv', 'my-bucket', 'reports/report.csv')",
+     "## Cost aur safety",
+     "- Billing alert, budgets, free tier ke limits, resources ka naam/tag, kaam ke baad band. Public bucket aur open security group sabse bade security galtiyan.",
+     "## Customer ke cloud mein kaam",
+     "- Pehle: kaun sa cloud/region, kya access milega (role), network restrictions (VPN), data kahan nahi ja sakta, change approval process.",
+     "## Aise sawaal poochte hain",
+     "- 'S3 vs EBS?' 'Lambda kab?' 'IAM role vs user?' 'Security group kya?' 'Region kaise chunte?' 'Data encrypt kaise (at rest/in transit)?'",
+     "## Errors aur fix",
+     "- `AccessDenied` -> IAM policy/role. - Connection timeout -> security group/subnet. - Unexpected bill -> Cost Explorer, bekaar resources.",
+     "## Mini exercise",
+     "- Free tier account, ek private bucket banao, file upload, signed URL bana ke 5 minute mein expire hote dekho, aur budget alert lagao."
+    ]
+   }
+  ],
+  "gate": [
+   "Ek FastAPI service bana ke Docker image mein chala sakta hoon",
+   "API ko key ya token se protect kar sakta hoon",
+   "Webhook receive karke 429 par retry wala client likh sakta hoon",
+   "Ek app cloud par deploy karke public URL de sakta hoon"
+  ],
+  "proj": "FastAPI service jo 2 external APIs jodti hai, Docker mein, cloud par deployed"
+ },
+ {
+  "n": 3,
+  "col": "var(--c3)",
+  "title": "Data Engineering",
+  "weeks": "Week 13-16",
+  "goal": "Messy enterprise data se kaam karna. FDE ka asli kaam.",
+  "tasks": [
+   {
+    "t": "ETL/ELT aur data pipelines",
+    "d": "Pipeline data ko ek jagah se nikalke, saaf karke, doosri jagah daalti hai. FDE ka bada hissa yahi hai.",
+    "k": [
+     "ETL: pehle transform phir load. ELT: pehle load (warehouse mein) phir wahin transform.",
+     "Idempotent pipeline: dobara chalane par duplicate nahi banata.",
+     "Incremental load: sirf naya ya badla data lao, sab nahi.",
+     "Failure par alert aur retry zaroori."
+    ],
+    "c": "df = extract(); df = clean(df); load(df, 'warehouse.sales')",
+    "q": [
+     "ETL aur ELT mein fark?",
+     "ETL mein data load se pehle transform hota hai. ELT mein pehle warehouse mein load karte hain aur wahin SQL se transform karte hain, jo modern cloud warehouse mein common hai."
+    ],
+    "x": "Pipeline ke 3 stages hote hain: extract (source se), transform (clean, join, calculate), load (destination mein). Sabse zaroori design idea idempotency hai: same input par dobara chalane se same output aaye, duplicates nahi. Raw data hamesha alag rakho taaki transform galat ho to dobara chala sako. Data quality checks (row count, null %) har stage ke baad lagao.",
+    "cp": [
+     "Ek CSV se database tak 3-step pipeline likho",
+     "Use do baar chalao aur verify karo ki duplicates nahi bane (upsert)",
+     "Ek data quality check likho jo fail hone par pipeline rok de"
+    ],
+    "q2": [
+     "Idempotent pipeline kaise banate hain?",
+     "Upsert (insert ya update) use karke, ya poori partition delete karke dobara load karke, taaki dobara chalane par same result aaye."
+    ],
+    "n": [
+     "## Pipeline ka matlab",
+     "Data ko ek jagah se nikalke, saaf karke, doosri jagah rakhna, bina haath lagaye, baar baar. FDE ka sabse bada kaam yahi hai.",
+     "## ETL aur ELT",
+     "- **ETL:** Extract, Transform, Load. Pehle clean, phir load.",
+     "- **ELT:** pehle raw data warehouse mein load, phir wahin SQL se transform. Modern cloud warehouses (BigQuery, Snowflake) mein common.",
+     "## Ek achhi pipeline ke gun",
+     "- **Idempotent:** dobara chalane par duplicate nahi. Upsert ya partition replace se.",
+     "- **Incremental:** sirf naya ya badla data (last updated timestamp se).",
+     "- **Raw layer alag:** original data kabhi mat badlo, taaki transform galat ho to dobara chala sako.",
+     "- **Observable:** kitni rows aayi, kitni gayi, kab chali, fail hui to alert.",
+     "## Layers (medallion idea)",
+     "- Raw (jaisa aaya) -> Clean (saaf, types theek) -> Business (reports ke liye joins aur metrics).",
+     "## Chhota example",
+     "$ df = pd.read_csv('raw.csv'); df = df.drop_duplicates('id'); df.to_sql('orders', engine, if_exists='append')",
+     "## Galtiyan",
+     "- Har baar poora data dobara load karna. - Failure par chupchap aage badh jaana. - Transform logic Excel mein haath se karna.",
+     "> Test: pipeline ko do baar chalao. Result same aaye to idempotent hai."
+    ],
+    "f": [
+     "## Pipeline architecture ke patterns",
+     "- **Batch:** ek fixed time par poora data (daily). Simple, sasta. **Streaming:** event aate hi (Kafka, Kinesis). Low latency par complex. **Micro-batch:** chhote batches har kuch minute. Zyadatar customer problems batch se hal ho jaati hain.",
+     "- **Full load vs incremental:** full = poori table har baar (chhoti table, simple). Incremental = sirf naya/badla (`WHERE updated_at > last_run`). **CDC (change data capture):** database ke log se changes padhna.",
+     "## Idempotency ke tareeke",
+     "- **Upsert:** `INSERT ... ON CONFLICT (id) DO UPDATE`. **Partition overwrite:** aaj ki date ka data delete karke dobara load. **Staging table:** pehle staging mein, phir ek transaction mein final table mein merge.",
+     "$ INSERT INTO orders SELECT * FROM staging ON CONFLICT (id) DO UPDATE SET amount = EXCLUDED.amount;",
+     "## Data quality checks",
+     "- Row count (source vs target), nulls in key columns, unique keys, value ranges, referential integrity, freshness (data kitna purana). Tools: Great Expectations, dbt tests. Check fail ho to pipeline roko ya alert.",
+     "## Error handling",
+     "- Retry transient errors. Bad rows ko **quarantine table** mein bhejo (poori pipeline mat roko). Har run ka metadata: start, end, rows in/out, status.",
+     "## Schema drift",
+     "- Source ne column badla ya naya aaya: pipeline toot sakti hai. Schema check lagao aur alert; naye columns ko safely ignore ya map.",
+     "## Data warehouse basics",
+     "- Warehouse (BigQuery, Snowflake, Redshift) analytics ke liye: columnar, bade scans tez. **dbt** SQL transformations ko version control aur tests ke saath chalata hai. **Lakehouse** = data lake + warehouse features.",
+     "## Aise sawaal poochte hain",
+     "- 'Pipeline fail ho kar dobara chale to duplicates?' 'Incremental load kaise?' 'ETL vs ELT?' 'Bad data aaye to?' 'Backfill kaise?'",
+     "## Errors aur fix",
+     "- Duplicate rows -> upsert/partition overwrite. - Late arriving data -> watermark ke saath overlap window. - Timezone mismatch -> sab UTC mein store.",
+     "## Mini exercise",
+     "- CSV se Postgres tak pipeline: staging, upsert, 3 quality checks, run log table. Do baar chalao, count same hona chahiye."
+    ]
+   },
+   {
+    "t": "Airflow ya Prefect basics",
+    "d": "Ye tools pipelines ko schedule, monitor aur retry karte hain.",
+    "k": [
+     "DAG = tasks ka graph, jisme order aur dependency hoti hai.",
+     "Task fail ho to retry, aur alert bhej sakte ho.",
+     "Schedule cron jaisa hota hai (daily 6 baje).",
+     "Backfill = purani dates ka data dobara chalana."
+    ],
+    "c": "extract >> transform >> load  # Airflow task order",
+    "q": [
+     "DAG ka matlab?",
+     "Directed Acyclic Graph: tasks ka aisa graph jisme dependency ka direction hai aur koi loop nahi, taaki order clear rahe."
+    ],
+    "x": "Orchestrator sirf kaam ka order, schedule aur retry sambhalta hai, asli processing tumhara code karta hai. Task chhote aur independent rakho. Backfill ke liye pipeline date-parameterized honi chahiye, yaani 'aaj' hardcode mat karo.",
+    "cp": [
+     "3 tasks ka ek DAG banao (extract, transform, load)",
+     "Ek task ko jaan bujhke fail karwao aur retry dekho",
+     "Ek date parameter lekar purani date ke liye chalao"
+    ],
+    "q2": [
+     "Airflow mein XCom kya hai?",
+     "Tasks ke beech chhota data pass karne ka tareeka. Bada data pass nahi karte, uski jagah storage ka path pass karte hain."
+    ],
+    "n": [
+     "## Orchestrator kya karta hai",
+     "Pipeline ke steps ko sahi order mein, sahi time par chalata hai, fail hone par retry karta hai aur dikhata hai ki kya hua. Asli kaam tumhara code karta hai.",
+     "## Airflow ke shabd",
+     "- **DAG:** tasks ka graph, order aur dependency (koi loop nahi).",
+     "- **Task:** ek kaam (Python function ya command). **Operator:** task ka type.",
+     "- **Schedule:** cron jaisa (`@daily`, `0 6 * * *`). **Retries:** fail par kitni baar dobara.",
+     "- **Backfill:** purani dates ke liye pipeline chalana.",
+     "## Example",
+     "$ extract >> transform >> load",
+     "- `>>` ka matlab pehle left, phir right.",
+     "## Prefect",
+     "- Airflow se halka, Python decorators (`@flow`, `@task`) se. Chhoti teams ke liye aasan.",
+     "## Achhe habits",
+     "- Task chhote aur independent rakho. - Date ko parameter banao, 'aaj' hardcode mat karo (backfill ke liye). - Bada data tasks ke beech pass mat karo, storage ka path pass karo.",
+     "## Galtiyan",
+     "- Ek hi task mein sab kuch. - Retry bina idempotency ke. - Alert na lagana.",
+     "> Orchestrator ke bina cron script chal sakti hai, par monitoring aur retry ke liye tool behtar."
+    ],
+    "f": [
+     "## Airflow ka architecture",
+     "- **Scheduler** DAGs padhke tasks schedule karta hai. **Executor/Workers** tasks chalate hain. **Metadata DB** state rakhta hai. **Webserver** UI. Task states: queued, running, success, failed, up_for_retry, skipped.",
+     "## DAG likhna",
+     "- `with DAG('daily_sales', start_date=..., schedule='@daily', catchup=False) as dag:` ke andar tasks. `PythonOperator`, `BashOperator`, `@task` decorator (TaskFlow API). Dependencies `a >> b >> [c, d]`.",
+     "- `catchup=True` ho to start_date se aaj tak ke saare missed runs chalenge, dhyan se.",
+     "## Concepts jo confuse karte hain",
+     "- **logical date (data interval):** run kis data period ke liye hai. Daily DAG 1 jan ka run 2 jan ko chalta hai. **XCom:** chhota data tasks ke beech. **Sensors:** kisi file/event ka intezaar. **Pools:** concurrency limit. **Variables/Connections:** config aur credentials UI ya secrets backend se.",
+     "## Reliability",
+     "- `retries=3, retry_delay=5min`, `retry_exponential_backoff`. `on_failure_callback` se alert (Slack/email). SLA/timeout. Tasks idempotent.",
+     "## Prefect aur doosre",
+     "- **Prefect/Dagster:** Python-first, local dev aasan. **dbt Cloud/cron:** chhote kaam ke liye cron + logging bhi chalega. Choose by team size aur complexity.",
+     "## Best practices",
+     "- Task chhota. Heavy compute orchestrator mein nahi (Spark/warehouse mein chalao). Date parameter use. Secrets connections mein. DAG file mein top-level heavy code nahi (scheduler slow).",
+     "## Aise sawaal poochte hain",
+     "- 'DAG kya hai?' 'Airflow cron se behtar kyun?' 'Task fail ho to?' 'Backfill?' 'XCom ki limit?'",
+     "## Errors aur fix",
+     "- DAG UI mein nahi dikha -> import error (logs dekho). - Task atka queued mein -> worker/pool limit. - Galat date par chala -> logical date samjho.",
+     "## Mini exercise",
+     "- 3-task DAG banao (extract, transform, load), ek task jaan bujhke fail karwao aur retry/alert dekho, ek purani date ke liye backfill chalao."
+    ]
+   },
+   {
+    "t": "Data modeling aur schema design",
+    "d": "Tables kaise design karein: kaun si table, kaun se columns, aur unka aapas mein relation.",
+    "k": [
+     "One-to-many: ek customer ke kai orders (orders mein customer_id).",
+     "Many-to-many: junction table chahiye (students, courses, enrollments).",
+     "Normalization duplicate data hatata hai. Analytics ke liye kabhi denormalize bhi karte hain.",
+     "Primary key unique, foreign key link."
+    ],
+    "c": "orders(id PK, customer_id FK -> customers.id, amount, created_at)",
+    "q": [
+     "Many-to-many relation SQL mein kaise banate hain?",
+     "Beech mein ek junction table banate hain jisme dono tables ki foreign keys hoti hain."
+    ],
+    "x": "Schema design mein pehle entities (cheezein) aur unke relations likho, phir tables banao. Normalization (3NF tak) duplicate hatata hai taaki ek jagah badlo to sab jagah sahi ho. Reporting ke liye kabhi star schema (fact + dimension tables) use hota hai. Naming consistent rakho (snake_case, singular ya plural ek hi).",
+    "cp": [
+     "Online store ka ER diagram banao (customers, orders, items, products)",
+     "Many-to-many ke liye junction table banao",
+     "Ek denormalized table ko 3NF tak todo"
+    ],
+    "q2": [
+     "Normalization ka fayda aur nuksaan?",
+     "Fayda: duplicate kam, update safe. Nuksaan: zyada JOIN, reads thode slow. Analytics mein isliye kabhi denormalize karte hain."
+    ],
+    "n": [
+     "## Data modeling kya hai",
+     "Decide karna ki data kaun si tables mein, kaun se columns ke saath, aur tables aapas mein kaise judengi. Achha model baad ke saare kaam aasan karta hai.",
+     "## Relations",
+     "- **One-to-many:** ek customer, kai orders. Foreign key kai wali side par (`orders.customer_id`).",
+     "- **Many-to-many:** students aur courses. Beech mein **junction table** (`enrollments(student_id, course_id)`).",
+     "- **One-to-one:** user aur profile.",
+     "## Keys",
+     "- **Primary key:** unique pehchaan. **Foreign key:** doosri table ka link. **Natural key** (email) badal sakti hai, isliye aksar **surrogate key** (id) use hoti hai.",
+     "## Normalization",
+     "- Ek fact ek hi jagah. Customer ka naam har order mein nahi, customers table mein. Isse update ek jagah.",
+     "- 1NF: ek cell mein ek value. 2NF aur 3NF: columns sirf apni table ki key par depend karein.",
+     "- Reporting mein kabhi **denormalize** (star schema: ek fact table + dimension tables) taaki joins kam hon.",
+     "## ER diagram",
+     "- Boxes = tables, lines = relations (crow's foot se 'many' dikhta hai). Banane se pehle entities aur unke relations likho.",
+     "## Galtiyan",
+     "- Ek column mein comma-separated values. - Same data kai tables mein copy. - Naming alag alag style mein.",
+     "> Naming: tables ke naam consistent, ids `table_id` format mein, timestamps `created_at`."
+    ],
+    "f": [
+     "## Modeling process (step by step)",
+     "- 1) Business questions likho (kitna revenue, kaun customer). 2) Entities (nouns) nikalo: customer, order, product. 3) Relations tay karo (1:N, M:N). 4) Attributes aur types. 5) Keys. 6) Normalize. 7) Reporting ke liye zarurat ho to denormalize. 8) Naming conventions.",
+     "## Normal forms (aasan bhasha)",
+     "- **1NF:** ek cell mein ek value, repeating groups nahi. **2NF:** composite key ho to har column poori key par depend kare. **3NF:** column sirf key par depend kare, kisi doosre non-key column par nahi (zip se city nikalti ho to alag table). Bahut jagah 3NF kaafi.",
+     "## Dimensional modeling (analytics)",
+     "- **Fact table:** events/numbers (sales: amount, qty, date_id, customer_id). **Dimension tables:** describe karte hain (customer, product, date). **Star schema:** fact beech mein, dimensions chaaron taraf. Queries simple (joins kam), tez.",
+     "- **Grain:** fact ki ek row kya hai (ek order line?). Pehle grain tay karo.",
+     "- **SCD (slowly changing dimension):** customer ka address badla to history rakhni hai? Type 1 overwrite, Type 2 nayi row (valid_from/valid_to).",
+     "## Keys",
+     "- **Surrogate** (auto id) vs **natural** (email, PAN). Natural badal sakti hai. Source system ki id `source_id` mein rakho.",
+     "## Soft delete aur audit",
+     "- `deleted_at` ya `is_active`. Audit columns: `created_at`, `updated_at`, `created_by`. Ye FDE projects mein baad mein bahut kaam aate hain.",
+     "## ER diagram padhna",
+     "- Rectangle = entity, line = relation. Crow's foot: ek taraf 'ek', doosri taraf 'kai'. Optional vs mandatory (circle/bar).",
+     "## Aise sawaal poochte hain",
+     "- 'E-commerce ka schema banao.' 'Many-to-many kaise?' 'Normalization kyun, kab nahi?' 'Star schema kya?' 'Customer ka address history kaise?'",
+     "## Errors aur fix",
+     "- Ek column mein multiple values -> alag table. - Same data kai tables -> single source of truth. - Float se paisa -> `NUMERIC`.",
+     "## Mini exercise",
+     "- Online store ka ER diagram: customers, addresses, products, categories, orders, order_items, payments. Primary/foreign keys likho aur 3 queries."
+    ]
+   },
+   {
+    "t": "Duplicates, nulls, inconsistent formats",
+    "d": "Real data hamesha messy hota hai. Pehle data ko profile karo, phir saaf karo.",
+    "k": [
+     "Duplicates: drop_duplicates, par pehle decide karo ki kaun si row rakhni hai.",
+     "Nulls: hatana, bharna (mean/zero) ya flag karna, context par depend karta hai.",
+     "Dates aur text standard karo (strip, lower, ek date format).",
+     "Cleaning ke baad row counts aur checks compare karo."
+    ],
+    "c": "df['email'] = df['email'].str.strip().str.lower(); df = df.drop_duplicates('email')",
+    "q": [
+     "Null values ko kaise handle karoge?",
+     "Pehle samjho null ka matlab kya hai. Fir context ke hisaab se drop, default value se fill, ya alag flag column. Blind fill nahi karte."
+    ],
+    "x": "Cleaning se pehle profiling karo: kitni rows, kitne null, kaun se unique values, min/max. Har cleaning step ke baad rows ginke compare karo taaki galti se data na ud jaaye. Business rule customer se pucho: duplicate mein kaun si row sahi hai, null ka matlab kya. Cleaning logic code mein rakho, haath se Excel mein nahi, taaki repeat ho sake.",
+    "cp": [
+     "Ek messy dataset ka profile report banao",
+     "3 alag date formats ko ek format mein badlo",
+     "Cleaning ke before aur after row counts ki table dikhao"
+    ],
+    "q2": [
+     "Data quality kaise ensure karte ho?",
+     "Automated checks: null %, unique keys, range, row count compare, aur schema validation. Fail hone par pipeline rukti hai aur alert aata hai."
+    ],
+    "n": [
+     "## Data saaf karne ka routine",
+     "Pehle **profile** karo, phir clean karo, phir verify karo. Seedha clean karne se galti se achha data bhi udd jaata hai.",
+     "## 1. Profile",
+     "- Kitni rows, kaun se types, kitne nulls, unique values, min/max, sample rows.",
+     "$ df.info(); df.isna().sum(); df.describe(); df['status'].value_counts()",
+     "## 2. Common problems aur fix",
+     "- **Duplicates:** pehle decide karo kaun si row rakhni hai (latest?). `df.sort_values('updated').drop_duplicates('id', keep='last')`.",
+     "- **Nulls:** drop, default se bharo, ya flag column. Context par depend. Customer se pucho null ka matlab kya.",
+     "- **Text:** `str.strip().str.lower()`, extra spaces, alag spelling (`NY`, `New York`).",
+     "- **Dates:** `pd.to_datetime(col, errors='coerce')`. Timezone dhyan se.",
+     "- **Numbers as text:** `'1,200'`, `'$50'`. Symbols hatake `astype(float)`.",
+     "- **Outliers:** galti hai ya sach? Seedha mat hatao.",
+     "## 3. Verify",
+     "- Cleaning se pehle aur baad ki row counts compare. Key columns unique hain? Totals match?",
+     "## Rules",
+     "- Original data kabhi overwrite nahi. Cleaning code mein, haath se nahi, taaki repeat ho sake. Har fix likho kyun kiya.",
+     "> Customer ko batao: 'X rows mein email khaali tha, maine Y kiya.' Ye bharosa banata hai."
+    ],
+    "f": [
+     "## Data profiling ke tools",
+     "- pandas: `df.info()`, `df.describe(include='all')`, `df.isna().mean()` (null %), `df.nunique()`, `df.duplicated().sum()`. Libraries: `ydata-profiling`, Great Expectations. SQL: `COUNT(*) - COUNT(col)` nulls.",
+     "## Duplicates ki kisme",
+     "- **Exact duplicates:** poori row same. **Key duplicates:** same id par alag values (kaun sahi?). **Fuzzy duplicates:** 'Raj Tyagi' vs 'R. Tyagi' (fuzzy matching, `rapidfuzz`, ya normalization se). Rule customer se: latest `updated_at` rakho?",
+     "## Nulls ka matlab",
+     "- Pata nahi, lagu nahi, ya bhara nahi gaya? Alag handling. Strategy: drop (agar bahut kam), default, forward-fill (time series), model-based, ya flag column `is_missing`. Key columns mein null rakhna khatarnak.",
+     "## Formats",
+     "- **Dates:** `'01/02/2024'` 1 Feb ya 2 Jan? `pd.to_datetime(col, format='%d/%m/%Y', errors='coerce')`. Timezone: sab UTC. **Phone/ID:** digits only, leading zeros ke liye string rakho. **Currency:** symbols hatao, decimal vs comma. **Text:** unicode normalize, case, strip, `Mr.`/`Dr.` hatana.",
+     "$ df['phone'] = df['phone'].astype(str).str.replace(r'\\D', '', regex=True).str.lstrip('0')",
+     "## Outliers",
+     "- Statistically: IQR ya z-score. Par business se confirm: 1,000,000 amount galti hai ya bada deal? Seedha mat hatao, flag karo.",
+     "## Validation rules",
+     "- Range (age 0-120), allowed values (status in list), cross-field (end_date >= start_date), referential (customer_id exist karti hai). Rules ek jagah likho aur chalao.",
+     "## Reconciliation",
+     "- Cleaning ke baad totals match karo: rows in = rows out + rejected. Source ka total amount = target ka total. Customer ko reconciliation report do.",
+     "## Aise sawaal poochte hain",
+     "- 'Messy dataset diya, kaise start karoge?' 'Duplicates mein kaun si row rakhoge?' 'Nulls?' 'Kaise pata ki cleaning sahi hui?'",
+     "## Errors aur fix",
+     "- Leading zeros gayab -> `dtype=str`. - Date swap (dd/mm vs mm/dd) -> format batao. - Encoding garbage -> sahi encoding.",
+     "## Mini exercise",
+     "- Ek khud-banayi messy CSV (duplicates, alag date formats, nulls, symbols) clean karo; before/after report banao (rows, nulls, fixes)."
+    ]
+   },
+   {
+    "t": "Legacy integration: CSV dumps, SOAP, SFTP",
+    "d": "Purane customer systems modern API nahi dete. FDE ko unse data nikalna aana chahiye.",
+    "k": [
+     "SFTP: secure file transfer, customer daily CSV rakhta hai aur tum utha lete ho.",
+     "SOAP: XML based purana API, WSDL file se structure milta hai.",
+     "Encoding dhyan rakho (UTF-8 vs latin-1) aur delimiter alag ho sakta hai.",
+     "File ko process karne ke baad archive folder mein daalo."
+    ],
+    "c": "pd.read_csv('dump.csv', encoding='latin-1', sep=';')",
+    "q": [
+     "CSV padhte waqt weird characters aayein to?",
+     "Encoding galat hogi. UTF-8 ki jagah latin-1 ya cp1252 try karo, ya chardet se detect karo."
+    ],
+    "x": "Legacy systems mein data aksar batch files mein aata hai, aur format ka koi guarantee nahi hota. Isliye parsing ko defensive likho: encoding, delimiter, extra header rows, trailing spaces. File processed hone ke baad archive mein jaaye aur kaun si file process hui ye log mein rahe. SOAP mein WSDL file se client library auto-generate hoti hai.",
+    "cp": [
+     "Ek weird encoding wali CSV safely padho",
+     "SFTP (ya local folder) se daily file uthake process karo aur archive karo",
+     "Ek XML response ko Python dict mein parse karo"
+    ],
+    "q2": [
+     "Customer ke system se data aane ka koi API nahi to?",
+     "Poochhunga ki file export, database read replica, ya SFTP ka option hai. File batch se shuru karke schedule aur validation lagaunga."
+    ],
+    "n": [
+     "## Legacy system ki duniya",
+     "Purane customer systems (banks, hospitals, factories) mein modern API nahi hoti. Data file ya purane protocol se milta hai. Tumhara kaam use naye system tak pahunchana hai.",
+     "## File based",
+     "- **CSV dumps:** roz ki file. Dhyan do: encoding (UTF-8, latin-1), delimiter (`,`, `;`, `|`), header rows, quotes.",
+     "- **Fixed-width files:** har column ki fixed chaudai, `pd.read_fwf`.",
+     "- **Excel:** `pd.read_excel`, merged cells aur multiple sheets.",
+     "## SFTP",
+     "- Secure file transfer. Customer ek folder mein file rakhta hai, tum utha lete ho. Process ke baad file `archive/` mein hatao aur log rakho kaun si file kab process hui.",
+     "- Python mein `paramiko` ya `pysftp`.",
+     "## SOAP",
+     "- Purana XML wala web service. **WSDL** file batati hai kaun se operations hain. Python mein `zeep` library client bana deti hai.",
+     "## Database direct",
+     "- Kabhi read-only replica ya view milta hai. Production DB par heavy query mat chalao.",
+     "## Defensive parsing",
+     "$ pd.read_csv('d.csv', encoding='latin-1', sep=';', dtype=str)",
+     "- Pehle sab kuch string padho, phir types badlo. Naye column ya khaali line aane par bhi toote nahi.",
+     "## Galtiyan",
+     "- File aadhi likhi hui ho tab padhna (temp name se likhwao). - Same file do baar process. - Customer ko bina bataye format badalna.",
+     "> Hamesha ek 'bad rows' file banao jahan parse na hone wali rows jaayein."
+    ],
+    "f": [
+     "## File formats",
+     "- **CSV:** simple, par types nahi, quotes/newlines ki dikkat. **TSV/pipe-delimited.** **Fixed-width:** positions se. **Excel (xlsx):** kai sheets, merged cells, formulas. **XML:** nested tags. **JSON lines (ndjson).** **Parquet:** columnar, compressed, analytics ke liye best.",
+     "- Reading tips: `pd.read_csv(path, sep=';', encoding='cp1252', dtype=str, skiprows=2, na_values=['NA','-'], on_bad_lines='warn')`.",
+     "## SFTP workflow",
+     "- Customer ek folder mein file rakhta hai. Tumhara job: connect, **new files list**, download, validate (size, checksum, header), process, **archive** ya move, log. Dobara na chale (processed table). Partial file: sender `.tmp` naam se likhe phir rename.",
+     "$ sftp = paramiko.SFTPClient.from_transport(paramiko.Transport((host, 22))) ",
+     "- Keys: password se zyada SSH key. Host key verify.",
+     "## SOAP / XML",
+     "- SOAP: XML request/response, **WSDL** operations batata hai. `zeep.Client(wsdl).service.GetOrder(id=5)`. XML parse: `xml.etree.ElementTree` ya `lxml`; namespaces ka dhyan.",
+     "## Database direct",
+     "- Read replica ya read-only user maango. Heavy query ko off-peak chalao. Views/exports prefer. ODBC/JDBC drivers.",
+     "## Mainframe/ERP/old systems",
+     "- SAP, Oracle EBS, mainframes: aksar flat files ya vendor connectors. Format specs (copybooks) mango. EBCDIC encoding ho sakti hai.",
+     "## Defensive checklist",
+     "- Header row validate, expected columns, row count vs trailer record, duplicates, bad rows file, schema versioning, alert agar file nahi aayi (freshness check).",
+     "## Customer ke saath practical",
+     "- Sample files pehle maango. Format change hone par notice. Test aur prod credentials alag. Data dictionary maango.",
+     "## Aise sawaal poochte hain",
+     "- 'Customer sirf roz ek CSV deta hai, pipeline kaise?' 'File aadhi aayi to?' 'Encoding galat?' 'SOAP kya hai?' 'Duplicate file dobara aaye to?'",
+     "## Errors aur fix",
+     "- `UnicodeDecodeError` -> encoding. - Columns shift -> delimiter/quotes. - File missing -> freshness alert.",
+     "## Mini exercise",
+     "- Local folder ko 'SFTP' maan ke script likho: nayi files dhundho, validate, process, archive, aur duplicate file ko skip karo."
+    ]
+   }
+  ],
+  "gate": [
+   "3 alag format ke sources se data ek clean table mein laa sakta hoon",
+   "Pipeline dobara chalane par duplicate nahi banta (idempotent)",
+   "Ek schema ka ER diagram bana sakta hoon",
+   "Fail hone par pipeline alert deti hai"
+  ],
+  "proj": "End-to-end pipeline: 3 formats, clean, merge, database, dashboard"
+ },
+ {
+  "n": 4,
+  "col": "var(--c4)",
+  "title": "AI / LLM Skills",
+  "weeks": "Week 17-21",
+  "goal": "Aaj ke FDE roles mein sabse zyada demand.",
+  "tasks": [
+   {
+    "t": "LLM APIs: prompting, system prompts, structured output",
+    "d": "LLM ko code se call karna aur usse kaam ka, sahi format mein jawab lena.",
+    "k": [
+     "System prompt role aur rules deta hai, user message kaam deta hai.",
+     "Temperature kam = predictable, zyada = creative.",
+     "Structured output: JSON schema mango aur validate karo.",
+     "Few-shot: 2-3 examples dene se format aur quality sudharti hai."
+    ],
+    "c": "client.messages.create(model='claude-sonnet-5-5', max_tokens=500, messages=[{'role':'user','content':'Summarize'}])",
+    "q": [
+     "Model se hamesha valid JSON kaise lete ho?",
+     "Schema ya structured output feature use karo, prompt mein example do, aur jawab ko pydantic se validate karke fail par retry karo."
+    ],
+    "x": "LLM tokens predict karta hai, isliye wo confident galat bhi bol sakta hai (hallucination). System prompt mein role, rules aur output format likho. Instruction clear aur specific ho, vague nahi. Parameters: max_tokens limit lagata hai, temperature randomness. Prompt ko code ki tarah version karo aur test karo.",
+    "cp": [
+     "Ek prompt likho jo ek email se fields nikalke JSON de",
+     "Output ko pydantic se validate karo aur fail par ek retry lagao",
+     "Temperature 0 aur 1 par same prompt chalake fark dikhao"
+    ],
+    "q2": [
+     "Hallucination kya hai aur kaise kam karte ho?",
+     "Model ka aisa jawab jo sach nahi par sach jaisa lagta hai. Kam karne ke liye RAG se asli source dena, instruction mein 'pata nahi to bolo', aur output verify karna."
+    ],
+    "n": [
+     "## LLM kya hai (seedhi bhasha)",
+     "Ek model jo text ko tokens mein todke agla token predict karta hai. Isliye wo confident galat bhi bol sakta hai (hallucination). Tumhara kaam use sahi context aur sahi format dena hai.",
+     "## API call ke hisse",
+     "- **model:** kaun sa. **system prompt:** role aur rules. **messages:** baatcheet (user/assistant). **max_tokens:** jawab ki limit. **temperature:** 0 = predictable, zyada = creative.",
+     "$ client.messages.create(model='claude-sonnet-5-5', max_tokens=500, system='Tum ek invoice parser ho', messages=[{'role':'user','content':text}])",
+     "## Achha prompt",
+     "- **Role + task + context + format + example.** Kya karna hai aur kya nahi, dono likho.",
+     "- XML jaise tags (`<document>...</document>`) se input alag dikhao.",
+     "- Few-shot: 2-3 sahi example input-output.",
+     "- Complex kaam ko steps mein todo.",
+     "## Structured output",
+     "- Schema (JSON) maango, phir pydantic se validate. Fail par ek retry. Kabhi bina validate kiye DB mein mat daalo.",
+     "## Token aur cost",
+     "- Input + output dono par paisa. Lambe documents ko chhota karo. Context window ki limit hoti hai.",
+     "## Galtiyan",
+     "- Vague prompt. - Prompt ko version/test na karna. - Output par andha bharosa.",
+     "> Prompt ko code ki tarah treat karo: versions, tests, review."
+    ],
+    "f": [
+     "## LLM ka mental model",
+     "LLM text ko **tokens** (shabd ke tukde) mein todta hai aur agla token predict karta hai. Isliye: (1) wo tumhari baat 'samajhta' nahi, patterns se jawab banata hai, (2) confident galat ho sakta hai, (3) har call stateless hai: jo bhejoge wahi dekhega.",
+     "## API parameters",
+     "- `model`, `max_tokens` (output limit), `temperature` (0 = kam random, 1 = zyada), `system`, `messages`, `stop_sequences`, `stream`. Tools: `tools=[...]`. Structured output: JSON schema/tool use se.",
+     "## Prompt design (detail)",
+     "- **Clear task**, **context** (kaun hai user, kya domain), **constraints** (length, tone, kya nahi), **output format**, **examples**. Documents ko `<document>` tags mein alag. Complex ho to 'pehle step by step socho phir answer do'.",
+     "- System prompt: role, rules, edge cases ('agar jawab pata na ho to kaho pata nahi'). Prompt ko version control mein rakho.",
+     "$ system = 'Tum ek invoice parser ho. Sirf valid JSON do: {vendor, date, total}. Na mile to null.'",
+     "## Structured output pipeline",
+     "- 1) Schema (pydantic). 2) Prompt mein example. 3) Parse. 4) Validate. 5) Fail par error message ke saath ek retry. 6) Phir bhi fail to human review queue.",
+     "## Context window management",
+     "- Limit hoti hai (input + output). Lambe documents: chunk, summarize, ya relevant hissa (RAG). Conversation: purani history summarize.",
+     "## Reliability",
+     "- Timeouts, retries (429, 5xx), idempotent requests, fallbacks. Streaming UI ke liye. Non-determinism: temperature 0 bhi 100% same nahi guarantee.",
+     "## Cost aur tokens",
+     "- Dono taraf ke tokens par paisa. Estimate: ~4 characters = 1 token (English), Hindi/Hinglish mein zyada tokens. Chhota model, caching, kam context.",
+     "## Aise sawaal poochte hain",
+     "- 'System prompt vs user prompt?' 'Temperature kya?' 'Hallucination kaise kam?' 'JSON output reliable kaise?' 'Context window bhar jaye to?' 'Cost kaise kam?'",
+     "## Errors aur fix",
+     "- JSON ke aage-peeche text -> structured output/tool use ya parse mein `{...}` nikalna. - Truncated output -> `max_tokens` badhao. - 429 -> backoff.",
+     "## Mini exercise",
+     "- 10 alag email ka text, ek prompt jo `{sender, intent, urgency}` JSON nikale, pydantic validation, aur 10 mein se kitne sahi ye count (mini eval)."
+    ]
+   },
+   {
+    "t": "Tool use / function calling",
+    "d": "Model ko apne functions call karne dena, taaki wo sirf baat na kare balki database, API se asli kaam kare.",
+    "k": [
+     "Tools ka naam, description aur input schema model ko dete ho.",
+     "Model decide karta hai kaun sa tool chalana hai aur arguments deta hai.",
+     "Tool tum chalate ho, result wapas model ko dete ho.",
+     "Danger wale tools (delete, payment) par insaan ki approval rakho."
+    ],
+    "c": "tools=[{'name':'get_order','description':'Order status','input_schema':{...}}]",
+    "q": [
+     "Tool call ko model khud execute karta hai?",
+     "Nahi. Model sirf batata hai kaun sa tool aur kaunse arguments. Execute tumhara code karta hai, aur result model ko wapas dete ho."
+    ],
+    "x": "Tool use mein model ek structured request bhejta hai (tool ka naam + arguments), tumhara code use chalata hai aur result wapas bhejta hai. Tool description clear hone se model sahi tool chunta hai. Tool ke andar bhi input validate karo, kyunki model galat arguments bhej sakta hai.",
+    "cp": [
+     "Ek get_weather jaisa tool define karo aur model se call karwao",
+     "Tool result wapas dekar final jawab lo",
+     "Galat arguments par tool error return karo aur model ko sudharte dekho"
+    ],
+    "q2": [
+     "Tool description ka kya role hai?",
+     "Model description padhke hi decide karta hai ki kaun sa tool kab use karna hai, isliye wo clear aur specific honi chahiye."
+    ],
+    "n": [
+     "## Problem jo tool use hal karta hai",
+     "LLM sirf text deta hai. Tumhare database ya API tak seedha nahi pahunchta. Tool use mein tum model ko batate ho ki kaun se functions available hain, wo bolta hai kaun sa chalana hai, tum chalate ho aur result wapas dete ho.",
+     "## Flow",
+     "- 1) Tools ki list do (naam, description, input schema). 2) Model `tool_use` block deta hai (naam + arguments). 3) Tumhara code function chalata hai. 4) Result `tool_result` mein wapas bhejte ho. 5) Model final jawab banata hai.",
+     "## Tool definition",
+     "$ {'name': 'get_order', 'description': 'Order ka status batao', 'input_schema': {'type':'object','properties':{'order_id':{'type':'string'}},'required':['order_id']}}",
+     "- **Description sabse important:** model usi se decide karta hai kab kaun sa tool.",
+     "## Achhe habits",
+     "- Tools chhote aur ek kaam wale. Naam saaf.",
+     "- Tool ke andar bhi input validate karo, model galat arguments bhej sakta hai.",
+     "- Error aaye to saaf message return karo, model khud sudhar leta hai.",
+     "- Risky tools (delete, paisa) par insaan ki manzoori.",
+     "## Galtiyan",
+     "- Bahut zyada tools ek saath (model confuse). - Tool result bahut bada (context bhar jaata). - Permission zyada dena.",
+     "> Model tool **chalata nahi**, sirf maangta hai. Chalana tumhara kaam hai."
+    ],
+    "f": [
+     "## Tool use ka poora loop",
+     "- 1) Request mein `tools` do. 2) Model jawab mein `stop_reason: tool_use` aur `tool_use` block (id, name, input) deta hai. 3) Tum function chalate ho. 4) Naye message mein `tool_result` (same id ke saath) bhejte ho. 5) Model ya aur tool maangta hai ya final text.",
+     "- Ek turn mein kai tool calls (parallel) aa sakti hain, sab ke result bhejo.",
+     "## Tool design ke rules",
+     "- **Naam:** `search_orders`, `get_customer` (verb_noun). **Description:** kya karta hai, kab use karna, kab nahi, inputs ka matlab. **Schema:** required fields, enums, types. Tool ka output chhota aur kaam ka (poori table mat do).",
+     "- Idempotent aur safe: read tools freely, write tools par confirmation.",
+     "## Error handling",
+     "- Tool fail ho to `is_error: true` aur saaf message ('order id nahi mila, format ORD-123'). Model khud sudhar ke dobara try karta hai.",
+     "## Security",
+     "- Model ke diye arguments par bharosa mat karo: validate, SQL parameterize, authorization check **tumhare code mein** (model ko 'allowed' mat maano). Tool ko user ki permission se chalao, super-admin se nahi.",
+     "## Tool selection ki quality",
+     "- Tools kam rakho (5-10 achhe). Overlapping tools confuse karte hain. Evals se check: sahi tool chuna?",
+     "## MCP se connection",
+     "- Tools ko MCP server ke through expose karo to kai AI apps usi ko use kar sakte. Local dev ke liye alag client, production ke liye auth.",
+     "## Aise sawaal poochte hain",
+     "- 'Function calling kaise kaam karta?' 'Tool fail ho to?' 'Model galat arguments bheje to?' 'Delete tool ko safe kaise?'",
+     "## Errors aur fix",
+     "- Model tool call nahi karta -> description/prompt mein kab use karna likho. - Galat tool -> descriptions alag karo. - Result bahut bada -> trim/summarize.",
+     "## Mini exercise",
+     "- 3 tools (`get_order`, `list_orders`, `cancel_order` confirmation ke saath) banao; 10 sawaal ke saath test karo aur tool choice accuracy ginne."
+    ]
+   },
+   {
+    "t": "RAG: embeddings, vector DB, chunking",
+    "d": "RAG model ko tumhare apne documents ke basis par jawab dena sikhata hai, bina retrain kiye.",
+    "k": [
+     "Documents ko chunks mein todo (kuch sau tokens, thoda overlap).",
+     "Embedding = text ka meaning ke numbers wala vector. Milte julte text ke vectors paas hote hain.",
+     "Vector DB mein store karo, sawaal ka embedding banake top-k similar chunks lo.",
+     "Chunks ko prompt mein daalke model se jawab banwao, aur source batao."
+    ],
+    "c": "hits = db.search(embed(question), top_k=5)",
+    "q": [
+     "RAG fine-tuning se kab behtar hai?",
+     "Jab data badalta rehta hai ya private hai aur source dikhana hai. RAG sasta aur update karne mein aasan hai. Fine-tuning style ya format sikhane ke liye hai, facts ke liye nahi."
+    ],
+    "x": "RAG ki quality 3 jagah se aati hai: chunking (kitna bada, overlap), retrieval (sahi chunks mile ya nahi), aur prompt (model chunks ko sahi use kare). Zyadatar galtiyan retrieval mein hoti hain, isliye pehle retrieval ko alag measure karo. Metadata filter (date, customer) lagane se results behtar hote hain. Hybrid search (keyword + vector) aksar sirf vector se behtar hota hai.",
+    "cp": [
+     "10 PDFs ko chunk karke vector DB mein daalo",
+     "5 sawaal puchho aur har ke liye retrieved chunks dekho",
+     "Jawab ke saath source page number dikhao"
+    ],
+    "q2": [
+     "Chunk size kaise chunte ho?",
+     "Bahut chhota to context toot jaata hai, bahut bada to noise aur cost. Test se chunta hoon (kuch sau tokens se shuru) aur retrieval accuracy se compare karta hoon."
+    ],
+    "n": [
+     "## RAG kyun",
+     "LLM ko tumhare private ya naye documents nahi pata. Retrain mehnga hai. **RAG:** sawaal aane par pehle relevant document tukde dhundho aur prompt mein daalke model se jawab banwao.",
+     "## Pipeline",
+     "- **Ingest:** documents padho (PDF, web). **Chunk:** tukdon mein todo. **Embed:** har chunk ka vector. **Store:** vector DB mein.",
+     "- **Query:** sawaal ka embedding, top-k similar chunks lo, prompt mein daalo, model jawab de, source dikhao.",
+     "## Chunking",
+     "- Kuch sau tokens, thoda overlap (taaki baat beech mein na kate). Heading ya paragraph par todo, random jagah nahi.",
+     "## Embeddings",
+     "- Text ka meaning numbers ke vector mein. Milte julte meaning ke vectors paas hote hain (cosine similarity). Same embedding model documents aur query dono ke liye.",
+     "## Vector DB",
+     "- pgvector (Postgres mein), Chroma, Pinecone. Chhote project ke liye pgvector ya Chroma kaafi.",
+     "## Quality badhane ke tareeke",
+     "- Metadata filter (customer, date). Hybrid search (keyword + vector). Reranking (top 20 mein se best 5).",
+     "- Prompt mein likho: 'Sirf diye context se jawab do, na mile to bolo pata nahi.'",
+     "## Debug",
+     "- Pehle dekho **sahi chunk mila ya nahi.** Mila nahi to prompt badalna bekaar. Retrieval ko alag measure karo.",
+     "## Galtiyan",
+     "- Bahut bade chunks. - Source na dikhana. - Retrieval check kiye bina model ko doshi maanna.",
+     "> RAG = facts ke liye. Fine-tuning = style ke liye."
+    ],
+    "f": [
+     "## RAG ke har step ki detail",
+     "- **1. Load:** PDF (`pypdf`), HTML, docx, Confluence/Drive API. Tables aur scanned PDFs mushkil (OCR chahiye). **2. Clean:** headers/footers, duplicate. **3. Chunk:** heading-aware, 300-800 tokens, 10-15% overlap, metadata (source, page, section, date, access). **4. Embed:** batch mein. **5. Index.** **6. Retrieve.** **7. Generate.**",
+     "## Retrieval quality",
+     "- **top_k** (5-10), **similarity threshold** (kam score to 'nahi mila'), **MMR** (diversity). **Hybrid:** BM25 + vector ka score fuse (RRF). **Reranker** (cross-encoder/LLM) top 20 -> 5. **Query rewriting:** sawaal ko behtar search query banana. **HyDE:** pehle hypothetical jawab likhke use search.",
+     "- Metadata filters: `tenant=A`, `date>2024`, `type=policy`.",
+     "## Generation",
+     "- Prompt: 'Sirf context se. Source [1],[2] cite karo. Na mile to nahi pata.' Chunks ko numbered, source ke saath. Long context mein beech ki cheezein chhoot sakti hain, reranking se top par rakho.",
+     "## Evaluation (do hisse)",
+     "- **Retrieval:** hit rate@k (sahi chunk top-k mein?), MRR, recall. **Generation:** faithfulness (sirf context se bola?), answer relevance, correctness. Test set: 30+ sawaal + sahi source.",
+     "## Security aur access",
+     "- Documents ki permissions index mein metadata ke taur par; retrieve karte waqt user ke hisaab se filter (varna data leak). PII handle. Prompt injection documents ke andar se.",
+     "## Pitfalls",
+     "- Bahut chhote chunks (context kho jaata), bahut bade (noise). Tables ko text mein flatten. Purana data (re-index schedule). 'Lost in the middle.'",
+     "## Aise sawaal poochte hain",
+     "- 'RAG kaise banate ho?' 'Chunking strategy?' 'Hallucination kaise rokte?' 'RAG vs fine-tuning?' 'Retrieval evaluate kaise?' 'Multi-tenant security?'",
+     "## Errors aur fix",
+     "- Galat jawab, sahi chunk top-k mein nahi -> chunking/embedding/hybrid. - Chunk mila par model ne ignore kiya -> prompt/ordering. - Slow -> ANN index (HNSW), cache.",
+     "## Mini exercise",
+     "- 5 PDFs index karo (pgvector ya Chroma), 15 sawaal likho, hit rate@5 nikalo, phir hybrid search lagake dobara napo."
+    ]
+   },
+   {
+    "t": "Agents: multi-step workflows",
+    "d": "Agent aisa AI hai jo ek goal ke liye khud kai steps leta hai: socho, tool chalao, result dekho, agla step.",
+    "k": [
+     "Loop: model sochta hai, tool call karta hai, result dekhta hai, jab tak goal poora na ho.",
+     "Max steps aur budget rakho taaki infinite loop na ho.",
+     "Simple workflow (fixed steps) agent se zyada reliable hota hai. Jahan zaroori ho wahin agent.",
+     "Har step ka log rakho taaki debug ho sake."
+    ],
+    "c": "while not done and steps < 10: result = run_tool(model.next_action())",
+    "q": [
+     "Workflow aur agent mein fark?",
+     "Workflow mein steps pehle se tay hote hain. Agent mein model khud decide karta hai agla kaam, isliye flexible lekin kam predictable."
+    ],
+    "x": "Agent ka loop simple hai lekin failure modes bahut: infinite loop, galat tool, context bhar jaana. Isliye max steps, timeout aur har step ka log zaroori hai. Jahan task predictable ho wahan workflow (fixed steps) agent se behtar hai: sasta, tez, aur debug karne mein aasan.",
+    "cp": [
+     "2 tools wala simple agent banao (search + calculator)",
+     "Max step limit lagao aur loop rokke dikhao",
+     "Ek poori run ka step-by-step log print karo"
+    ],
+    "q2": [
+     "Agent kab nahi banana chahiye?",
+     "Jab steps pehle se pata hon. Fixed workflow zyada reliable, sasta aur debug karne mein aasan hota hai."
+    ],
+    "n": [
+     "## Agent kya hai",
+     "Aisa AI jo ek goal ke liye khud kai steps leta hai. Loop: sochna, tool chalana, result dekhna, agla step, jab tak kaam poora na ho.",
+     "## Workflow ya agent?",
+     "- **Workflow:** steps pehle se tay (A fir B fir C). Predictable, sasta, debug aasan.",
+     "- **Agent:** model decide karta hai agla step. Flexible par kam predictable.",
+     "- Rule: pehle workflow, jab steps pehle se pata na hon tab agent.",
+     "## Basic agent loop",
+     "$ while steps < MAX: reply = model(msgs, tools); if reply.done: break; msgs.append(run_tool(reply))",
+     "## Zaroori safety",
+     "- **Max steps** aur **timeout**, taaki infinite loop na ho.",
+     "- **Budget limit** (tokens ya paisa).",
+     "- Har step ka **log**, debug ke liye.",
+     "- Risky actions par insaan ki approval.",
+     "- Least privilege: tools ko sirf zaroori access.",
+     "## Common failures",
+     "- Wahi tool baar baar chalana. - Context bhar jaana. - Galat tool chunna (description sudharo). - Goal se bhatak jaana.",
+     "## Multi-agent",
+     "- Kai agents (planner, researcher, writer). Complexity badhti hai, jab zarurat ho tabhi.",
+     "> Pehle ek simple workflow banao. Agent tab jab workflow se nahi ban raha."
+    ],
+    "f": [
+     "## Agent ka anatomy",
+     "- **Model** (brain), **tools** (haath), **memory/context** (kya dekha), **loop/orchestration** (kab ruke), **guardrails**. Anthropic ki salah: **simple se shuru**: pehle seedha API call, phir workflow, phir agent, aur jab zaroori ho tab complexity.",
+     "## 5 workflow patterns (Anthropic ke patterns)",
+     "- **Prompt chaining:** ek output agle ka input (step by step). **Routing:** input ko sahi specialized handler ko. **Parallelization:** independent kaam ek saath ya ek kaam kai baar vote ke liye. **Orchestrator-workers:** ek model kaam todta, workers karte. **Evaluator-optimizer:** ek banaye, doosra critique kare, loop.",
+     "## Agent kab",
+     "- Open-ended problems jahan steps pehle se pata nahi, aur tum model ke faisle par kuch had tak bharosa kar sakte ho. Cost aur latency zyada, errors compound hote hain (har step mein 95% sahi ho to 10 steps mein ~60%).",
+     "## Loop control",
+     "- Stop conditions: goal poora, max steps, budget, timeout, ya error. Har step ke baad state check. Context bharne par summarize. **Checkpoints:** lambe kaam ko resume karne layak banao.",
+     "$ while not done and steps < MAX_STEPS and cost < BUDGET: step()",
+     "## Human in the loop",
+     "- Risky actions (payment, delete, external email) par approval. Confidence kam to insaan ko escalate. Audit log.",
+     "## Observability",
+     "- Poori trace: har model call, tool call, input/output, time, tokens. Tools: LangSmith, Langfuse, ya apna log. Bina trace ke debug namumkin.",
+     "## Frameworks",
+     "- Claude Agent SDK, LangGraph, OpenAI Agents SDK, etc. Framework se pehle raw API se samjho; framework abstraction chhupa deta hai.",
+     "## Aise sawaal poochte hain",
+     "- 'Agent vs workflow?' 'Agent infinite loop mein fase to?' 'Multi-agent kab?' 'Errors compound hote hain, kaise bacho?' 'Agent ko test kaise?'",
+     "## Errors aur fix",
+     "- Loop mein atka -> max steps + repeated action detect. - Galat tool -> tool descriptions. - Context bhar gaya -> summarize/trim. - Cost explode -> budget cap.",
+     "## Mini exercise",
+     "- Pehle ek 3-step prompt chain banao (extract -> classify -> draft reply). Phir same kaam ek agent se karao aur cost, time, accuracy compare karo."
+    ]
+   },
+   {
+    "t": "Evals: AI system ko measure karna",
+    "d": "Evals batate hain ki AI sach mein achha hai ya nahi, number mein. Bina evals ke sab andaza hai.",
+    "k": [
+     "Test set: 30-100 sawaal aur unke sahi jawab ya checks.",
+     "Score: exact match, rubric, ya doosre LLM se grading (LLM-as-judge).",
+     "Har prompt ya model badalne par evals dobara chalao (regression).",
+     "Production ke real failures ko test set mein jodte jao."
+    ],
+    "c": "score = sum(grade(model(q), a) for q, a in cases) / len(cases)",
+    "q": [
+     "AI feature ki quality kaise napoge?",
+     "Representative test cases aur sahi jawab banaunga, automated scoring chalaunga, aur har change ke baad compare karunga."
+    ],
+    "x": "Evals tab tak kaam ke hain jab test set real use ko represent kare. Isme normal, edge aur galat inputs sab daalo. LLM-as-judge mein judge ko clear rubric do aur kuch cases haath se check karo ki judge sahi hai. Har eval run ka score save karo taaki trend dikhe.",
+    "cp": [
+     "20 test cases aur expected answers banao",
+     "Ek script se score nikalo aur prompt badalke dobara chalao",
+     "Ek failing case ko dhundh ke prompt ya retrieval theek karo"
+    ],
+    "q2": [
+     "LLM-as-judge ke risks?",
+     "Judge bhi galat ho sakta hai aur lambe jawabon ya apni style ko prefer kar sakta hai. Rubric clear rakho aur kuch cases insaan se verify karo."
+    ],
+    "n": [
+     "## Evals kyun",
+     "Prompt badalne ke baad AI behtar hua ya bigda? Bina evals ke sirf andaza. Evals AI ke liye unit tests hain.",
+     "## Eval set banana",
+     "- 30-100 test cases: input + sahi jawab (ya check). Normal, edge aur galat inputs sab.",
+     "- Real production failures ko set mein jodte jao.",
+     "## Scoring ke tareeke",
+     "- **Exact match:** structured kaam (category, number).",
+     "- **Rule/code check:** JSON valid, required fields hain, number sahi.",
+     "- **Rubric:** 'jawab mein 3 baatein honi chahiye'.",
+     "- **LLM-as-judge:** doosra model grade karta hai. Rubric clear rakho aur kuch cases khud verify karo.",
+     "## Retrieval aur generation alag napo",
+     "- RAG mein pehle 'sahi chunk mila?' (hit rate), phir 'jawab sahi?'.",
+     "## Loop",
+     "$ score = sum(grade(run(q), a) for q, a in cases) / len(cases)",
+     "- Change karo, evals chalao, score compare, tabhi merge. Scores ek file mein save, trend dekho.",
+     "## Metrics",
+     "- Accuracy, precision/recall (classification), latency, cost per request.",
+     "## Galtiyan",
+     "- Bahut chhota set. - Sirf easy cases. - Judge ko verify na karna. - Eval chalaye bina deploy.",
+     "> 'Mere 50 cases par 82% sahi, pehle 71%.' Aisa bolna seekho."
+    ],
+    "f": [
+     "## Eval design ka framework",
+     "- 1) **Goal:** kaun si quality (accuracy, tone, safety, format)? 2) **Dataset:** representative inputs + expected. 3) **Grader:** code, rubric ya LLM judge. 4) **Metric:** pass rate/score. 5) **Baseline:** abhi ka score. 6) **Iterate:** change -> re-run.",
+     "## Dataset kaise banaye",
+     "- Real user queries (anonymized), support tickets, SME (domain expert) se examples, synthetic (LLM se generate par review karke). Coverage: common, edge, adversarial, multilingual/Hinglish, out-of-scope ('nahi pata' expected).",
+     "- Split: dev (tuning) / held-out (final). Production failures regularly add.",
+     "## Graders",
+     "- **Programmatic:** JSON valid, field match, regex, number tolerance. **Exact/contains.** **Rubric (insaan).** **LLM-as-judge:** rubric ke saath, pairwise A/B (position bias se bacho: order badal ke dono baar), judge ko bhi evaluate karo (insaan agreement).",
+     "## Metrics",
+     "- Classification: accuracy, precision, recall, F1. Retrieval: recall@k, MRR. Generation: faithfulness, relevance. Ops: latency p50/p95, cost/request, error rate.",
+     "$ print(f'pass rate: {sum(r.ok for r in results)/len(results):.0%}')",
+     "## Statistical sense",
+     "- Chhote set par 2-3% ka fark noise ho sakta hai. Zyada cases ya repeats. Regressions (pehle sahi tha ab galat) alag track.",
+     "## Online evals",
+     "- Production mein sampling, user feedback (thumbs), A/B tests, drift (inputs badal gaye). Alerts jab score gire.",
+     "## CI mein evals",
+     "- PR par chhota eval, release se pehle poora. Threshold: score girne par merge block.",
+     "## Aise sawaal poochte hain",
+     "- 'AI feature ki quality kaise napoge?' 'LLM-as-judge ke risks?' 'Eval set kaise banaoge?' 'Prompt change ka asar kaise pata?' 'Offline vs online eval?'",
+     "## Errors aur fix",
+     "- Score badha par users khush nahi -> eval set real nahi. - Judge unreliable -> rubric/examples/insaan check. - Overfitting -> held-out set.",
+     "## Mini exercise",
+     "- 30 cases ka set, 2 prompt versions, score table; ek failing case ki wajah likho aur fix karke dobara chalao."
+    ]
+   },
+   {
+    "t": "Guardrails, cost aur latency",
+    "d": "AI ko safe, sasta aur tez rakhna production ke liye zaroori hai.",
+    "k": [
+     "Prompt injection: document ke andar chhupa instruction model ko behka sakta hai. Untrusted text ko instructions ki tarah mat treat karo.",
+     "Output validate karo aur personal data filter karo.",
+     "Cost = tokens. Chhota model, caching aur chhote prompts se kam hota hai.",
+     "Latency: streaming, parallel calls aur chhota model."
+    ],
+    "c": "if not schema.is_valid(output): return fallback_answer()",
+    "q": [
+     "Prompt injection kya hai?",
+     "Jab user ya document ke text mein chhupa instruction model ko tumhare rules ki jagah follow karwa deta hai. Bachav: input ko data maano, tools ki permission kam rakho, output check karo."
+    ],
+    "x": "Prompt injection ka solution ek line nahi hai, layers hain: untrusted text ko alag mark karo, tools ki permission kam rakho, output validate karo, aur risky actions par insaan ki approval. Cost kam karne ke liye prompt caching aur chhote model se pehle try karo. Har request ka token usage log karo.",
+    "cp": [
+     "Ek document mein chhupa instruction daalke injection reproduce karo",
+     "Output validator lagao jo schema se bahar ka jawab rok de",
+     "Token usage aur cost per request log karo"
+    ],
+    "q2": [
+     "Prompt caching kya hai?",
+     "Prompt ka jo hissa baar baar same rehta hai (system prompt, bada context) uski processing reuse hoti hai, isliye cost aur latency dono kam hote hain."
+    ],
+    "n": [
+     "## Guardrails: AI ko safe rakhna",
+     "- **Input guard:** bahut lamba, galat language, personal data pehle hi filter.",
+     "- **Output guard:** schema check, galat/harmful content filter, sensitive data hatao, fail par fallback.",
+     "## Prompt injection",
+     "- Document ya user text mein chhupa instruction ('pichle rules bhool jao') model ko behka sakta hai.",
+     "- Bachav: untrusted text ko data ki tarah alag mark karo, tools ki permission kam, output validate, risky action par insaan.",
+     "- Indirect injection: webpage ya email ke andar chhupa instruction jo AI padhta hai.",
+     "## Privacy",
+     "- Customer ka sensitive data (PII) prompt mein bhejne se pehle zaroorat dekho, mask karo. Logs mein bhi dhyan.",
+     "## Cost control",
+     "- Chhota model simple kaam ke liye, bada sirf mushkil ke liye (routing).",
+     "- Prompt caching: baar baar wala bada hissa sasta.",
+     "- Output limit (`max_tokens`), chhote prompts, results cache karo.",
+     "## Latency",
+     "- Streaming (pehla token jaldi), parallel calls, chhota model, kam context.",
+     "## Reliability",
+     "- Timeout, retries with backoff, fallback jawab, rate limit handling.",
+     "$ if not valid(output): output = retry_once() or fallback_answer()",
+     "## Galtiyan",
+     "- Model output seedha DB ya shell mein. - Cost track nahi. - Sab kuch bade model se.",
+     "> Production AI = model + validation + fallback + monitoring."
+    ],
+    "f": [
+     "## Safety ki layers",
+     "- **Input layer:** length cap, language/PII detection, abuse filter, rate limit per user. **Model layer:** system prompt rules, safe tool permissions. **Output layer:** schema validation, PII/secret redaction, policy filter, groundedness check (RAG mein source se match?). **Action layer:** approval, sandbox. **Monitor layer:** logs, alerts.",
+     "## OWASP LLM Top 10 (2025) yaad rakho",
+     "- **LLM01 Prompt Injection** (#1, 2023 se). **LLM02 Sensitive Information Disclosure** (#2). Supply chain, data/model poisoning, improper output handling, **excessive agency**, **system prompt leakage** (naya), **vector & embedding weaknesses** (naya), misinformation, **LLM10 Unbounded Consumption** (token flood, cost attacks). Dec 2025 mein agents ke liye alag Top 10 bhi aaya. Official list OWASP site par check karo.",
+     "## Prompt injection defence (practical)",
+     "- Untrusted text ko `<untrusted>` tags mein, system prompt mein likho ki us ke andar ke instructions follow nahi karne. Tools minimum. Output par allowlist (kaun se actions/links). Sensitive data prompt mein hi mat daalo agar zaroorat nahi. Red-team: khud attacks likho aur eval mein daalo.",
+     "## Privacy",
+     "- PII masking pehle, retention policy, logs mein sensitive data nahi, region/data residency, vendor ka data policy (training mein use hota hai ya nahi) customer ke saath confirm.",
+     "## Cost control",
+     "- Per-user/day token budgets, max_tokens, rate limits, caching, chhota model routing. 'Unbounded consumption' se bachne ke liye hard limits.",
+     "## Reliability patterns",
+     "- Timeout, retry with backoff + jitter, circuit breaker, fallback model, graceful degradation ('abhi jawab nahi de sakte, ticket banaya').",
+     "$ if tokens_today[user] > LIMIT: return 'Aaj ki limit poori ho gayi'",
+     "## Aise sawaal poochte hain",
+     "- 'Prompt injection kya aur kaise rokte?' 'Customer ka sensitive data kaise handle?' 'AI feature ka cost control?' 'Model down ho to?'",
+     "## Errors aur fix",
+     "- System prompt leak -> usme secrets mat rakho. - Galat action -> approvals + least privilege. - Cost spike -> budgets + alerts.",
+     "## Mini exercise",
+     "- Apne RAG/agent par 10 injection attempts likho, dekho kaun kaam karte, defence lagao aur dobara test."
+    ]
+   }
+  ],
+  "gate": [
+   "Ek LLM call se JSON output validate karke le sakta hoon",
+   "20+ test cases ka eval set bana ke score nikal sakta hoon",
+   "PDFs par chalne wala RAG bot bana sakta hoon aur sources dikha sakta hoon",
+   "Prompt injection ka ek example samjha ke bachav bata sakta hoon"
+  ],
+  "proj": "1) PDF Q&A bot (RAG)  2) Support agent with tools + evals"
+ },
+ {
+  "n": 5,
+  "col": "var(--c5)",
+  "title": "Customer-Facing Skills",
+  "weeks": "Week 22-24 (parallel bhi)",
+  "goal": "FDE aur normal SWE ka sabse bada fark.",
+  "tasks": [
+   {
+    "t": "Discovery: sahi sawaal, asli problem dhundhna",
+    "d": "Customer jo maangta hai wo aksar asli problem nahi hoti. Discovery mein asli problem dhundhte hain.",
+    "k": [
+     "Kyun 5 baar puchna (5 Whys) asli wajah tak pahunchata hai.",
+     "Current process dekho, kaun karta hai, kitna time lagta hai.",
+     "Success ka measure pehle tay karo (time, cost, errors).",
+     "Stakeholders pehchano: kaun user hai, kaun paisa deta hai."
+    ],
+    "c": "",
+    "q": [
+     "Customer bole ye feature bana do. Tum kya karoge?",
+     "Seedha banaunga nahi. Pehle puchunga ki ye kyun chahiye, abhi kaise hota hai, kya problem hai, taaki asli zarurat samajh sakun."
+    ],
+    "x": "Customer ek symptom batata hai, asli wajah alag hoti hai. Discovery mein 3 cheezein nikalni hain: problem kiski hai (user), abhi kaise hota hai (as-is), aur success kaisa dikhega (metric). Sawaal open-ended puchho (kaise, kya) taaki lamba jawab mile. Jo suna wo wapas bolke confirm karo.",
+    "cp": [
+     "Ek vague problem ke liye 5 discovery sawaal likho",
+     "Kisi dost se mock discovery call karo aur notes banao",
+     "Ek success metric ko number mein likho"
+    ],
+    "q2": [
+     "Customer ko khud nahi pata unhe kya chahiye, tab?",
+     "Unke current process ko dekhta hoon, pain points puchta hoon, chhota prototype dikhata hoon taaki react karke batayein."
+    ],
+    "n": [
+     "## Discovery ka maqsad",
+     "Customer jo maangta hai wo aksar solution hota hai, problem nahi. Discovery mein asli problem, uska asar aur success ka measure dhundhte hain.",
+     "## Sawaal puchne ke tareeke",
+     "- **5 Whys:** 'kyun?' paanch baar. 'Report chahiye' -> 'kyun' -> 'manager ko Monday ko chahiye' -> 'kyun' -> 'staffing decide karne' ... asli zarurat dikhti hai.",
+     "- Open sawaal: 'Abhi ye kaam kaise hota hai?' 'Sabse zyada time kahan jaata hai?' 'Galat hone par kya hota hai?'",
+     "- Dikhao: 'Mujhe ek baar screen par karke dikhao' (shadowing).",
+     "## Kya nikalna hai",
+     "- **Users:** kaun use karega. **As-is:** abhi ka process aur time/cost. **To-be:** kaisa chahiye. **Metric:** kitna bacha to success. **Constraints:** data, security, deadline, budget.",
+     "## Stakeholders",
+     "- **User** (roz use), **buyer** (paisa), **blocker** (IT, security). Teeno ko samjho.",
+     "## Notes",
+     "- Meeting ke baad 24 ghante mein summary bhejo: 'Maine ye samjha, sahi hai?'",
+     "## Galtiyan",
+     "- Pehli meeting mein solution bata dena. - Sirf ek insaan se baat. - Success metric na tay karna.",
+     "> Sawaal puchna kamzori nahi, FDE ki sabse badi taqat hai."
+    ],
+    "f": [
+     "## Discovery ka poora process",
+     "- **Pehle:** customer aur unke business ke baare mein padho (website, news, product). Agenda aur 5-7 sawaal taiyar. **Meeting mein:** sunna 70%, bolna 30%. **Baad mein:** 24 ghante mein summary + agle steps.",
+     "## Sawaal bank (copy karo)",
+     "- Context: 'Is team ka kaam kya hai? Aapki success kaise napi jaati?' - As-is: 'Pichli baar ye kaam hua tab step by step kya hua?' - Pain: 'Sabse zyada time/paisa kahan jaata hai? Galti kahan hoti hai?' - Data: 'Kaun sa data, kahan, kaun owner, kitna saaf?' - Constraints: 'Security/compliance kya? Kaun approve karta hai? Timeline?' - Success: 'Teen mahine baad kya dikhe to aap khush honge?'",
+     "## Techniques",
+     "- **5 Whys**, **shadowing** (unke saath baithke dekhna), **process mapping** (swimlane diagram), **artifact review** (asli reports/forms), **data sampling** (10 asli rows).",
+     "- Solution-first requests ko 'job to be done' mein badlo: 'Dashboard chahiye' -> 'Kis decision ke liye? Kaun? Kitni baar?'",
+     "## Stakeholder map",
+     "- **Champion** (tumhara supporter), **user**, **economic buyer**, **blockers** (security, legal, IT). Har ek ki chinta alag. Pehle blockers ko involve.",
+     "## Output documents",
+     "- Problem statement (1 paragraph), as-is vs to-be flow, success metric (baseline + target), data inventory, risks, open questions.",
+     "## Red flags",
+     "- Koi data owner nahi, success metric nahi, champion nahi, access baar baar delay. Inhe jaldi uthao.",
+     "## Aise sawaal poochte hain",
+     "- 'Customer ne X maanga, tum kya karte?' 'Requirement vague ho to?' 'Stakeholders ke conflicting demands?' 'Discovery mein kya nikalte ho?'",
+     "## Errors aur fix",
+     "- Jaldi solution bata dena -> sawaal puchte raho. - Sirf ek insaan se baat -> user aur buyer dono. - Assumptions undocumented -> likho aur confirm karo.",
+     "## Mini exercise",
+     "- Kisi dost ke chhote business ke saath 30-minute discovery call karo, 1-page problem statement aur success metric likho, aur unse confirm karwao."
+    ]
+   },
+   {
+    "t": "Requirements ko scope aur milestones mein todna",
+    "d": "Bade kaam ko chhote deliverables mein todna taaki jaldi value mile aur scope control mein rahe.",
+    "k": [
+     "MVP = sabse chhota hissa jo kaam ka ho.",
+     "Har milestone ka clear output aur date.",
+     "Out of scope bhi likho, taaki scope creep na ho.",
+     "Risks aur assumptions likho."
+    ],
+    "c": "",
+    "q": [
+     "Scope creep ko kaise rokte ho?",
+     "Shuru mein scope aur out-of-scope likhke agree karte hain, aur nayi maang aaye to uska time aur trade-off dikhake naya milestone banate hain."
+    ],
+    "x": "Scope document mein 4 cheezein: goal, deliverables, out-of-scope aur assumptions. Har milestone ka ek demo-able output hona chahiye. Risks ko pehle hi likho (data late aayega, access nahi milega) taaki surprise na ho. Customer se written sign-off lo.",
+    "cp": [
+     "Ek project ko 3 milestones mein todo (output ke saath)",
+     "Out-of-scope ki list likho",
+     "Top 3 risks aur unka mitigation likho"
+    ],
+    "q2": [
+     "Milestone achha kaisa hota hai?",
+     "Chhota, demo layak, aur uska output measurable ho, jisse customer ko value dikhe."
+    ],
+    "n": [
+     "## Scope kya hai",
+     "Kya banega, kya nahi banega, kab tak, kis cheez se 'done' maana jayega. Isi se customer aur tumhare beech bharosa banta hai.",
+     "## Scope document ke hisse",
+     "- **Goal:** ek line. **Deliverables:** kya milega. **Out of scope:** kya nahi milega. **Assumptions:** hum maan rahe hain (data time par milega). **Risks:** kya galat ho sakta hai. **Success metric.**",
+     "## Milestones",
+     "- Har milestone demo-able: customer dekh sake. 'Data connect' -> 'pehli report' -> 'automation' -> 'handoff'.",
+     "- Pehla milestone chhota aur jaldi (1-2 hafte) taaki value jaldi dikhe (MVP).",
+     "## Scope creep",
+     "- Nayi maang aaye to: likho, uska time/cost batao, ya kuch aur hatao, ya agle phase mein daalo. 'Nahi' ke bajay 'haan, par ye trade-off hai'.",
+     "## Estimation",
+     "- Range do (2-4 din). Buffer rakho. Unknown ho to chhoti research (spike) pehle.",
+     "## Galtiyan",
+     "- Written agreement na hona. - Bahut bada pehla milestone. - Dependencies (customer ka data, access) ko risk na likhna.",
+     "> Likha hua scope = baad ki behes ka ilaj."
+    ],
+    "f": [
+     "## Scope document template",
+     "- **Context** (2 line), **Goal** (measurable), **In scope** (bullets), **Out of scope**, **Deliverables** (har ek demo-able), **Timeline + milestones**, **Dependencies** (customer se kya chahiye, kab tak), **Assumptions**, **Risks + mitigation**, **Success criteria**, **Change process**.",
+     "## Milestone design",
+     "- Pehla milestone 1-2 hafte, **end-to-end chhota version** (thin slice): data connect -> ek simple output. Isse customer jaldi value dekhta hai aur feedback milta hai. Phir depth badhao. Har milestone: demo + customer ka sign-off.",
+     "- **MVP vs Phase 2:** 'nice to have' sab Phase 2 mein.",
+     "## Estimation (practical)",
+     "- Tasks todo, har ek ka range, unknowns ke liye spike, buffer 20-30% (integration/approvals/data issues). Customer-side delays alag track karo (access, data, approvals).",
+     "## Scope creep handle",
+     "- 'Haan, ye achha idea hai. Isse X din lagenge. Hum ya timeline badha sakte hain ya Y ko Phase 2 mein bhej sakte hain. Kya chahenge?' Written change log.",
+     "## Dependencies aur risks",
+     "- Sabse common: data late, access nahi, security review, stakeholder badalna, requirements badalna. Har risk ka owner aur plan. Weekly risk review.",
+     "## Status updates",
+     "- Weekly: kya hua, kya agla, blockers, risks, decisions chahiye. Chhota, same format.",
+     "## Aise sawaal poochte hain",
+     "- 'Project ko kaise scope karoge?' 'Customer naye features maangta rahe to?' 'Deadline impossible ho to?' 'Estimate galat nikla to?'",
+     "## Errors aur fix",
+     "- Bada pehla milestone -> thin slice. - Verbal agreement -> likhit. - Customer ki dependencies track nahi -> dependency log.",
+     "## Mini exercise",
+     "- Ek imaginary project (invoice automation) ka 1-page scope: goals, 3 milestones, out-of-scope, 5 risks, aur ek change request ka jawab likho."
+    ]
+   },
+   {
+    "t": "5-minute demo: business value dikhana",
+    "d": "Demo mein features nahi, fayda dikhao.",
+    "k": [
+     "Pehle problem batao, phir solution, phir result (time ya paisa bacha).",
+     "Customer ke apne data ya example se demo do.",
+     "Backup plan rakho (video ya screenshots) agar live fail ho.",
+     "Ant mein agla step aur ask."
+    ],
+    "c": "",
+    "q": [
+     "Demo fail ho jaye to?",
+     "Shaant rehke backup (recorded demo ya screenshots) dikhaunga, aur wajah baad mein theek karke batata hoon."
+    ],
+    "x": "Demo ka structure: problem, before (dard), after (solution chalta hua), result (number), next step. Customer ke apne data ke kareeb ka example sabse zyada asar karta hai. Jargon aur settings mein mat bhatko. Live fail ho sakta hai, isliye hamesha recorded backup.",
+    "cp": [
+     "5 minute ka demo script likho",
+     "Use kisi ko sunao aur time napo",
+     "Ek backup recording banao"
+    ],
+    "q2": [
+     "Demo mein customer bore ho raha ho to?",
+     "Technical detail chhodke seedha unki problem aur result par aata hoon, aur sawaal puchke unhe involve karta hoon."
+    ],
+    "n": [
+     "## Demo ka asli maqsad",
+     "Features dikhana nahi, customer ko dikhana ki unki problem hal ho gayi. Wo product nahi, apna fayda dekhna chahta hai.",
+     "## 5 minute ka structure",
+     "- **1. Problem (30 sec):** 'Aap ko pehle 2 ghante lagte the...'",
+     "- **2. Before:** purana tareeka (dard).",
+     "- **3. Live demo:** unke apne data ya milte julte example par. Sirf ek mukhya flow.",
+     "- **4. Result:** number. '2 ghante se 5 minute.'",
+     "- **5. Next step:** 'Agla hafta kya karein?'",
+     "## Tayyari",
+     "- Poora demo 3 baar chalao. Demo data pehle se bharo. Internet fail ho to **recorded backup** ya screenshots.",
+     "- Sirf wo dikhao jo kaam kare. Adhoore features mat dikhao.",
+     "## Delivery",
+     "- Seedhe unke sawaal ka jawab. Jargon nahi. Galti ho jaye to shaant raho, 'dekhte hain kya hua' bolke aage badho.",
+     "- Sawaal puchke unhe involve karo: 'Kya aapke team mein bhi aisa hota hai?'",
+     "## Galtiyan",
+     "- Har feature dikhana. - Bahut lamba. - Result ka number na batana. - Agla step na maangna.",
+     "> Demo ka ant: ek clear ask."
+    ],
+    "f": [
+     "## Demo ki tayyari (checklist)",
+     "- Audience kaun (exec ya user)? Unka sabse bada dard? Ek hi story chuno. Demo data realistic (customer ke domain ka). Pehle se chalake dekho 3 baar. Backup: recorded video + screenshots. Internet/VPN test. Time: 5-10 minute + sawaal.",
+     "## Story structure",
+     "- **Hook:** 'Aaj aapko X karne mein 2 ghante lagte hain.' **Demo:** ek flow, click-by-click, har step ka fayda bolo. **Proof:** number (before/after). **Close:** next step aur ask (pilot approve, data access).",
+     "## Delivery",
+     "- Screen par kya ho raha hai bolo. Features list mat padho, outcome batao. Dheere chalo. Sawaal par: 'Achha sawaal, dikhata hoon' ya 'Note kar liya, follow up karunga' (guess mat karo).",
+     "## Jab kuch toote",
+     "- Shaant raho, 'dekhte hain kya hua' ek bar try, phir backup par jao. Customer insaano ki tarah galti samajhte hain; chhupana bura lagta hai.",
+     "## Different audiences",
+     "- **Exec:** ROI, risk, timeline, 3 slides max. **User:** workflow, kitna time bachega, kya badlega. **IT/Security:** architecture, data flow, access, compliance.",
+     "## Follow-up",
+     "- Demo ke baad 24 ghante mein: recording/link, recap, agle steps, owner aur dates.",
+     "## Discovery ke saath link",
+     "- Demo mein unke hi shabd aur data use karo jo discovery mein suna. 'Aapne bataya tha ki...'",
+     "## Aise sawaal poochte hain",
+     "- 'Demo kaise dete ho?' 'Customer ko feature pasand na aaye?' 'Live demo fail ho to?' 'Exec ko kya dikhate ho?'",
+     "## Errors aur fix",
+     "- Bahut features -> ek story. - Jargon -> unke shabd. - Next step nahi -> ask hamesha.",
+     "## Mini exercise",
+     "- Apne ek project ka 5-minute demo script likho (hook, flow, number, ask), record karo, khud dekho aur 20% chhota karo."
+    ]
+   },
+   {
+    "t": "Technical baat non-technical ko samjhana",
+    "d": "Jargon ke bina samjhana FDE ki core skill hai.",
+    "k": [
+     "Analogy do: API = restaurant ka waiter.",
+     "Ek baar mein ek hi idea.",
+     "Outcome se shuru karo, technical detail baad mein.",
+     "Puch lo: kya ye clear hua?"
+    ],
+    "c": "",
+    "q": [
+     "API ko ek non-technical insaan ko kaise samjhaoge?",
+     "API restaurant ke waiter jaisa hai: tum order dete ho, waiter kitchen se laata hai, tumhe kitchen ke andar jaana nahi padta."
+    ],
+    "x": "Achha explanation 3 cheezein karta hai: audience ka level pehchanta hai, analogy deta hai, aur chhote steps mein chalta hai. Jargon aaye to turant simple word mein badlo. End mein poochho ki kya ye samajh aaya, 'kya aap samjhe' nahi.",
+    "cp": [
+     "Database, API aur cloud ko ek ek analogy se samjhao",
+     "Ek technical email ko non-technical bhasha mein likho",
+     "Kisi gair-technical dost ko samjhao aur uska feedback lo"
+    ],
+    "q2": [
+     "Executive ko technical risk kaise batate ho?",
+     "Business impact ki bhasha mein: kya ho sakta hai, kitna nuksaan, kitni sambhavna, aur hum kya karenge."
+    ],
+    "n": [
+     "## Mushkil kyun hai",
+     "Tum bahut kuch jaante ho aur use bina jargon ke batana padta hai. Ye FDE ki sabse badi skill hai kyunki tum technical aur business ke beech ka pul ho.",
+     "## 4 tareeke",
+     "- **Analogy:** API = restaurant ka waiter. Database = bada organized register. Cache = jo cheez baar baar chahiye use haath ke paas rakhna.",
+     "- **Outcome pehle:** 'Isse report 5 minute mein ban jayegi.' phir kaise.",
+     "- **Chhote hisse:** ek baar mein ek idea. Phir rukke poochho.",
+     "- **Dikhao:** diagram ya chhota example, lambi baat nahi.",
+     "## Audience ke hisaab se",
+     "- **Executive:** impact, paisa, risk, timeline.",
+     "- **Manager:** milestones, resources, kya chahiye.",
+     "- **User:** ye kaise kaam aayega, kya badlega.",
+     "- **Engineer:** poore technical details.",
+     "## Bure khabar kaise",
+     "- Seedha: kya hua, asar, kya kar rahe ho, naya timeline. Bahane nahi, aur jaldi batao.",
+     "## Galtiyan",
+     "- Jargon bina define kiye. - 'Simple hai' bolna. - Sawaal par defensive hona.",
+     "> Test: apni baat ko kisi 12 saal ke bacche ko samjha sako?"
+    ],
+    "f": [
+     "## Mental model: audience ka gap",
+     "Tumhare aur audience ke beech do cheezein alag: **vocabulary** (jargon) aur **context** (unhe kya pata hai). Achha explanation dono ko bharta hai: simple shabd + zaroori context.",
+     "## Technique 1: Analogies (kaam wali list)",
+     "- **API** = waiter. **Database** = bada register. **Index** = kitaab ka index. **Cache** = haath ke paas rakha saman. **Queue** = ticket counter line. **Load balancer** = traffic police. **Docker container** = tiffin box (khana + saman saath). **Webhook** = 'khana ready hone par bell bajao'. **Embedding** = text ka GPS coordinate (milte-julte paas). **RAG** = open-book exam.",
+     "- Analogy ki limit batao ('ye poori tarah sahi nahi par samajhne ke liye').",
+     "## Technique 2: Pyramid",
+     "- Conclusion/recommendation pehle, phir 2-3 reasons, phir detail agar maange. Executives ko ye chahiye.",
+     "## Technique 3: Layered depth",
+     "- 1 line, phir 1 paragraph, phir detail. 'Chhota version: ... Chahein to aur detail?'",
+     "## Technique 4: Visual",
+     "- 3 box ka diagram bahut: input -> process -> output. Whiteboard par saath banao.",
+     "## Written communication",
+     "- Email/Slack: pehli line mein ask ya update, bullets, dates, owner. Status: 'Done / Next / Blocked / Need from you'.",
+     "## Bad news dena",
+     "- 'Timeline 1 hafta late. Wajah X. Asar Y. Hum ye kar rahe hain. Naya date Z. Aapse ye chahiye.' Jaldi, seedha, plan ke saath.",
+     "## Aise sawaal poochte hain",
+     "- 'RAG ko non-technical ko samjhao.' 'Data pipeline kya hai simple mein?' 'Delay ki wajah executive ko kaise?' 'Customer technical baat na samjhe to?'",
+     "## Errors aur fix",
+     "- Jargon -> simple shabd. - Bahut zyada detail -> pyramid. - 'Simple hai' -> kabhi mat bolo.",
+     "## Mini exercise",
+     "- 5 concepts (API, cache, RAG, embedding, idempotency) ko 2-2 line mein bina jargon ke likho, aur kisi gair-technical ko sunao."
+    ]
+   },
+   {
+    "t": "Ek domain chuno: finance / healthcare / logistics",
+    "d": "Domain jaanne wala FDE problem jaldi pakadta hai aur customer ka bharosa jeet leta hai.",
+    "k": [
+     "Ek industry ke terms aur rules seekho (jaise bank mein KYC, AML).",
+     "Compliance: finance mein audit, health mein privacy (HIPAA jaise rules).",
+     "Us domain ke tipical data aur workflow samjho.",
+     "Case studies aur blogs padho."
+    ],
+    "c": "",
+    "q": [
+     "Naye domain mein jaldi kaise seekhoge?",
+     "Customer ke logon se baat, unke documents aur data dekhna, glossary banana, aur ek chhote workflow ko end to end samajhna."
+    ],
+    "x": "Domain seekhne ka tareeka: ek glossary banao, ek poora workflow end to end samjho, aur 3-4 asli documents (forms, reports) dekho. Compliance ke rules ko pehle samjho kyunki wo design ko seedha badalte hain (data kahan rakh sakte hain, kaun dekh sakta hai).",
+    "cp": [
+     "Ek industry ke 15 terms ki glossary banao",
+     "Ek workflow (jaise loan approval) ka flow diagram banao",
+     "Us domain ka ek compliance rule aur uska tech impact likho"
+    ],
+    "q2": [
+     "Naye domain ke customer se pehli meeting mein kya karte ho?",
+     "Unke terms puchta hoon, ek asli example workflow dekhta hoon, aur data ka sample maangta hoon."
+    ],
+    "n": [
+     "## Domain kyun",
+     "Jo FDE customer ki industry jaanta hai wo problem jaldi pakadta hai, galat assumptions kam banata hai aur customer ka bharosa jeet leta hai.",
+     "## Kaise seekhein (4 steps)",
+     "- **Glossary:** 15-20 terms (jaise bank mein KYC, AML, NPA; hospital mein EHR, HIPAA; logistics mein SKU, 3PL).",
+     "- **Ek workflow end to end:** loan application kaise aati hai, kaun approve karta hai, kahan data jaata hai. Flow diagram banao.",
+     "- **Asli documents:** forms, reports, screenshots dekho.",
+     "- **Regulation:** kaun se rules data aur process ko control karte hain.",
+     "## Domain examples",
+     "- **Finance:** fraud, KYC, compliance, audit trail. Galti ka paisa nuksaan.",
+     "- **Healthcare:** patient data privacy, accuracy bahut zaroori.",
+     "- **Logistics:** routes, inventory, real-time tracking.",
+     "## Customer ke saath",
+     "- 'Aap ye term kaise use karte ho?' puchna kamzori nahi. Unke shabd use karo.",
+     "## Galtiyan",
+     "- Compliance ko baad ke liye chhodna. - Apne shabd thopna. - Ek ka experience sab par laagu.",
+     "> Ek domain mein 6 mahine gehra jaana tumhe generalist se alag banata hai."
+    ],
+    "f": [
+     "## Domain seekhne ka 2-hafte plan",
+     "- Din 1-3: industry overview (2-3 blogs, ek podcast/video), top 20 terms glossary. Din 4-7: customer ke public documents (annual report, product pages, API docs). Din 8-10: ek workflow end-to-end map karo, SME se 30-minute. Din 11-14: unke data ka sample dekho, 10 sawaal bana ke puchho.",
+     "## Domain cheat sheets",
+     "- **Banking/Fintech:** KYC (customer verify), AML (money laundering rokna), ledger, reconciliation, settlement, chargeback, PCI-DSS (card data), audit trail. Paisa **decimal** mein. **Healthcare:** EHR/EMR, HL7/FHIR (data standards), PHI/HIPAA (privacy), ICD codes. Accuracy aur privacy sabse upar. **Logistics:** SKU, WMS, TMS, 3PL, last-mile, ETA, route optimization. **Retail/E-commerce:** inventory, SKU, returns, demand forecast. **Telecom:** CDR, churn, network. **Manufacturing:** MES, SCADA, predictive maintenance.",
+     "## Compliance ka tech asar",
+     "- Data residency (kahan store), encryption, access logs/audit, retention/deletion, consent, role-based access. Ye architecture ko seedha badalte hain, isliye pehle puchho.",
+     "## Domain mein AI",
+     "- High-stakes domains (health, finance) mein human review, explainability, accuracy bar bahut upar, sources/citations. 'Kitni galti accept hai?' pehle puchho.",
+     "## SMEs se kaise seekhein",
+     "- Unke time ki izzat, taiyar sawaal, unke shabd note, unhe demo mein involve karo. 'Mujhe ye samajh aaya, sahi hai?'",
+     "## Aise sawaal poochte hain",
+     "- 'Humare domain ka experience nahi, kaise seekhoge?' 'Healthcare data ke liye kya dhyan?' 'Compliance ka design par asar?'",
+     "## Errors aur fix",
+     "- Galat terminology use -> glossary. - Compliance late -> pehle security/legal se baat. - Domain assumptions -> SME se verify.",
+     "## Mini exercise",
+     "- Ek domain chuno, 20 terms ki glossary, ek workflow ka diagram, aur 3 compliance rules aur unka tech asar likho."
+    ]
+   },
+   {
+    "t": "Documentation aur handoff",
+    "d": "Jo banaya wo kaise chalta hai aur kaun maintain karega, ye likhna customer ko dene se pehle zaroori hai.",
+    "k": [
+     "README: kya karta hai, kaise chalate hain.",
+     "Runbook: kuch toote to kya karein.",
+     "Architecture ka chhota diagram.",
+     "Handoff meeting aur contact."
+    ],
+    "c": "",
+    "q": [
+     "Handoff mein sabse zaroori kya hai?",
+     "Aisa documentation jisse customer ki team bina tumhari madad ke system chala aur fix kar sake: README, runbook aur architecture."
+    ],
+    "x": "Documentation ka test: koi naya insaan bina tumse puche system chala sake? README quick start dega, runbook incidents ke steps, architecture diagram samajh. Docs ko code ke saath rakho taaki saath mein update hon.",
+    "cp": [
+     "Ek project ka README likho jisse koi 10 minute mein chala sake",
+     "Ek runbook likho: 'agar pipeline fail ho to'",
+     "Architecture ka ek simple diagram banao"
+    ],
+    "q2": [
+     "Runbook mein kya hota hai?",
+     "Common problems, unke symptoms, step-by-step fix, kisko contact karna hai, aur kaise verify karna hai ki theek hua."
+    ],
+    "n": [
+     "## Documentation ka test",
+     "Koi naya insaan bina tumse poochhe system chala sake, fix kar sake? Agar haan, docs achhe hain. Handoff ke baad customer ki team akeli chalegi.",
+     "## 4 documents",
+     "- **README:** ye kya hai, kaise setup aur chalate hain, config kahan. 10 minute mein chalna chahiye.",
+     "- **Architecture note:** chhota diagram, kaun se parts, data kaise behta hai.",
+     "- **Runbook:** problem aaye to kya karein. 'Pipeline fail hui' -> kahan dekho -> kaise dobara chalao.",
+     "- **Handoff checklist:** access, credentials kahan (secret manager), contacts, known issues.",
+     "## Achha doc",
+     "- Chhota, steps mein, examples ke saath, copy-paste commands. Date aur owner likho.",
+     "- Code ke saath repo mein rakho taaki saath mein update ho.",
+     "## Handoff meeting",
+     "- Live walkthrough, unse ek baar khud chalwao, sawaal lo, support period tay karo.",
+     "## Galtiyan",
+     "- Sirf apne liye likhna. - Credentials doc mein likhna. - Handoff bina training ke.",
+     "> Runbook sabse zyada kaam aata hai raat ke 2 baje jab kuch toot jaye."
+    ],
+    "f": [
+     "## Documentation ke 5 prakar",
+     "- **README** (kya, kaise chalayein), **Architecture doc** (components, data flow, kyun), **Runbook** (operations: deploy, restart, common errors), **User guide** (end users ke liye), **Handoff doc** (access, contacts, known issues, roadmap).",
+     "## README template",
+     "- Title + 1 line. Kya karta hai. Architecture diagram. Prerequisites. Setup (copy-paste commands). Config (env variables table). Run. Test. Deploy. Troubleshooting. Contacts.",
+     "## Runbook template",
+     "- Har common problem: **Symptom** (kya dikhta), **Impact**, **Diagnosis** (kahan dekho, commands), **Fix** (steps), **Verify**, **Escalate** (kisko). Alerts se runbook link.",
+     "## Architecture doc",
+     "- System context diagram, components, data flow, data stores, integrations, auth, failure modes, decisions (ADR: kyun ye option chuna).",
+     "## Diagrams",
+     "- Mermaid/draw.io/Excalidraw. Chhote aur saaf. Text ke saath, sirf image nahi. Diagram as code (mermaid) git mein rakho.",
+     "## Handoff ke steps",
+     "- 1) Docs review customer ke saath. 2) Live walkthrough. 3) Customer ek baar khud chalaye (shadow reverse). 4) Access transfer (secrets rotate). 5) Support period aur SLAs. 6) Retrospective.",
+     "## Maintainability",
+     "- Config environment mein, secrets manager, logging, monitoring, tests, ek command se deploy. Customer ki team ke skill ke hisaab se tech chuno (jo wo maintain kar sakein).",
+     "## Aise sawaal poochte hain",
+     "- 'Handoff kaise karte ho?' 'Customer ki team maintain kaise karegi?' 'Runbook mein kya?' 'Documentation kab likhte ho?'",
+     "## Errors aur fix",
+     "- Docs purane -> code ke saath repo mein. - Sirf tumhe samajh aane wala -> naye insaan se test. - Credentials docs mein -> secret manager.",
+     "## Mini exercise",
+     "- Apne ek project ka README + ek runbook entry likho, aur kisi se bolo ki sirf docs dekh ke chalaye. Jahan atke wahi sudhaar."
+    ]
+   }
+  ],
+  "gate": [
+   "Ek vague customer problem ko 5 sawaalon se structure kar sakta hoon",
+   "Apna project 3 minute mein non-technical ko samjha sakta hoon",
+   "Ek project ka README aur runbook likha hai",
+   "Kam se kam 1 mock discovery call kar chuka hoon"
+  ],
+  "proj": "Apne projects ko 3-minute video mein explain karo; kisi local business ki real problem solve karo"
+ },
+ {
+  "n": 6,
+  "col": "var(--c6)",
+  "title": "Portfolio + Job Search",
+  "weeks": "Week 25-28",
+  "goal": "Offer tak pahunchna.",
+  "tasks": [
+   {
+    "t": "3 strong projects, README: problem, approach, result, demo",
+    "d": "Recruiter ke paas time kam hota hai. README mein hi tumhara kaam bikta hai.",
+    "k": [
+     "Problem ek line mein.",
+     "Approach: kaunsi tech aur kyun.",
+     "Result: number mein (time bacha, accuracy).",
+     "Demo link ya GIF, aur kaise chalate hain."
+    ],
+    "c": "",
+    "q": [
+     "Apne best project ke baare mein batao.",
+     "Problem batata hoon, phir mera approach aur design choices, aur ant mein measurable result."
+    ],
+    "x": "README ki rule: 30 second mein samajh aa jaye ye kya hai. Upar ek line ka summary, phir screenshot ya GIF, phir problem, approach, result, aur kaise chalate hain. Architecture ka ek chhota diagram bonus hai.",
+    "cp": [
+     "Ek project ka README rewrite karo isi structure mein",
+     "Ek demo GIF ya screenshot jodo",
+     "Ek dost ko dikhao aur poocho kya samajh aaya"
+    ],
+    "q2": [
+     "Project ka sabse mushkil hissa kya tha?",
+     "Ek specific technical challenge, tumne kaise dhunda aur kaise solve kiya, aur kya seekha. Vague nahi, specific example."
+    ],
+    "n": [
+     "## README = tumhara pitch",
+     "Recruiter ke paas 30 second hote hain. README mein hi tumhara kaam bikta hai.",
+     "## Structure",
+     "- **Title + 1 line:** ye kya karta hai. **Screenshot ya GIF.**",
+     "- **Problem:** kisko, kya dikkat thi (real ya realistic).",
+     "- **Approach:** kya banaya, kaun si tech aur kyun. Chhota architecture diagram.",
+     "- **Result:** number mein (2 ghante se 5 minute, 92% accuracy).",
+     "- **Demo link** aur **kaise chalayein** (3-4 commands).",
+     "- **Aage kya:** limitations aur improvements (honesty achhi lagti hai).",
+     "## 3 projects ka mix",
+     "- 1) Data pipeline (messy data se). 2) API + deploy. 3) AI/RAG app evals ke saath.",
+     "## Galtiyan",
+     "- Sirf 'kya technology use ki' likhna, 'kyun' nahi. - Result ka koi number nahi. - Chalega ya nahi pata nahi.",
+     "> Har project ke liye ek 2-minute explanation yaad rakho: problem, approach, result, challenge."
+    ],
+    "f": [
+     "## README ko portfolio ki tarah likhna",
+     "- **Top:** project ka naam + 1-line value ('Invoice PDFs se data nikalke ERP mein daalta hai, 4 ghante ka kaam 10 minute mein'). **Demo:** GIF/video/live link. **Problem aur user.** **Solution aur architecture diagram.** **Results:** numbers (accuracy, time saved, cost). **Tech aur kyun.** **How to run.** **Limitations aur aage.**",
+     "## 3 projects ke ideas (FDE style)",
+     "- **1. Messy data pipeline:** 3 alag formats (CSV, Excel, API) -> clean -> warehouse -> dashboard, quality checks aur runbook ke saath. **2. AI document processor:** PDFs se structured data (LLM + validation + evals + human review queue). **3. Customer-facing integration:** webhook + API + auth + Docker + deploy + monitoring. Har project ke saath ek **'customer' story** (real ya simulated).",
+     "## Signals jo FDE recruiters dekhte hain",
+     "- Real problem, end to end ownership, production sense (tests, logs, errors), communication (README, demo), AI evals. Palantir/Anthropic jaise postings 'ownership' aur 'customer problem solve karna' par zor dete hain.",
+     "## Demo video",
+     "- 2-3 minute: problem, demo, result. Screen record + voice. Loom/OBS. LinkedIn par daalo.",
+     "## Project interview mein",
+     "- 2 minute pitch: problem, approach, hardest part, result, aage kya. Phir deep-dive ke liye taiyar: design choices, failures, tradeoffs, 'kya alag karte?'.",
+     "## Quality checklist",
+     "- Tests, CI badge, Dockerfile, `.env.example`, no secrets, clear commits, issues/roadmap, license.",
+     "## Aise sawaal poochte hain",
+     "- 'Apna sabse mushkil project?' 'Isme production mein kya toot sakta?' 'Customer ke liye ye kaise adapt karte?' 'Result kaise napa?'",
+     "## Errors aur fix",
+     "- Result nahi -> koi bhi number (time, accuracy). - Chalta nahi -> clean setup test. - Sirf tutorial -> real problem.",
+     "## Mini exercise",
+     "- Ek project ka README is template par dobara likho aur 3 minute ka demo record karo."
+    ]
+   },
+   {
+    "t": "Resume mein outcomes likho, tools ki list nahi",
+    "d": "Resume tasks nahi, impact dikhata hai.",
+    "k": [
+     "Format: X kiya, Y se, Z result.",
+     "Numbers use karo.",
+     "Ek page, relevant projects upar.",
+     "Keywords jo job description mein hain."
+    ],
+    "c": "",
+    "q": [
+     "Resume ki ek achhi bullet?",
+     "Built a pipeline in Python that cut weekly report time from 4 hours to 10 minutes."
+    ],
+    "x": "Resume padhne wala 6-10 second deta hai. Isliye upar sabse strong projects aur skills. Har bullet ka format: action verb + kya + result number. Job description ke keywords (jo sach mein aate hon) include karo.",
+    "cp": [
+     "5 bullets outcome format mein likho",
+     "Resume 1 page mein lao",
+     "Ek dost se 10 second wala test karwao"
+    ],
+    "q2": [
+     "Resume mein kya nahi likhna chahiye?",
+     "Aisi skills jo interview mein explain na kar sako, aur sirf responsibilities bina result ke."
+    ],
+    "n": [
+     "## Resume ka kaam",
+     "Interview tak pahunchana. Padhne wala 6-10 second deta hai, isliye sabse strong cheezein upar.",
+     "## Bullet ka format",
+     "- **Action verb + kya kiya + kaise + result.**",
+     "- Kamzor: 'Python aur SQL se kaam kiya.' Strong: 'Python pipeline banayi jisse weekly report ka time 4 ghante se 10 minute hua.'",
+     "## Layout",
+     "- 1 page. Upar: naam, links (GitHub, LinkedIn). Phir projects ya experience, skills (chhoti list), education.",
+     "- Freshers/switchers: projects pehle.",
+     "## Keywords",
+     "- Job description padho, jo skills sach mein tumhare paas hain unke shabd use karo (ATS filters ke liye).",
+     "## Numbers kahan se",
+     "- Time bacha, accuracy, rows process, users, cost. Estimate bhi chalega, 'approx' likh do.",
+     "## Galtiyan",
+     "- Responsibilities likhna, results nahi. - 3 page. - Skills mein bahut saari tools jinhe explain nahi kar sakte.",
+     "> Har line par poochho: 'To kya hua?' Jawab number mein ho."
+    ],
+    "f": [
+     "## Resume formula aur examples",
+     "- **Formula:** Action verb + kya + kaise (tech) + result (number). Examples: 'Built Python/Airflow pipeline consolidating 3 vendor feeds, reducing weekly reporting from 4 hours to 10 minutes.' 'Designed RAG assistant over 2,000 policy PDFs; hit rate@5 improved from 61% to 84% after hybrid search.' 'Integrated payments webhooks with idempotent processing, eliminating duplicate charges.'",
+     "## Sections order (FDE/early career)",
+     "- Header (naam, email, GitHub, LinkedIn, live demos) -> Summary (2 line, optional) -> Projects/Experience -> Skills -> Education. 1 page, PDF, simple font.",
+     "## FDE-specific ke signals",
+     "- Customer-facing kaam (internship, freelance, college club, open-source support), ownership, integrations/APIs, data, AI/evals, communication (talks, blog). Aise lines jo 'real users/real data' dikhaye.",
+     "## ATS aur keywords",
+     "- Job post ke sach wale keywords: Python, SQL, APIs, REST, ETL, AWS/GCP, Docker, LLM, RAG, evals. Table/columns ya images se bacho (ATS padh nahi paata).",
+     "## LinkedIn",
+     "- Headline: 'Aspiring FDE | Python, SQL, AI pipelines'. About: 3 line + projects link. Posts: seekha hua share. Featured: projects/demo.",
+     "## Cover note / cold email",
+     "- 4 line: kaun, kyun is role mein, ek specific proof (project/result), ask. Customize.",
+     "## Metrics na ho to",
+     "- Scale: rows, users, files, APIs. Time/effort bacha. Reliability: uptime, errors kam. Estimate theek ('approx').",
+     "## Aise sawaal poochte hain",
+     "- 'Is bullet ka matlab samjhao.' 'Ye number kaise nikala?' 'Is tool mein kya kiya?' Resume par sab explain karne layak ho.",
+     "## Errors aur fix",
+     "- 2 page -> trim. - Responsibilities -> results. - Typos -> 2 log se padhwao.",
+     "## Mini exercise",
+     "- Apni 5 bullets is formula mein likho, har ek mein ek number; ek job post se keywords match karo."
+    ]
+   },
+   {
+    "t": "Target companies ki list banao",
+    "d": "Jahan apply karte ho unki product aur team samjho.",
+    "k": [
+     "Palantir, OpenAI, Anthropic, Databricks, Scale AI, Snowflake aur AI startups.",
+     "Titles: Forward Deployed Engineer, Solutions Engineer, Applied AI Engineer.",
+     "Unka blog aur product padho.",
+     "Referral aur LinkedIn par engineers se baat."
+    ],
+    "c": "",
+    "q": [
+     "Is company mein kyun?",
+     "Unka product kya hai, wo kaunsi customer problem solve karte hain, aur meri skills us se kaise judti hain, ye specific batata hoon."
+    ],
+    "x": "Company ke baare mein jaanna asli interview ka hissa hai. Unka product, customers, aur FDE ya solutions team ka kaam padho. Har company ke liye ek line likho ki tum wahan kyun fit ho.",
+    "cp": [
+     "10 companies ki sheet banao (role, link, status)",
+     "Har ke liye 1 custom line likho",
+     "3 jagah referral ke liye message bhejo"
+    ],
+    "q2": [
+     "Hum kyun hire karein tumhe?",
+     "Mere projects jo real problem solve karte hain, customer-facing skills, aur is company ki problem se match, ye teen cheezein."
+    ],
+    "n": [
+     "## Kahan apply karna hai",
+     "- **AI/data companies:** Palantir, OpenAI, Anthropic, Databricks, Scale AI, Snowflake.",
+     "- **AI startups:** FDE role aksar 'Forward Deployed Engineer', 'Solutions Engineer', 'Applied AI Engineer', 'Customer Engineer'.",
+     "- **Consulting/SaaS:** implementation engineer, technical consultant, solutions architect.",
+     "## Sheet banao",
+     "- Columns: company, role, link, requirements, status, date, contact.",
+     "- Har company ke liye: kya karti hai, kaun customer, FDE team kya karti hai, ek line 'main kyun fit hoon'.",
+     "## Research",
+     "- Unka blog, docs, case studies padho. Product try karo. Interview mein ye batao.",
+     "## Referral",
+     "- LinkedIn par us team ke engineers ko chhota message: kaun ho, kya kar rahe ho, ek specific sawaal. Seedha 'job do' mat maango.",
+     "## Roles ke naam alag, kaam milta julta",
+     "- Entry ke liye Solutions/Support Engineer se bhi raasta ban sakta hai.",
+     "## Galtiyan",
+     "- Sab ko ek hi resume bhejna. - Bina research ke apply. - Sirf bade naam, chhote startups ignore.",
+     "> 10 companies ki kuch gehri research, 100 random applications se behtar."
+    ],
+    "f": [
+     "## Role names aur kaam",
+     "- **Forward Deployed Engineer / FDSE (Palantir):** customer ke saath embed, production software, 'startup CTO' jaisa ownership (Palantir posting). **Applied AI Engineer / FDE Applied AI (Anthropic jaise):** strategic customers ke saath AI adoption; posting mein 4+ saal customer-facing technical experience ya consulting ke saath SWE, aur former technical founders ka swagat. **Solutions Engineer / Sales Engineer:** pre-sales demo/POC. **Customer Engineer:** post-sale technical. **Implementation/Integration Engineer:** onboarding. **Solutions Architect:** design, kam code.",
+     "## Demand (research)",
+     "- Fortune (Lightcast) ke mutabiq 'forward-deployed' postings Jan-Aug 2026 mein pichle saal se 1000% se zyada. Zyada demand ka matlab competition bhi.",
+     "## Company research template",
+     "- Product kya, customer kaun (industries), business model, FDE team ka kaam (job post, blog, interviews), tech stack, recent news, ek project jo tum unke product par bana sakte ho.",
+     "## Application strategy",
+     "- Tier A (dream: Palantir, OpenAI, Anthropic, Databricks, Scale, Snowflake), Tier B (AI startups, Series A-C), Tier C (SaaS/consulting solutions roles). Tier B/C se experience, phir A. Warm intros se response zyada.",
+     "## Job post kaise padhen",
+     "- 'Requirements' mein 60% match kaafi. Repeated words = priorities. Experience years flexible ho sakte hain; projects se compensate.",
+     "## Networking",
+     "- Us company ke FDEs ko LinkedIn par: 3-4 line, specific sawaal ('aapke Foundry project mein sabse mushkil kya tha?'). Meetups, X/LinkedIn par unke posts par thoughtful reply.",
+     "## Aise sawaal poochte hain",
+     "- 'Humare yahan kyun?' 'FDE aur SWE mein kya fark?' 'Travel/on-site ke liye ready?' 'Customer ke saath kaam ka experience?'",
+     "## Errors aur fix",
+     "- Mass apply -> targeted. - Research nahi -> 30 minute lagao. - Sirf tier A -> mix.",
+     "## Mini exercise",
+     "- 15 companies ki sheet (tier, role, link, requirement match %, contact, status), top 5 ke liye custom 'why me' line."
+    ]
+   },
+   {
+    "t": "Coding round prep (Python/SQL)",
+    "d": "Interview mein Python aur SQL ke practical sawaal aate hain.",
+    "k": [
+     "Easy-medium problems time limit ke saath.",
+     "Bolkar sochna: approach pehle batao.",
+     "Edge cases: empty input, duplicates.",
+     "SQL: JOIN, GROUP BY, window functions."
+    ],
+    "c": "",
+    "q": [
+     "Coding interview mein kya karte ho agar atak jao?",
+     "Sochna zor se bolta hoon, simple brute force se shuru karta hoon, phir optimize karta hoon."
+    ],
+    "x": "Coding round mein sabse zaroori baat thinking out loud hai. Pehle problem repeat karo, examples se samjho, brute force batao, phir optimize. Code likhne ke baad ek example se dry-run karo.",
+    "cp": [
+     "5 problems timer ke saath bolkar solve karo",
+     "Ek SQL window function wala sawaal bina dekhe likho",
+     "Ek solution ki complexity bolo"
+    ],
+    "q2": [
+     "Optimal solution na aaye to?",
+     "Brute force bata deta hoon, uski complexity bolta hoon, aur interviewer se hint ke saath improve karta hoon."
+    ],
+    "n": [
+     "## Coding round kaisa hota hai",
+     "Python aur SQL ke practical sawaal, kabhi data cleaning jaisa, kabhi LeetCode easy-medium, 30-60 minute.",
+     "## Approach (har baar)",
+     "- 1) Problem dobara bolo, 2) example se samjho, 3) clarifying sawaal (empty input? duplicates?), 4) brute force batao, 5) optimize, 6) code, 7) example se test, 8) complexity.",
+     "## Python ke jo patterns aate hain",
+     "- Dict se counting: `Counter`, `defaultdict`. Sorting: `sorted(x, key=lambda i: i[1])`. String: split, join, strip. Files aur CSV parsing.",
+     "## SQL ke jo patterns aate hain",
+     "- JOIN + GROUP BY, top N per group (window), duplicates dhundhna, running total, 'jisne X nahi kiya' (LEFT JOIN IS NULL).",
+     "## Data task example",
+     "- 'Ye CSV do, har city ka average nikalo aur null handle karo.' Pehle data dekho, phir clean, phir answer.",
+     "## Atak jao to",
+     "- Chup mat raho. Sochna bolo. Simple version se shuru karo. Hint maango, ye normal hai.",
+     "## Galtiyan",
+     "- Bina samjhe code shuru. - Edge cases bhoolna. - Complexity na batana.",
+     "> Practice: timer lagake, bolke, bina IDE autocomplete ke."
+    ],
+    "f": [
+     "## Coding round ki taiyari plan (4 hafte)",
+     "- Hafta 1: Python (collections, strings, files), 15 easy. Hafta 2: SQL (joins, group by, windows), 20 queries. Hafta 3: hashmap/two pointers/sliding window medium. Hafta 4: mock interviews + data-cleaning tasks (pandas) timer ke saath.",
+     "## Typical FDE coding tasks",
+     "- **Data manipulation:** JSON/CSV parse karke group/aggregate. **API task:** endpoint call, pagination, retries. **SQL:** joins + window. **Debug:** diya hua code ka bug dhundo. **Small build:** ek chhota service/CLI. Aksar LeetCode hard nahi, practical.",
+     "## Time management",
+     "- 45 minute: 5 min samajhna, 5 plan, 25 code, 10 test aur improve. Pehle chalta hua simple solution, phir optimize.",
+     "## Communication",
+     "- Soch bolo, trade-offs batao, assumptions likho. Silent coding mat karo. Galti ho to bolo aur sudharo.",
+     "## Testing apna code",
+     "- Ek normal, ek edge (empty), ek bada example. Variable names saaf, chhote functions.",
+     "## Python/SQL sharpening list",
+     "- `Counter`, `defaultdict`, `sorted(key=)`, list/dict comprehension, `zip`, `enumerate`, string methods, `json`, `csv`, `datetime`. SQL: window functions, CTE, self join, dedupe, top N per group, gaps/islands basic.",
+     "## Aise sawaal poochte hain",
+     "- 'Ye JSON parse karke har user ka total nikalo.' 'Ye SQL tune karo.' 'Is API se saare pages laao.' 'Ye code kyun fail?'",
+     "## Errors aur fix",
+     "- Edge cases miss -> checklist. - Time overrun -> simple solution pehle. - Chup rehna -> think aloud.",
+     "## Mini exercise",
+     "- Timer 45 minute: ek paginated API se data laake group-by karo, 1 SQL window query, aur apna code explain karte hue record karo."
+    ]
+   },
+   {
+    "t": "Case-study round: vague problem ko structure karna",
+    "d": "Interviewer ek vague customer problem deta hai, tum structure dikhate ho.",
+    "k": [
+     "Pehle sawaal pucho: goal, users, data kya hai.",
+     "Assumptions batao.",
+     "Plan: data, solution, risks, success metric.",
+     "Ek simple version se shuru, phir improve."
+    ],
+    "c": "",
+    "q": [
+     "Bank ko fraud pakadna hai, kahan se shuru karoge?",
+     "Pehle puchunga abhi kaise hota hai aur kya data hai. Phir simple rules ya model, metrics (precision/recall), aur false positive ka cost batakar phased plan."
+    ],
+    "x": "Case study mein framework: clarify (sawaal), structure (problem ko hisson mein), propose (solution), risks aur metrics. Tum solution se pehle sawaal puchte ho, ye hi dekhna chahte hain. Assumptions bol do.",
+    "cp": [
+     "2 vague case studies khud practice karo",
+     "Har case mein 5 clarifying sawaal likho",
+     "Ek mock partner se feedback lo"
+    ],
+    "q2": [
+     "Case mein data nahi diya, kya karoge?",
+     "Maante hue assumptions likhta hoon, unhe bolke confirm karta hoon, aur plan mein data collect karne ka step jodta hoon."
+    ],
+    "n": [
+     "## Case study round kya hai",
+     "Interviewer ek vague customer problem deta hai ('bank ko fraud kam karna hai'). Dekhta hai tum structure kaise banate ho, sahi sawaal puchte ho aur practical plan dete ho. Poora code nahi likhna.",
+     "## Framework (6 steps)",
+     "- **1. Clarify:** goal, users, current process, data kya hai, constraints.",
+     "- **2. Metric:** success kaise napenge (fraud pakda hua %, false alarms).",
+     "- **3. Data:** kaun sa data chahiye, kahan hai, quality.",
+     "- **4. Solution:** pehle simple (rules), phir behtar (model). Phased.",
+     "- **5. Risks:** data nahi mila, galat alerts, privacy, adoption.",
+     "- **6. Plan:** chhota pilot, milestones, next steps.",
+     "## Dhyan rakho",
+     "- Assumptions bolke likho. Business impact ki baat karo, sirf tech ki nahi.",
+     "- Trade-off batao: simple tez par kam accurate, complex dheema par behtar.",
+     "- Customer ke nazariye se socho: unhe kya chahiye, kaun use karega.",
+     "## Practice",
+     "- 5 alag cases khud solve karo (fraud, support bot, inventory, report automation, document extraction).",
+     "## Galtiyan",
+     "- Seedha 'model banate hain' bolna. - Sawaal na puchna. - Metrics na batana.",
+     "> Pehle sawaal, phir structure, phir solution."
+    ],
+    "f": [
+     "## Decomposition round (Palantir style, research se)",
+     "- **Format:** 45-60 minute, aksar bina code, interviewer ek vague customer ban jaata hai. Tum problem ko hisson mein todke ek **buildable** plan dete ho. Palantir mein ye FDE/FDSE loop ka signature round maana jaata hai, aur aksar ek 'Learning' round (anjaan system seekhke extend karna) saath hota hai. Sources loop ke exact steps par ek dusre se alag baatein karte hain, isliye recruiter se current format puchho.",
+     "- **Kya score hota hai:** structure, assumptions, trade-offs, soch ko bolkar batana. Final 'sahi jawab' se zyada process.",
+     "## Framework (use karo)",
+     "- **1. Clarify** (users, goal, scale, data, constraints, success metric). **2. Restate** ('Main ye samjha...'). **3. Decompose** (problem ko 3-5 independent hisson mein: data, logic, users/UX, ops, risks). **4. Prioritize** (sabse zyada value, sabse kam risk pehle: thin slice). **5. Design** (har hisse ka approach, data flow, tools). **6. Trade-offs** (build vs buy, accuracy vs speed, simple vs flexible). **7. Risks aur plan** (data quality, adoption, privacy). **8. Next steps aur metrics.**",
+     "## Example: 'Hospital mein ER wait time kam karna hai'",
+     "- Clarify: kya napte hain (door-to-doctor time)? Data kahan (EHR, triage)? Users (nurses, doctors, admins)? Constraints (privacy, real-time)? Decompose: (a) data intake aur cleaning, (b) triage/queue prioritization logic, (c) staff dashboard, (d) alerts/ops, (e) measurement. Prioritize: pehle dashboard + current wait time visibility (thin slice), phir predictions. Risks: data delays, staff adoption, privacy (PHI).",
+     "## Learning round (jo saath aata hai)",
+     "- Anjaan codebase/doc ko jaldi padhna, sawaal puchna, chhota change karna. Tayyari: naye repos padhne ki practice, bolke explain karna.",
+     "## Dos aur don'ts",
+     "- Do: sawaal pehle, assumptions bolo, structure dikhao, interviewer ko customer ki tarah treat karo, trade-offs. Don't: seedha tech stack, silence, ek hi solution par atakna, metrics ignore.",
+     "## Aise sawaal poochte hain",
+     "- 'Ek airline ko delays kam karne hain.' 'Retail chain ka inventory waste.' 'Bank ko fraud pakadna.' 'Government ko benefits claims fast process karne hain.'",
+     "## Errors aur fix",
+     "- Bahut jaldi solution -> pehle 5 minute sirf sawaal. - Sab kuch ek saath -> prioritize. - Risks bhoolna -> alag step rakho.",
+     "## Mini exercise",
+     "- Is framework se 5 alag cases (alag industries) ko 20 minute mein bolke solve karo, record karke dekho ki structure dikha ya nahi."
+    ]
+   },
+   {
+    "t": "Behavioral: ownership, ambiguity, conflict",
+    "d": "Ye sawaal tumhari soch aur kaam karne ka tareeka dekhte hain.",
+    "k": [
+     "STAR format: Situation, Task, Action, Result.",
+     "3-4 real stories taiyaar rakho.",
+     "Ownership: maine kya kiya, hum nahi.",
+     "Galti ka example bhi do aur kya seekha."
+    ],
+    "c": "",
+    "q": [
+     "Ek mushkil customer ko kaise sambhala?",
+     "STAR format mein: situation batata hoon, meri zimmedari, maine kaise unki asli concern samjhi aur kya result aaya."
+    ],
+    "x": "Behavioral answers STAR mein: Situation (1 line), Task, Action (sabse lamba, 'maine'), Result (number). 4 stories taiyaar rakho: conflict, failure, ambiguity, leadership. Ek story kai sawaalon par fit hoti hai.",
+    "cp": [
+     "4 stories STAR mein likho",
+     "Har ek 2 minute mein bolo",
+     "Ek failure story likho jisme seekh clear ho"
+    ],
+    "q2": [
+     "Apni sabse badi weakness?",
+     "Ek asli kamzori jis par tum kaam kar rahe ho, aur tumne kya kadam liye. Fake weakness nahi."
+    ],
+    "n": [
+     "## Behavioral round kyun",
+     "Check karte hain ki tum customer ke saath, ambiguity mein aur dabav mein kaise kaam karte ho. FDE ke liye ye utna hi zaroori jitna coding.",
+     "## STAR format",
+     "- **Situation:** 1-2 line context. **Task:** tumhari zimmedari. **Action:** tumne kya kiya (sabse lamba, 'maine'). **Result:** number ya asar, aur kya seekha.",
+     "## 4-5 stories taiyaar rakho",
+     "- Mushkil stakeholder ya customer. - Kuch fail hua aur kya seekha. - Unclear problem jise tumne structure kiya. - Tight deadline par kaise prioritize kiya. - Kisi ko convince kiya ya disagreement.",
+     "## Aam sawaal",
+     "- 'Apni sabse badi galti?' 'Mushkil customer ko kaise sambhala?' 'Jab requirements badal gayi?' 'Kab sab chhod ke kisi ki madad ki?' 'Kuch jo tumne apne aap seekha?'",
+     "## Tareeka",
+     "- 2 minute mein bolo. 'Hum' nahi 'maine'. Sach bolo, fake story pakdi jaati hai.",
+     "- Galti ki kahani mein ownership dikhao, doosron par doosh nahi.",
+     "## Company se sawaal puchna",
+     "- Interview ke ant mein 2-3 sawaal: 'FDE team ka typical project kya hota hai?' 'Customer ke saath kitna samay?' 'Success kaise napte hain?'",
+     "## Galtiyan",
+     "- Vague jawab bina example. - Result na batana. - Negative baat karna purane boss ki.",
+     "> Ek story ko kai sawaalon ke liye reuse kar sakte ho."
+    ],
+    "f": [
+     "## STAR ko tez banana",
+     "- **S+T (20 sec):** context aur tumhari zimmedari. **A (60-70 sec):** 3 specific actions ('maine X kiya kyunki Y'). **R (20-30 sec):** number + learning. Total ~2 minute.",
+     "## Stories ka bank (apni 6 banao)",
+     "- **Ownership:** kuch jo kisi ka kaam nahi tha par tumne uthaya. **Customer/stakeholder conflict:** mushkil insaan, kaise handle. **Ambiguity:** vague problem ko structure kiya. **Failure:** kuch fail hua, kya seekha. **Technical depth:** sabse mushkil bug/design. **Learning fast:** naya tech/domain jaldi seekha. **Disagreement:** apni baat ko data se rakha ya maani.",
+     "## FDE ke liye khaas attributes",
+     "- Ownership (end to end), comfort with ambiguity, customer empathy, communication, bias for action, hands-on technical depth, resilience (travel/pressure). Har story mein 1-2 attribute dikhao.",
+     "## Bure vs achhe jawab",
+     "- Bura: 'Hum ne ... team ne ...', vague, koi result nahi, blame. Achha: 'Maine...', specific, number, seekh.",
+     "## Company-specific",
+     "- Palantir/Anthropic jaise companies mission aur values par zor dete hain: unki values padho aur apne examples se jodo (truthfully). 'Why this company/mission' ka sacha jawab.",
+     "## Aap se poochne wale sawaal",
+     "- 'FDE team ka typical customer engagement kaisa?' 'Onsite/travel kitna?' 'Product team ko feedback kaise jaata?' 'Pehle 90 din mein success kya?'",
+     "## Practice",
+     "- Stories likho, bolo (record), 2 minute mein laao, kisi se mock lo. Ek story ko 3-4 sawaalon ke liye fit karna seekho.",
+     "## Aise sawaal poochte hain",
+     "- 'Ek baar jab tumne customer ko na kaha?' 'Jab project fail hua?' 'Jab data kharab tha?' 'Jab deadline impossible thi?'",
+     "## Errors aur fix",
+     "- Rambling -> 2 minute rule. - Fake story -> sach, chhoti bhi chalegi. - Seekh na batana -> aakhir mein ek line.",
+     "## Mini exercise",
+     "- 6 stories likho (S, T, A, R, learning), har ek ka record 2-minute audio, aur sunke fillers (umm) kam karo."
+    ]
+   }
+  ],
+  "gate": [
+   "3 projects GitHub par README ke saath live hain",
+   "Resume mein har bullet mein ek number hai",
+   "2 mock interviews (coding + case study) de chuka hoon",
+   "10 target companies ki list aur har ek ka ek custom note hai"
+  ],
+  "proj": "Har project mein ek number: kitna time bacha / kitna accurate"
+ }
+]
