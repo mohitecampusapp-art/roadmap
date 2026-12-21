@@ -1,7 +1,4 @@
-import { useState } from 'react';
-import { guidesFor } from '../data/deep/index.js';
 import Md, { Inline } from '../lib/Md.jsx';
-import DeepDrawer, { dpKey } from './DeepDrawer.jsx';
 import { cpKey, taskKey } from '../lib/game.js';
 
 function Read({ id, checks, onToggle }) {
@@ -17,9 +14,6 @@ export default function Task({ trackId, task, phaseN, idx, checks, notes, onTogg
   const done = !!checks[taskKey(phaseN, idx)];
   const cpDone = task.cp.filter((_, j) => checks[cpKey(phaseN, idx, j)]).length;
   const noteKey = `${phaseN}-${idx}`;
-  const guides = guidesFor(trackId, phaseN, idx);
-  const [deepId, setDeepId] = useState(null);
-  const guide = guides.find((g) => g.id === deepId);
   const det = forceOpen ? { open: true } : {};
 
   return (
@@ -32,17 +26,6 @@ export default function Task({ trackId, task, phaseN, idx, checks, notes, onTogg
         </span>
       </label>
       <div className="task-desc">{task.d}</div>
-
-      {guides.length > 0 && (
-        <div className="deeprow">
-          {guides.map((g) => (
-            <button type="button" key={g.id} className="deepbtn" onClick={() => setDeepId(g.id)}>
-              🎓 {g.title} ({g.chapters.filter((_, i) => checks[dpKey(g.id, i)]).length}/{g.chapters.length})
-            </button>
-          ))}
-        </div>
-      )}
-      {guide && <DeepDrawer guide={guide} checks={checks} onToggle={onToggle} onClose={() => setDeepId(null)} />}
 
       {task.n && (
         <details key={`n${expandKey}`} {...det}>

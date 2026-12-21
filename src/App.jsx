@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import GuidesPanel from './components/GuidesPanel.jsx';
 import TrackView from './components/TrackView.jsx';
+import { useGuideProgress } from './hooks/useGuideProgress.js';
 import { getTrack, tracks } from './data/tracks.js';
 
 const TAB_KEY = 'roadmap-active-tab';
@@ -20,6 +22,8 @@ export default function App() {
   const [id, setId] = useState(initialId);
   const track = getTrack(id);
   const navRef = useRef(null);
+  const [guideDone, toggleGuide] = useGuideProgress();
+  const [guidesOpen, setGuidesOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.track = id;
@@ -45,24 +49,32 @@ export default function App() {
 
   return (
     <>
-      <nav className="tabs" role="tablist" ref={navRef}>
-        {tracks.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={t.id === id}
-            className={t.id === id ? 'active' : ''}
-            onClick={() => setId(t.id)}
-            title={t.fullName}
-          >
-            {t.label}
-          </button>
-        ))}
-      </nav>
+      <div className="tabs">
+        <nav className="tabs-scroll" role="tablist" ref={navRef}>
+          {tracks.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={t.id === id}
+              className={t.id === id ? 'active' : ''}
+              onClick={() => setId(t.id)}
+              title={t.fullName}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
+        <button type="button" className="guides-btn" onClick={() => setGuidesOpen(true)} aria-label="Guides kholo">
+          📚 <span>Guides</span>
+        </button>
+      </div>
       <div className="page">
         <TrackView key={id} track={track} />
       </div>
+      {guidesOpen && (
+        <GuidesPanel trackId={id} done={guideDone} onToggle={toggleGuide} onClose={() => setGuidesOpen(false)} />
+      )}
     </>
   );
 }

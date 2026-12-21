@@ -193,9 +193,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .page { padding: 0 10px 70px; }
-  .tabs { flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; }
-  .tabs button { padding: 6px 14px; font-size: .9rem; border-color: var(--muted); color: var(--text); }
-  .tabs button.active { color: #04101f; border-color: var(--accent); }
   .timeline { padding-left: 26px; }
   .timeline::before { left: 9px; }
   .dot { left: -26px; width: 24px; height: 24px; font-size: .7rem; top: 16px; }
@@ -225,10 +222,23 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .deeprow .deepbtn { margin: 0; }
 @media (max-width: 640px) { .deeprow { margin-left: 0; } .deeprow .deepbtn { width: auto; flex: 1 1 auto; } }
 
-.tabs { flex-wrap: wrap; }
-.tabs button { flex: none; }
 
-.tabs { flex-wrap: wrap !important; justify-content: center; overflow: visible; }
-.tabs button { white-space: nowrap; border-color: var(--muted); color: var(--text); }
-.tabs button.active { color: #04101f; border-color: var(--accent); }
 :root[data-track='qa'] { --bg: #0a1418; --card: #112127; --line: #234550; --accent: #22d3ee; --c1: #38bdf8; --c2: #34d399; --c3: #fbbf24; }
+
+/* tabs: ek line, horizontal scroll. Guides button alag, top-right */
+.tabs { align-items: center; gap: 8px; padding: 8px 10px; }
+.tabs-scroll { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs-scroll::-webkit-scrollbar { display: none; }
+.tabs-scroll button { flex: none; white-space: nowrap; border-color: var(--muted); color: var(--text); }
+.tabs-scroll button.active { background: var(--accent); color: #04101f; border-color: var(--accent); font-weight: 700; }
+.tabs .guides-btn { flex: none; background: var(--accent); color: #04101f; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 420px) { .tabs .guides-btn span { display: none; } .tabs .guides-btn { padding: 6px 12px; } }
+.glist { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; padding-bottom: 30px; }
+.gsearch { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.gsec { margin: 10px 0 0; color: var(--accent); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.gcard { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.gcard:hover { border-color: var(--accent); }
+.gcard-top { display: flex; justify-content: space-between; gap: 8px; }
+.gcard-top span { color: var(--muted); font-size: .85rem; }
+.gcard-intro { color: var(--muted); font-size: .85rem; margin: 2px 0 4px; }
+.backlink { background: none; border: 0; color: var(--accent); padding: 0; margin-bottom: 2px; }
