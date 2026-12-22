@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { guides } from '../data/deep/index.js';
-import { getTrack } from '../data/tracks.js';
+import { guideMeta as guides } from '../data/deep/meta.js';
+import { getTrack } from '../data/trackLite.js';
 import { clearHistory, timeAgo, useHistory } from '../lib/history.js';
 import { removeHighlight, useHighlights } from '../lib/highlights.js';
 import { removeBookmark, useBookmarks } from '../lib/bookmarks.js';

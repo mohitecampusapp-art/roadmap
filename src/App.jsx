@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import BookmarksPanel from './components/BookmarksPanel.jsx';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+const BookmarksPanel = lazy(() => import('./components/BookmarksPanel.jsx'));
 import HighlightBar from './components/HighlightBar.jsx';
-import GuidesPanel from './components/GuidesPanel.jsx';
-import DsaPage, { DSA_CUR } from './components/DsaPage.jsx';
+const GuidesPanel = lazy(() => import('./components/GuidesPanel.jsx'));
+import { DSA_CUR } from './lib/dsaCur.js';
+const DsaPage = lazy(() => import('./components/DsaPage.jsx'));
 import Home from './components/Home.jsx';
-import TrackView from './components/TrackView.jsx';
+const TrackRoute = lazy(() => import('./components/TrackRoute.jsx'));
 import { useBookmarks } from './lib/bookmarks.js';
 import { useGuideProgress } from './hooks/useGuideProgress.js';
-import { getTrack, tracks } from './data/tracks.js';
+import { getTrack, tracks } from './data/trackLite.js';
 
 const TAB_KEY = 'roadmap-active-tab';
 
@@ -72,7 +73,7 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <Suspense fallback={<div className="muted" style={{ padding: 24 }}>Loading...</div>}>
       {!isHome && !isDsa && (
       <header className="brand">
         <a href="./" className="brand-link" onClick={(e) => { e.preventDefault(); setId('home'); }}>
@@ -114,7 +115,7 @@ export default function App() {
         </button>
       </div>
       <div className="page">
-        <TrackView key={id} track={track} startJump={startJump && startJump.n ? startJump : null} />
+        <TrackRoute key={id} id={id} startJump={startJump && startJump.n ? startJump : null} />
       </div>
         </>
       )}
@@ -123,6 +124,6 @@ export default function App() {
       )}
       <HighlightBar />
       {bmOpen && <BookmarksPanel onOpen={openBookmark} onClose={() => setBmOpen(false)} />}
-    </>
+    </Suspense>
   );
 }

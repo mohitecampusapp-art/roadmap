@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { DSA_CUR } from '../lib/dsaCur.js';
 import { dsaChapters } from '../data/dsa/index.js';
 import Md, { Inline } from '../lib/Md.jsx';
 import ReadTools from './ReadTools.jsx';
@@ -8,7 +9,6 @@ import { BookmarkSource, dsaId, hasBookmark, toggleBookmark, useBookmarks } from
 
 const g = { title: 'DSA', chapters: dsaChapters };
 const dpKey = (i) => `dsa2-${i}`;
-export const DSA_CUR = 'dsa-page-cur-v1';
 const CUR = DSA_CUR;
 const lc = (t) => `https://leetcode.com/problemset/?search=${encodeURIComponent(t)}`;
 

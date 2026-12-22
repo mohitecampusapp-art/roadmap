@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { guides } from '../data/deep/index.js';
-import { tracks } from '../data/tracks.js';
+import { guideMeta as guides } from '../data/deep/meta.js';
+import { tracks } from '../data/trackLite.js';
 import { getActivity, useActivity } from '../lib/activity.js';
 import { computeStats, taskKey } from '../lib/game.js';
 import { toggleTheme, usePrefs } from '../lib/prefs.js';
@@ -195,7 +195,7 @@ export default function Home({ onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookm
     });
     return { per, topics, done, xp };
   }, []);
-  const chapters = useMemo(() => Object.values(guides).reduce((a, g) => a + g.chapters.length, 0), []);
+  const chapters = useMemo(() => Object.values(guides).reduce((a, g) => a + g.chapters, 0), []);
   let lastTab = null;
   try {
     lastTab = localStorage.getItem('roadmap-active-tab');
@@ -401,7 +401,7 @@ export default function Home({ onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookm
               <li key={g.id}>
                 <button type="button" onClick={() => onOpenGuides(g.id)}>
                   <svg viewBox="0 0 24 24" width="28" height="28" role="img" aria-label={g.name}><path d={g.icon.path} fill={`#${g.icon.hex}`} /></svg>
-                  <span><b>{g.name}</b><small>{guides[g.id].chapters.length} chapters</small></span>
+                  <span><b>{g.name}</b><small>{guides[g.id].chapters} chapters</small></span>
                   <Icon.Arrow />
                 </button>
               </li>

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { tracks } from '../data/tracks.js';
+import { tracks } from '../data/trackLite.js';
 import { exportBackup, importBackup } from '../lib/backup.js';
 
 export default function BackupControls({ onMessage }) {

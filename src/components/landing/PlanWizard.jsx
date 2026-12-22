@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { tracks } from '../../data/tracks.js';
+import { tracks } from '../../data/trackLite.js';
 import { computePlan, EXPERIENCE, fmtDate, HOURS, loadPlan, savePlan, clearPlan } from '../../lib/plan.js';
 import { taskKey } from '../../lib/game.js';
 import { TRACK_INFO } from './data.js';
