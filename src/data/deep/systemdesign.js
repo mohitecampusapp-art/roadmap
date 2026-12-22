@@ -1,5 +1,7 @@
 // System Design deep dive: poori topic list, Hinglish mein.
-export default {
+import { withViz } from './sdviz.js';
+import { vizAtoZ } from './sdviz2.js';
+const guide = {
   title: "System Design (A to Z)",
   intro: "Bade scale par chalne wale systems ka architecture sochna: SDE-2 interviews aur real kaam dono ke liye. Niche Framework, Estimation, Scaling, Load balancer, Caching, Databases, Sharding/Replication, CAP, Queues, API design, CDN, Consistency, Patterns, Reliability, Observability aur 6 classic case studies tak chapter-wise hai.",
   chapters: [
@@ -218,3 +220,5 @@ export default {
     ] },
   ],
 };
+
+export default { ...guide, chapters: withViz(guide.chapters, vizAtoZ) };

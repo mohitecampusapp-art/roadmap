@@ -35,13 +35,15 @@ import quality from './quality.js';
 import ops from './ops.js';
 import career from './career.js';
 import sdemap from './sdemap.js';
+import sdmaster from './sdmaster.js';
+import sdlong from './sdlong.js';
 
 // Har deep dive ka ek id (tick keys isi se). Naya guide: file banao, yahan import + add karo.
 export const guides = {
   python, numpy, tensors, sql, javascript, llm, pandas, git, linux, docker, restapi, fastapi,
   playwright, sklearn, statistics, htmlcss, react, rag, dsa, cloud, systemdesign, security,
   excel, cicd, kubernetes, terraform,
-  sdemap, cs, algo, oscn, db, web, swe, arch, quality, ops, career,
+  sdemap, sdmaster, sdlong, cs, algo, oscn, db, web, swe, arch, quality, ops, career,
 };
 
 // topic key (`track-phase-index`) -> guide ids. Ek topic par kai buttons ban sakte hain.
@@ -77,13 +79,13 @@ export const topicGuides = {
   'sde-2-2': ['sql'],
   'sde-2-3': ['restapi', 'security'],
   'sde-2-5': ['cloud'],
-  'sde-3-0': ['systemdesign'],
-  'sde-3-1': ['systemdesign'],
-  'sde-3-2': ['systemdesign'],
-  'sde-3-3': ['systemdesign'],
-  'sde-3-4': ['systemdesign'],
-  'sde-3-5': ['cloud', 'systemdesign'],
-  'sde-3-6': ['systemdesign'],
+  'sde-3-0': ['systemdesign', 'sdmaster', 'sdlong'],
+  'sde-3-1': ['systemdesign', 'sdmaster', 'sdlong'],
+  'sde-3-2': ['systemdesign', 'sdmaster', 'sdlong'],
+  'sde-3-3': ['systemdesign', 'sdmaster', 'sdlong'],
+  'sde-3-4': ['systemdesign', 'sdmaster', 'sdlong'],
+  'sde-3-5': ['cloud', 'systemdesign', 'sdmaster', 'sdlong'],
+  'sde-3-6': ['systemdesign', 'sdmaster', 'sdlong'],
   'sde-4-0': ['llm'],
   'sde-4-1': ['rag'],
   'sde-4-2': ['llm'],

@@ -108,6 +108,14 @@ export const guideMeta = {
     "title": "SDE Topics Map: 70 topics",
     "chapters": 8
   },
+  "sdmaster": {
+    "title": "System Design Masterclass",
+    "chapters": 18
+  },
+  "sdlong": {
+    "title": "System Design Deep Dive (Long-form)",
+    "chapters": 25
+  },
   "cs": {
     "title": "CS Core for SDE (A to Z)",
     "chapters": 9

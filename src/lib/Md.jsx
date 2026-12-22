@@ -1,4 +1,5 @@
 import { Fragment, createContext, memo, useContext, useEffect, useRef, useState } from 'react';
+import Diagram from './Diagram.jsx';
 import { applyAll, useHighlights } from './highlights.js';
 import { hasBookmark, snippetId, toggleBookmark, useBookmarks, useBookmarkSource } from './bookmarks.js';
 
@@ -114,6 +115,10 @@ function MdBase({ lines, hl }) {
       );
     } else if (ln.startsWith('@ ')) {
       out.push(<MapRow key={idx} spec={ln.slice(2)} />);
+    } else if (ln.startsWith('% ')) {
+      let spec = null;
+      try { spec = JSON.parse(ln.slice(2)); } catch { /* ignore */ }
+      if (spec) out.push(<Diagram key={idx} spec={spec} />);
     } else if (ln.startsWith('~ ')) {
       out.push(<pre className="code diagram" key={idx}>{ln.slice(2).split('\\n').join('\n')}</pre>);
     } else if (ln.startsWith('=> ')) out.push(<pre className="code out" key={idx}>{ln.slice(3)}</pre>);
