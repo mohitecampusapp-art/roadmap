@@ -1,0 +1,11 @@
+import { spawn } from 'node:child_process';
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--disable-gpu','--remote-debugging-port=9378','--window-size=500,900','--user-data-dir='+process.argv[2]+'/prof78','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9378/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+await send('Page.navigate',{url:'http://localhost:4179/#fde'});await sleep(2000);
+console.log(await ev(`location.hash+' '+document.querySelectorAll('.phase').length+' '+document.querySelectorAll('.task').length+' '+document.querySelectorAll('.pill').length+' '+document.body.innerText.slice(0,200)`));
+chrome.kill();process.exit(0);

@@ -39,3 +39,11 @@ export const FAQS = [
   ['How can I back up my progress?', 'Open a roadmap, choose More, then Backup to download a file. Use Restore to load it later or on another device. Back up before clearing browser data.'],
   ['Which roadmap should I start with?', 'Pick the job you want. If you are unsure, SDE 2027 or Data Analyst are good starting points for beginners. Learn Python, SQL and Git first, since most roadmaps use them.'],
 ];
+
+// Card ke tech tag -> matching guide (jis tag ki guide nahi hai wo plain rehta hai)
+export const TECH_GUIDE = {
+  Python: 'python', SQL: 'sql', APIs: 'restapi', Docker: 'docker', LLMs: 'llm', DSA: 'dsa', 'System design': 'systemdesign',
+  pandas: 'pandas', Statistics: 'statistics', 'scikit-learn': 'sklearn', PyTorch: 'tensors', Playwright: 'playwright',
+  Excel: 'excel', Linux: 'linux', Kubernetes: 'kubernetes', Terraform: 'terraform', 'CI/CD': 'cicd', RAG: 'rag', Git: 'git',
+  JavaScript: 'javascript', React: 'react', Cloud: 'cloud', Security: 'security', NumPy: 'numpy', Postman: 'restapi',
+};

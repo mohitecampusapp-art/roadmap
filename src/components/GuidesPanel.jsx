@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
+import ReadTools from './ReadTools.jsx';
+import { pushHistory } from '../lib/history.js';
+import { useLang } from '../lib/readtools.js';
 import { guides, topicGuides } from '../data/deep/index.js';
 import { logActivity, setLastRead, useActivity } from '../lib/activity.js';
 import Md, { Inline } from '../lib/Md.jsx';
 import { chapterDefs } from '../data/deep/defs.js';
+import { BookmarkSource, chapterId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
 import GuideIcon from './GuideIcon.jsx';
 import ReadingControls from './ReadingControls.jsx';
 
@@ -11,15 +15,18 @@ export const dpKey = (id, i) => `dp-${id}-${i}`;
 const doneCount = (id, done) => guides[id].chapters.filter((_, i) => done[dpKey(id, i)]).length;
 
 // Top-right "Guides" se khulne wala off-canvas: pehle saare guides ki list, phir ek guide ke chapters.
-export default function GuidesPanel({ trackId, done, onToggle, onClose, startId }) {
+export default function GuidesPanel({ trackId, done, onToggle, onClose, startId, startChapter }) {
+  const saved = useBookmarks();
+  const lang = useLang();
   const [openId, setOpenId] = useState(startId || null);
-  const [cur, setCur] = useState(0);
+  const [cur, setCur] = useState(startId && Number.isInteger(startChapter) ? startChapter : 0);
   const [q, setQ] = useState('');
   const lastGuide = useActivity().last.guide;
 
   // Kaun sa guide/chapter khula hai, yaad rakho
   useEffect(() => {
     if (openId) setLastRead('guide', { id: openId, cur });
+    if (openId && guides[openId]?.chapters[cur]) pushHistory({ key: `c|${openId}|${cur}`, title: guides[openId].chapters[cur].title, sub: guides[openId].title, src: { kind: 'chapter', guide: openId, idx: cur } });
   }, [openId, cur]);
 
   useEffect(() => {
@@ -122,8 +129,19 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
               </nav>
               <article className="drawer-chapter" key={`${openId}-${cur}`}>
                 <h4>{ch.title}</h4>
-                {chapterDefs[openId]?.[cur] && <div className="defbox"><b>Interview definition</b><p><Inline text={chapterDefs[openId][cur]} /></p></div>}
-                <Md lines={ch.lines} />
+                <button
+                  type="button"
+                  className={`savechap${hasBookmark(saved, chapterId(openId, cur)) ? ' on' : ''}`}
+                  aria-pressed={hasBookmark(saved, chapterId(openId, cur))}
+                  onClick={() => toggleBookmark({ id: chapterId(openId, cur), type: 'chapter', title: ch.title, sub: g.title, src: { kind: 'chapter', guide: openId, idx: cur } })}
+                >
+                  {hasBookmark(saved, chapterId(openId, cur)) ? '★ Saved' : '☆ Save chapter'}
+                </button>
+                <ReadTools lines={ch.lines} def={chapterDefs[openId]?.[cur]} />
+                {chapterDefs[openId]?.[cur] && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={chapterDefs[openId][cur]} /></p></div>}
+                <BookmarkSource.Provider value={{ src: { kind: 'chapter', guide: openId, idx: cur }, title: `${g.title}: ${ch.title}` }}>
+                  <Md lines={ch.lines} hl={{ ctx: `c|${openId}|${cur}`, src: { kind: 'chapter', guide: openId, idx: cur } }} />
+                </BookmarkSource.Provider>
                 <label className="cp done-btn">
                   <input type="checkbox" checked={!!done[dpKey(openId, cur)]} onChange={(e) => { onToggle(dpKey(openId, cur), e.target.checked); if (e.target.checked) logActivity(); }} />
                   <span>I read this chapter</span>

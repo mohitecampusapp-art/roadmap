@@ -1,0 +1,17 @@
+import { spawn } from 'node:child_process';
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--disable-gpu','--remote-debugging-port=9379','--window-size=500,900','--user-data-dir='+process.argv[2]+'/prof79','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9379/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+await send('Page.navigate',{url:'http://localhost:4179/#fde'});await sleep(2000);
+await ev(`document.querySelector('.task .pill[role=tab]').click()`);await sleep(500);
+console.log(await ev(`[document.querySelector('.rt-badge')?.textContent, document.querySelector('.rt-time')?.textContent, !!document.querySelector('.rt-listen'), document.querySelectorAll('.rt-lang button').length].join(' | ')`));
+await ev(`document.querySelectorAll('.rt-lang button')[1].click()`);await sleep(200);
+console.log(await ev(`document.querySelector('.defbox')?.className+' '+localStorage.getItem('lang-v1')+' '+localStorage.getItem('history-v1').slice(0,90)`));
+await ev(`document.querySelector('.bm-btn')?.click()`);await sleep(400);
+await ev(`[...document.querySelectorAll('.bm-tabs button')].find(b=>/Recent/.test(b.textContent))?.click()`);await sleep(300);
+console.log(await ev(`document.querySelector('.bm-list')?.innerText.slice(0,80)`));
+chrome.kill();process.exit(0);

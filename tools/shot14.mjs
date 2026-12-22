@@ -1,0 +1,28 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const out = process.argv[2], W = 390, H = 844;
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--disable-gpu','--remote-debugging-port=9353',`--window-size=${W},${H}`,'--user-data-dir='+out+'/prof21','about:blank'],{stdio:'ignore'});
+const sleep = (ms)=>new Promise(r=>setTimeout(r,ms));
+await sleep(2500);
+const tabs = await (await fetch('http://localhost:9353/json')).json();
+const ws = new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+await new Promise(r=>ws.onopen=r);
+let id=0; const pend={};
+ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id&&pend[m.id]) pend[m.id](m.result);};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}));});
+const ev=(x)=>send('Runtime.evaluate',{expression:x,awaitPromise:true});
+const shot=async(n)=>{const s=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${out}/${n}.png`,Buffer.from(s.data,'base64'));};
+const to=(sel,off=-110)=>ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(e)window.scrollTo(0,e.getBoundingClientRect().top+scrollY+(${off}));return !!e})()`);
+await send('Emulation.setDeviceMetricsOverride',{width:W,height:H,deviceScaleFactor:1,mobile:true});
+await send('Page.navigate',{url:'http://localhost:5173/'}); await sleep(2500);
+
+const D=86400000, n=Date.now();
+await ev(`localStorage.setItem('fde-roadmap-v1', JSON.stringify({'0-0':true,'0-1':true,'0-2':true})); localStorage.setItem('revisions-v1', JSON.stringify({fde:{'0-0':{done:${n-4*D},stage:0,due:${n-3*D}},'0-1':{done:${n-1*D},stage:0,due:${n-1000}},'0-2':{done:${n},stage:0,due:${n+D}}}}))`);
+await send('Page.navigate',{url:'http://localhost:5173/?rv=1#fde'}); await sleep(2000);
+await ev(`window.scrollTo(0, document.querySelector('.revcard').getBoundingClientRect().top+scrollY-70)`); await sleep(300); await shot('rv1');
+await ev(`document.querySelector('.rev-done').click()`); await sleep(400);
+console.log(await ev(`JSON.stringify(JSON.parse(localStorage.getItem('revisions-v1')).fde['0-0'])`).then(r=>r.result.value), await ev(`document.querySelectorAll('.revcard .dplan-list li').length`).then(r=>r.result.value));
+await ev(`document.querySelector('.revcard .dplan-list button').click()`); await sleep(1400);
+console.log(await ev(`[...document.querySelectorAll('.pill.on')].map(x=>x.textContent).join()`).then(r=>r.result.value));
+await shot('rv2');
+chrome.kill(); process.exit(0);

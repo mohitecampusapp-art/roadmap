@@ -4,8 +4,9 @@ import { tracks } from '../data/tracks.js';
 import { getActivity, useActivity } from '../lib/activity.js';
 import { computeStats, taskKey } from '../lib/game.js';
 import { toggleTheme, usePrefs } from '../lib/prefs.js';
-import { FAQS, GUIDE_ICONS, TRACK_INFO, photos } from './landing/data.js';
+import { FAQS, GUIDE_ICONS, TRACK_INFO, photos, TECH_GUIDE } from './landing/data.js';
 import { Icon } from './landing/icons.jsx';
+import PlanWizard from './landing/PlanWizard.jsx';
 import './landing/landing.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -25,7 +26,7 @@ const go = (id) => (e) => {
 function Photo({ name, alt, ratio, children }) {
   const src = photos[name];
   return (
-    <div className="lp-photo" style={{ aspectRatio: ratio }}>
+    <div className="lp-photo" style={src ? { aspectRatio: ratio } : undefined}>
       {src ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : children}
     </div>
   );
@@ -40,7 +41,7 @@ function Logo({ onClick }) {
   );
 }
 
-function Header({ onStart }) {
+function Header({ onStart, onBookmarks, bookmarkCount }) {
   const [open, setOpen] = useState(false);
   const p = usePrefs();
   const links = [['Home', 'top'], ['Roadmaps', 'roadmaps'], ['Guides', 'guides'], ['How It Works', 'how'], ['FAQs', 'faq']];
@@ -63,6 +64,10 @@ function Header({ onStart }) {
         <div className="lp-actions">
           <button type="button" className="lp-icon-btn" onClick={toggleTheme} aria-label={p.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {p.theme === 'dark' ? <Icon.Sun /> : <Icon.Moon />}
+          </button>
+          <button type="button" className="lp-icon-btn lp-bm" onClick={onBookmarks} aria-label={`Bookmarks (${bookmarkCount})`}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+            {bookmarkCount > 0 && <span>{bookmarkCount}</span>}
           </button>
           <button type="button" className="lp-btn lp-btn-primary lp-hide-sm" onClick={onStart}>Start Learning</button>
           <button type="button" className="lp-icon-btn lp-menu" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">
@@ -172,7 +177,7 @@ function Faq() {
   );
 }
 
-export default function Home({ onOpenTrack, onOpenGuides }) {
+export default function Home({ onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookmarks, bookmarkCount = 0 }) {
   const act = useActivity();
   const data = useMemo(() => {
     let topics = 0;
@@ -212,7 +217,11 @@ export default function Home({ onOpenTrack, onOpenGuides }) {
 
   return (
     <div className="lp" id="top">
-      <Header onStart={start} />
+      <div className="lp-announce" role="region" aria-label="Announcement">
+        <span>New: a dedicated DSA page, from Big-O to dynamic programming.</span>
+        <button type="button" onClick={onOpenDsa}>Start DSA <Icon.Arrow /></button>
+      </div>
+      <Header onStart={start} onBookmarks={onOpenBookmarks} bookmarkCount={bookmarkCount} />
       <main>
         {/* HERO */}
         <section className="lp-hero lp-wrap">
@@ -278,7 +287,7 @@ export default function Home({ onOpenTrack, onOpenGuides }) {
                     <p className="lp-card-meta">{t.label} · {t.duration.split('(')[0].trim()} · {total} topics</p>
                     <h3>{info.name}</h3>
                     <p>{info.desc}</p>
-                    <ul className="lp-tech">{info.tech.map((x) => <li key={x}>{x}</li>)}</ul>
+                    <ul className="lp-tech">{info.tech.map((x) => (TECH_GUIDE[x] ? <li key={x}><button type="button" className="lp-tag" onClick={() => onOpenGuides(TECH_GUIDE[x])} title={`Open the ${x} guide`}>{x}</button></li> : <li key={x}>{x}</li>))}</ul>
                     <button type="button" className="lp-link" onClick={() => onOpenTrack(t.id)}>
                       {done > 0 ? `Continue roadmap (${done}/${total})` : 'Start roadmap'} <Icon.Arrow />
                     </button>
@@ -288,6 +297,8 @@ export default function Home({ onOpenTrack, onOpenGuides }) {
             })}
           </div>
         </section>
+
+        <PlanWizard onOpenTrack={onOpenTrack} />
 
         {/* HOW IT WORKS */}
         <section className="lp-sec lp-alt" id="how">
@@ -354,6 +365,29 @@ export default function Home({ onOpenTrack, onOpenGuides }) {
               </ul>
             </div>
           </div>
+        </section>
+
+        {/* STUDY TOOLS */}
+        <section className="lp-sec lp-wrap" id="tools">
+          <div className="lp-head">
+            <h2>Study tools that fit around your day.</h2>
+            <p>Plan your time, revise at the right moment and read the way you like. All of it is free and saved on your device.</p>
+          </div>
+          <ul className="lp-feat-list lp-tools">
+            {[
+              [Icon.Route, 'Personalised Roadmap', 'Tell us your goal, experience and weekly hours. Get a target date and a pace check.'],
+              [Icon.Target, 'Daily Study Planner', 'Pick your minutes for the day and get a list of topics that fit.'],
+              [Icon.Cards, 'Revision Scheduler', 'Finished topics come back after 1, 3, 7, 14 and 30 days.'],
+              [Icon.Chart, 'Weak Topic Detection', 'Flashcard results show which topics need more practice.'],
+              [Icon.Book, 'Bookmarks', 'Save topics, guide chapters and code snippets.'],
+              [Icon.Wrench, 'Text Highlighting', 'Select any sentence and mark it yellow, green, blue or pink.'],
+              [Icon.Arrow, 'Learning History', 'Jump back to the topics and chapters you opened recently.'],
+              [Icon.Check, 'Estimated Reading Time', 'See roughly how many minutes each topic and chapter takes.'],
+              [Icon.Wifi, 'Read Aloud', 'Listen to notes with your browser text-to-speech, where supported.'],
+            ].map(([I, t, p]) => (
+              <li key={t}><span className="ic"><I /></span><div><h3>{t}</h3><p>{p}</p></div></li>
+            ))}
+          </ul>
         </section>
 
         {/* GUIDES */}

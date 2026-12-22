@@ -1,32 +1,56 @@
 import { useEffect, useRef, useState } from 'react';
+import BookmarksPanel from './components/BookmarksPanel.jsx';
+import HighlightBar from './components/HighlightBar.jsx';
 import GuidesPanel from './components/GuidesPanel.jsx';
+import DsaPage, { DSA_CUR } from './components/DsaPage.jsx';
 import Home from './components/Home.jsx';
 import TrackView from './components/TrackView.jsx';
+import { useBookmarks } from './lib/bookmarks.js';
 import { useGuideProgress } from './hooks/useGuideProgress.js';
 import { getTrack, tracks } from './data/tracks.js';
 
 const TAB_KEY = 'roadmap-active-tab';
 
+// Site kholne par hamesha Home page. (Track tabhi khulta hai jab user khud chune.)
 function initialId() {
-  const hash = window.location.hash.replace('#', '');
-  if (tracks.some((t) => t.id === hash)) return hash;
-  return 'home'; // no hash = landing page
+  return 'home';
 }
 
 export default function App() {
   const [id, setId] = useState(initialId);
   const isHome = id === 'home';
-  const track = getTrack(isHome ? tracks[0].id : id);
+  const isDsa = id === 'dsa';
+  const track = getTrack(isHome || isDsa ? tracks[0].id : id);
   const navRef = useRef(null);
   const [guideDone, toggleGuide] = useGuideProgress();
   const [guidesOpen, setGuidesOpen] = useState(false);
   const [guideStart, setGuideStart] = useState(null);
+  const [guideChapter, setGuideChapter] = useState(null);
+  const [bmOpen, setBmOpen] = useState(false);
+  const [startJump, setStartJump] = useState(null);
+  const bookmarks = useBookmarks();
+
+  // Bookmark kholo: topic -> uska track + wahi topic, chapter -> guides drawer us chapter par
+  const openBookmark = (it) => {
+    setBmOpen(false);
+    if (it.src.kind === 'dsa') {
+      try { localStorage.setItem(DSA_CUR, String(it.src.idx)); } catch { /* ignore */ }
+      setId('dsa');
+    } else if (it.src.kind === 'topic') {
+      setId(it.src.track);
+      setStartJump({ phase: it.src.p, idx: it.src.i, panel: it.src.panel || 'n', n: Date.now() });
+    } else {
+      setGuideStart(it.src.guide);
+      setGuideChapter(it.src.idx);
+      setGuidesOpen(true);
+    }
+  };
 
   useEffect(() => {
-    document.documentElement.dataset.track = isHome ? 'fde' : id;
-    document.title = isHome ? 'Roadmaps: learn tech skills step by step' : `${track.title} | Roadmaps`;
+    document.documentElement.dataset.track = isHome || isDsa ? 'fde' : id;
+    document.title = isDsa ? 'DSA | Roadmaps' : isHome ? 'Roadmaps: learn tech skills step by step' : `${track.title} | Roadmaps`;
     window.history.replaceState(null, '', isHome ? window.location.pathname + window.location.search : `#${id}`);
-    if (!isHome) {
+    if (!isHome && !isDsa) {
       try {
         localStorage.setItem(TAB_KEY, id);
       } catch {
@@ -40,7 +64,7 @@ export default function App() {
   useEffect(() => {
     const onHash = () => {
       const h = window.location.hash.replace('#', '');
-      if (tracks.some((t) => t.id === h)) setId(h);
+      if (h === 'dsa' || tracks.some((t) => t.id === h)) setId(h);
       else if (!h) setId('home');
     };
     window.addEventListener('hashchange', onHash);
@@ -49,7 +73,7 @@ export default function App() {
 
   return (
     <>
-      {!isHome && (
+      {!isHome && !isDsa && (
       <header className="brand">
         <a href="./" className="brand-link" onClick={(e) => { e.preventDefault(); setId('home'); }}>
         <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="Roadmaps" />
@@ -60,8 +84,10 @@ export default function App() {
         </a>
       </header>
       )}
-      {isHome ? (
-        <Home onOpenTrack={setId} onOpenGuides={(gid) => { setGuideStart(typeof gid === 'string' ? gid : null); setGuidesOpen(true); }} />
+      {isDsa ? (
+        <DsaPage done={guideDone} onToggle={toggleGuide} onHome={() => setId('home')} />
+      ) : isHome ? (
+        <Home onOpenBookmarks={() => setBmOpen(true)} bookmarkCount={bookmarks.length} onOpenTrack={setId} onOpenDsa={() => setId('dsa')} onOpenGuides={(gid) => { setGuideStart(typeof gid === 'string' ? gid : null); setGuidesOpen(true); }} />
       ) : (
         <>
       <div className="tabs">
@@ -80,18 +106,23 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <button type="button" className="bm-btn" onClick={() => setBmOpen(true)} aria-label={`Bookmarks (${bookmarks.length})`}>
+          ☆{bookmarks.length > 0 && <span>{bookmarks.length}</span>}
+        </button>
         <button type="button" className="guides-btn" onClick={() => setGuidesOpen(true)} aria-label="Guides kholo">
           📚 <span>Guides</span>
         </button>
       </div>
       <div className="page">
-        <TrackView key={id} track={track} />
+        <TrackView key={id} track={track} startJump={startJump && startJump.n ? startJump : null} />
       </div>
         </>
       )}
       {guidesOpen && (
-        <GuidesPanel startId={guideStart} trackId={isHome ? 'fde' : id} done={guideDone} onToggle={toggleGuide} onClose={() => { setGuidesOpen(false); setGuideStart(null); }} />
+        <GuidesPanel key={`${guideStart}-${guideChapter}`} startChapter={guideChapter} startId={guideStart} trackId={isHome ? 'fde' : id} done={guideDone} onToggle={toggleGuide} onClose={() => { setGuidesOpen(false); setGuideStart(null); setGuideChapter(null); }} />
       )}
+      <HighlightBar />
+      {bmOpen && <BookmarksPanel onOpen={openBookmark} onClose={() => setBmOpen(false)} />}
     </>
   );
 }

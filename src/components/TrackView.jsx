@@ -3,6 +3,11 @@ import { useTrackState } from '../hooks/useTrackState.js';
 import { computeStats } from '../lib/game.js';
 import BackupControls from './BackupControls.jsx';
 import DailyCard from './DailyCard.jsx';
+import WeakTopics from './WeakTopics.jsx';
+import RevisionCard from './RevisionCard.jsx';
+import DailyPlanner from './DailyPlanner.jsx';
+import PlanBanner from './PlanBanner.jsx';
+import RoadmapChart from './RoadmapChart.jsx';
 import Flashcards from './Flashcards.jsx';
 import Phase from './Phase.jsx';
 import ReadingControls from './ReadingControls.jsx';
@@ -13,7 +18,7 @@ const hay = (t) =>
     .join(' ')
     .toLowerCase();
 
-export default function TrackView({ track }) {
+export default function TrackView({ track, startJump }) {
   const state = useTrackState(track.storageKey);
   const { checks, lockOn } = state;
   const stats = useMemo(() => computeStats(track.phases, checks, lockOn), [track, checks, lockOn]);
@@ -22,8 +27,11 @@ export default function TrackView({ track }) {
   const [expandAll, setExpandAll] = useState(false);
   const [expandKey, setExpandKey] = useState(0);
   const [toast, setToast] = useState(null);
-  const [jump, setJump] = useState(null);
+  const [jump, setJump] = useState(startJump || null);
+  useEffect(() => { if (startJump) setJump(startJump); }, [startJump]);
   const [cardsOpen, setCardsOpen] = useState(false);
+  const [cardsFocus, setCardsFocus] = useState(null);
+  const [quizTick, setQuizTick] = useState(0);
   const toastTimer = useRef(null);
   const prev = useRef(null);
   const progressRef = useRef(null);
@@ -112,6 +120,8 @@ export default function TrackView({ track }) {
         )}
       </header>
 
+      <PlanBanner track={track} stats={stats} />
+
       <DailyCard
         track={track}
         stats={stats}
@@ -164,6 +174,41 @@ export default function TrackView({ track }) {
           </div>
         </details>
       </div>
+
+      <RevisionCard
+        track={track}
+        checks={checks}
+        onGo={(j) => {
+          setQuery('');
+          setJump({ ...j, n: Date.now() });
+        }}
+      />
+
+      <WeakTopics
+        track={track}
+        refreshKey={quizTick}
+        onGo={(j) => {
+          setQuery('');
+          setJump({ ...j, n: Date.now() });
+        }}
+        onPractice={(keys) => {
+          setCardsFocus(keys);
+          setCardsOpen(true);
+        }}
+      />
+
+      <DailyPlanner
+        track={track}
+        stats={stats}
+        checks={checks}
+        onFlashcards={() => setCardsOpen(true)}
+        onGo={(j) => {
+          setQuery('');
+          setJump({ ...j, n: Date.now() });
+        }}
+      />
+
+      <RoadmapChart track={track} stats={stats} checks={checks} />
 
       {track.impact && (
         <section className="impact">
@@ -247,7 +292,16 @@ export default function TrackView({ track }) {
         </button>
       </nav>
 
-      {cardsOpen && <Flashcards track={track} onClose={() => setCardsOpen(false)} />}
+      {cardsOpen && <Flashcards
+          key={cardsFocus ? cardsFocus.join() : 'all'}
+          track={track}
+          focus={cardsFocus}
+          onClose={() => {
+            setCardsOpen(false);
+            setCardsFocus(null);
+            setQuizTick((t) => t + 1);
+          }}
+        />}
       <Toast toast={toast} />
     </>
   );

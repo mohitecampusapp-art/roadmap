@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Inline } from '../lib/Md.jsx';
 import { logActivity } from '../lib/activity.js';
+import { record } from '../lib/quizstats.js';
 
 const KEY = 'cards-v1';
 const load = () => {
@@ -21,7 +22,7 @@ function shuffle(a) {
 }
 
 // Oral Q&A ko flashcards ki tarah: sawaal dekho, jawab socho, phir answer dekho.
-export default function Flashcards({ track, onClose }) {
+export default function Flashcards({ track, onClose, focus }) {
   const [known, setKnown] = useState(load);
   const [phase, setPhase] = useState('all');
   const [show, setShow] = useState(false);
@@ -30,15 +31,15 @@ export default function Flashcards({ track, onClose }) {
     () =>
       track.phases.flatMap((ph) =>
         ph.tasks.flatMap((t, i) =>
-          [t.q, t.q2].filter(Boolean).map(([q, a], j) => ({ id: `${track.id}-${ph.n}-${i}-${j}`, topic: t.t, phase: ph.n, q, a })),
+          [t.q, t.q2].filter(Boolean).map(([q, a], j) => ({ id: `${track.id}-${ph.n}-${i}-${j}`, topic: t.t, topicKey: `${ph.n}-${i}`, phase: ph.n, q, a })),
         ),
-      ),
-    [track],
+      ).filter((c) => !focus || focus.includes(c.topicKey)),
+    [track, focus],
   );
   const pool = deck.filter((c) => phase === 'all' || String(c.phase) === phase);
   const byId = useMemo(() => new Map(deck.map((c) => [c.id, c])), [deck]);
 
-  const [queue, setQueue] = useState(() => shuffle(pool.filter((c) => !known[c.id]).map((c) => c.id)));
+  const [queue, setQueue] = useState(() => shuffle(pool.filter((c) => focus || !known[c.id]).map((c) => c.id)));
 
   useEffect(() => {
     try {
@@ -60,7 +61,7 @@ export default function Flashcards({ track, onClose }) {
 
   const rebuild = (ph, k = known) => {
     const p = deck.filter((c) => ph === 'all' || String(c.phase) === ph);
-    setQueue(shuffle(p.filter((c) => !k[c.id]).map((c) => c.id)));
+    setQueue(shuffle(p.filter((c) => focus || !k[c.id]).map((c) => c.id)));
     setShow(false);
   };
 
@@ -68,12 +69,14 @@ export default function Flashcards({ track, onClose }) {
   const knownInPool = pool.filter((c) => known[c.id]).length;
 
   const gotIt = () => {
+    record(track.id, cur.topicKey, true);
     setKnown((k) => ({ ...k, [cur.id]: true }));
     setQueue((q) => q.slice(1));
     setShow(false);
     logActivity();
   };
   const again = () => {
+    record(track.id, cur.topicKey, false);
     setQueue((q) => [...q.slice(1), q[0]]);
     setShow(false);
   };

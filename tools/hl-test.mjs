@@ -1,0 +1,33 @@
+import { spawn } from 'node:child_process';
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--disable-gpu','--remote-debugging-port=9377','--window-size=500,900','--user-data-dir='+process.argv[2]+'/prof77','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9377/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+const U='http://localhost:4179/#fde';
+await send('Page.navigate',{url:U});await sleep(2000);
+console.log('open', await ev(`(()=>{0;return !!h})()`));await sleep(500);
+await ev(`(()=>{const t=document.querySelector('.task .pill[role=tab]');t&&t.click()})()`);await sleep(500);
+console.log('roots', await ev(`document.querySelectorAll('[data-hl-ctx]').length`));
+if(!(await ev(`document.querySelectorAll('[data-hl-ctx]').length`))){
+  await ev(`(()=>{const b=[...document.querySelectorAll('.task button')].find(b=>/Notes|Read/i.test(b.textContent));b&&b.click()})()`);await sleep(500);
+  console.log('roots2', await ev(`document.querySelectorAll('[data-hl-ctx]').length`));
+}
+console.log('select', await ev(`(()=>{const r=document.querySelector('[data-hl-ctx] p');if(!r)return 'nop';const t=r.firstChild;const rg=document.createRange();rg.setStart(t,0);rg.setEnd(t,Math.min(20,t.length));const s=getSelection();s.removeAllRanges();s.addRange(rg);return rg.toString()})()`));
+await sleep(600);
+console.log('bar', await ev(`!!document.querySelector('.hlbar')`));
+await ev(`document.querySelector('.hlbar .sw.hl-g').click()`);await sleep(400);
+console.log('marks', await ev(`document.querySelectorAll('mark.hl-g').length+' '+(document.querySelector('mark.hl-g')||{}).textContent`));
+console.log('stored', await ev(`localStorage.getItem('highlights-v1').length`));
+await send('Page.navigate',{url:U});await sleep(1500);
+await send('Page.reload');await sleep(2000);
+await ev(`(()=>{0})()`);await sleep(500);
+await ev(`(()=>{const t=document.querySelector('.task .pill[role=tab]');t&&t.click()})()`);await sleep(500);
+console.log('after reload marks', await ev(`document.querySelectorAll('mark.hl-g').length`));
+await ev(`document.querySelector('mark.hl-g')?.click()`);await sleep(300);
+console.log('rm btn', await ev(`!!document.querySelector('.hlbar .rm')`));
+await ev(`document.querySelector('.hlbar .rm')?.click()`);await sleep(300);
+console.log('after remove', await ev(`document.querySelectorAll('mark.hl').length+' '+localStorage.getItem('highlights-v1')`));
+chrome.kill();process.exit(0);

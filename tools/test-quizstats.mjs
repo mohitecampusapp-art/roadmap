@@ -1,0 +1,11 @@
+import { addResult, accuracy, isWeak } from '../src/lib/quizstats.js';
+let ok = true; const t = (n, c) => { console.log(c ? 'PASS' : 'FAIL', n); if (!c) ok = false; };
+const run = (arr) => arr.reduce((e, c) => addResult(e, c), null);
+t('2 wrong answers: too little data, not weak', !isWeak(run([0, 0])));
+t('3 answers 0 right: weak', isWeak(run([0, 0, 0])));
+t('mostly right: not weak', !isWeak(run([1, 1, 0, 1])));
+t('1 of 3 right (33%): weak', isWeak(run([1, 0, 0])));
+t('recovers: improved recent results clear the flag', !isWeak(run([0, 0, 0, 1, 1, 1, 1])));
+t('keeps only last 5 results', run([0, 0, 0, 0, 0, 1, 1, 1, 1, 1]).recent.length === 5);
+t('totals counted', run([1, 0, 0]).right === 1 && run([1, 0, 0]).wrong === 2);
+process.exit(ok ? 0 : 1);

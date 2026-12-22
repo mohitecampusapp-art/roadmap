@@ -1,0 +1,30 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const out=process.argv[2], W=+process.argv[3], theme=process.argv[4]||'light', H=900;
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--remote-debugging-port=9351',`--window-size=${W},${H}`,'--user-data-dir='+out+'/prof19','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9351/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+await send('Emulation.setDeviceMetricsOverride',{width:W,height:H,deviceScaleFactor:1,mobile:W<700});
+await send('Page.navigate',{url:'http://localhost:5173/'});await sleep(1500);
+await ev(`localStorage.clear();localStorage.setItem('reading-prefs-v1',JSON.stringify({theme:'${theme}',size:3,v:3}))`);
+await send('Page.navigate',{url:'http://localhost:5173/?r='+Math.random()});await sleep(2500);
+
+
+const r=[];
+await ev(`window.scrollTo(0, document.getElementById('plan').getBoundingClientRect().top+scrollY-70)`);await sleep(400);
+r.push('empty: '+await ev(`document.querySelector('.lp-plan-out').textContent.slice(0,60)`));
+await send('Page.captureScreenshot',{format:'png'}).then(x=>fs.writeFileSync(out+'/plan0.png',Buffer.from(x.data,'base64')));
+await ev(`[...document.querySelectorAll('.lp-choice')].find(l=>/Data Analyst/.test(l.textContent)).click()`);
+await ev(`[...document.querySelectorAll('.lp-choice')].find(l=>/know the basics/.test(l.textContent)).click()`);
+await ev(`[...document.querySelectorAll('.lp-choice')].find(l=>l.textContent.trim()==='8 hrs').click()`);await sleep(400);
+r.push('result: '+await ev(`[...document.querySelectorAll('.lp-plan-out dl div')].map(d=>d.textContent).join(' | ')`));
+await ev(`window.scrollTo(0, document.querySelector('.lp-plan-out').getBoundingClientRect().top+scrollY-70)`);await sleep(300);
+await send('Page.captureScreenshot',{format:'png'}).then(x=>fs.writeFileSync(out+'/plan1.png',Buffer.from(x.data,'base64')));
+await ev(`document.querySelector('.lp-plan-out .lp-btn-primary').click()`);await sleep(900);
+r.push('track: '+await ev(`location.hash`)+' banner: '+await ev(`document.querySelector('.planbar')?.textContent`));
+await send('Page.captureScreenshot',{format:'png'}).then(x=>fs.writeFileSync(out+'/plan2.png',Buffer.from(x.data,'base64')));
+console.log(r.join('\n'));chrome.kill();process.exit(0);

@@ -1,7 +1,13 @@
-import { Fragment, useState } from 'react';
+import { Fragment, memo, useEffect, useRef, useState } from 'react';
+import { applyAll, useHighlights } from './highlights.js';
+import { hasBookmark, snippetId, toggleBookmark, useBookmarks, useBookmarkSource } from './bookmarks.js';
 
 function CodeBlock({ text }) {
   const [ok, setOk] = useState(false);
+  const source = useBookmarkSource();
+  const saved = useBookmarks();
+  const sid = source ? snippetId(text, source.src) : null;
+  const isSaved = sid ? hasBookmark(saved, sid) : false;
   const copy = () => {
     navigator.clipboard?.writeText(text).then(() => {
       setOk(true);
@@ -11,7 +17,14 @@ function CodeBlock({ text }) {
   return (
     <div className="codewrap">
       <pre className="code">{text}</pre>
-      <button type="button" className="copybtn" onClick={copy}>{ok ? 'Copied' : 'Copy'}</button>
+      <span className="codebtns">
+        {source && (
+          <button type="button" className={`copybtn${isSaved ? ' on' : ''}`} aria-pressed={isSaved} onClick={() => toggleBookmark({ id: sid, type: 'snippet', title: text.split('\n')[0].slice(0, 60), sub: source.title, src: source.src, code: text })}>
+            {isSaved ? 'Saved' : 'Save'}
+          </button>
+        )}
+        <button type="button" className="copybtn" onClick={copy}>{ok ? 'Copied' : 'Copy'}</button>
+      </span>
     </div>
   );
 }
@@ -28,8 +41,26 @@ function Inline({ text }) {
 
 export { Inline };
 
+// Highlights apply karne wala wrapper. children stable hain, isliye React unhe dobara render nahi karta
+// aur DOM mein bani <mark> tags surakshit rehti hain.
+function HlRoot({ ctx, src, children }) {
+  const ref = useRef(null);
+  const all = useHighlights();
+  const mine = all.filter((h) => h.ctx === ctx);
+  const sig = mine.map((h) => h.id + h.color).join();
+  useEffect(() => {
+    if (ref.current) applyAll(ref.current, mine);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sig]);
+  return (
+    <div className="md" ref={ref} data-hl-ctx={ctx} data-hl-src={JSON.stringify(src)}>
+      {children}
+    </div>
+  );
+}
+
 // md-lite lines: "## heading", "- bullet", "> tip", "$ code", baaki paragraph
-export default function Md({ lines }) {
+function MdBase({ lines, hl }) {
   const out = [];
   let bullets = [];
   const flush = () => {
@@ -71,5 +102,9 @@ export default function Md({ lines }) {
     }
   });
   flush();
+  if (hl) return <HlRoot ctx={hl.ctx} src={hl.src}>{out}</HlRoot>;
   return <div className="md">{out}</div>;
 }
+
+const Md = memo(MdBase, (a, b) => a.lines === b.lines && (a.hl ? a.hl.ctx : null) === (b.hl ? b.hl.ctx : null));
+export default Md;

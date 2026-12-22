@@ -209,3 +209,41 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 899px) { .lp-float { position: static; margin-top: 12px; width: 100%; } }
 .lp [id] { scroll-margin-top: 76px; }
+
+/* personalised plan */
+.lp-plan { display: grid; gap: 28px; }
+@media (min-width: 900px) { .lp-plan { grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; } }
+.lp-plan-form { display: grid; gap: 26px; }
+.lp-plan-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.lp-plan-form legend { font: 700 1.02rem 'Plus Jakarta Sans Variable', sans-serif; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 0; }
+.lp-plan-form legend span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; background: var(--soft); color: var(--green); border: 1px solid var(--green); }
+.lp-choices { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.lp-choices-goal { grid-template-columns: 1fr 1fr; }
+.lp-choices-hours { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 480px) { .lp-choices-goal { grid-template-columns: 1fr; } .lp-choices-hours { grid-template-columns: repeat(3, 1fr); } }
+.lp-choice { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; min-height: 48px; justify-content: center; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; font-size: .92rem; font-weight: 600; transition: border-color .2s, background .2s; }
+.lp-choice small { font-weight: 400; color: var(--text2); font-size: .8rem; }
+.lp-choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.lp-choice:hover { border-color: var(--green); }
+.lp-choice.on { border-color: var(--green); background: var(--soft); box-shadow: inset 0 0 0 1px var(--green); }
+.lp-choice:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+.lp-choices-hours .lp-choice { text-align: center; }
+.lp-plan-out { background: var(--alt); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 12px; position: sticky; top: 90px; }
+.lp-plan-out h3 { font-size: 1.2rem; }
+.lp-plan-out dl { margin: 0; display: grid; }
+.lp-plan-out dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+.lp-plan-out dt { color: var(--text2); } .lp-plan-out dd { margin: 0; font-weight: 700; text-align: right; }
+.lp-plan-tip { color: var(--text2); font-size: .92rem; }
+.lp-plan-empty p:last-child { color: var(--text2); margin-top: 8px; }
+.lp-card .lp-card-fallback { height: auto; padding: 16px 18px; justify-content: flex-start; }
+.lp-card .lp-photo { min-height: 0; }
+.lp-card-body { padding: 14px 18px 16px; gap: 6px; }
+.lp-card .lp-link { margin-top: auto; padding-top: 6px; }
+.lp-card-body .lp-tech { margin-bottom: 4px; }
+.lp-tech li:has(.lp-tag) { padding: 0; border: 0; }
+.lp-tag { font: inherit; font-size: .78rem; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text2); cursor: pointer; transition: border-color .15s, color .15s; }
+.lp-tag:hover { border-color: var(--green); color: var(--green); }
+
+.lp-announce { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 16px; background: var(--green); color: #fff; font-size: .85rem; text-align: center; }
+.lp-announce button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: .82rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: #fff; color: #0b3d2c; cursor: pointer; }
+.lp-announce button:hover { background: rgba(255,255,255,.88); }

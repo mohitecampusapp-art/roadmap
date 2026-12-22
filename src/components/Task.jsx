@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import ReadTools from './ReadTools.jsx';
+import { readMinutes, useLang } from '../lib/readtools.js';
+import { pushHistory } from '../lib/history.js';
 import Md, { Inline } from '../lib/Md.jsx';
 import { logActivity, setLastRead } from '../lib/activity.js';
+import { BookmarkSource, hasBookmark, toggleBookmark, topicId, useBookmarks } from '../lib/bookmarks.js';
 import { cpKey, taskKey } from '../lib/game.js';
 
 // Revision: deeper explanation, key points, code, Q&A, checkpoints
@@ -78,10 +82,16 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   const setPanel = (p) => {
     setPanelRaw(p);
     if (trackId) setLastRead(trackId, { phase: phaseN, idx, panel: p });
+    if (trackId && p) pushHistory({ key: `t|${trackId}|${phaseN}|${idx}`, title: task.t, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: p } });
   };
   const done = !!checks[taskKey(phaseN, idx)];
   const cpDone = task.cp.filter((_, j) => checks[cpKey(phaseN, idx, j)]).length;
   const noteKey = `${phaseN}-${idx}`;
+  const lang = useLang();
+  const saved = useBookmarks();
+  const bid = topicId(trackId, phaseN, idx);
+  const isSaved = hasBookmark(saved, bid);
+  const bsrc = { src: { kind: 'topic', track: trackId, p: phaseN, i: idx }, title: task.t };
   const readKey = (p) => `r${noteKey}-${p}`;
 
   // Kaun kaun se sections hain (order yahi rahega)
@@ -115,8 +125,8 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   };
 
   const body = (id) => {
-    if (id === 'n') return (<>{task.def && <div className="defbox"><b>Interview definition</b><p><Inline text={task.def} /></p></div>}<Md lines={task.n} /></>);
-    if (id === 'f') return <Md lines={task.f} />;
+    if (id === 'n') return (<><ReadTools lines={task.n} def={task.def} />{task.def && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={task.def} /></p></div>}<Md lines={task.n} hl={{ ctx: `t|${trackId}|${noteKey}|n`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'n' } }} /></>);
+    if (id === 'f') return <><ReadTools lines={task.f} /><Md lines={task.f} hl={{ ctx: `t|${trackId}|${noteKey}|f`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'f' } }} /></>;
     if (id === 'r') return <Revision task={task} phaseN={phaseN} idx={idx} checks={checks} onCheckpoint={onCheckpoint} />;
     return (
       <textarea
@@ -129,13 +139,14 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   };
 
   return (
+    <BookmarkSource.Provider value={bsrc}>
     <li ref={ref} id={`t-${phaseN}-${idx}`} className={`task${done ? ' done' : ''}`}>
       <label className="task-head">
         <input type="checkbox" checked={done} onChange={(e) => { onToggle(taskKey(phaseN, idx), e.target.checked); if (e.target.checked) logActivity(); }} />
         <span className="task-title">{task.t}</span>
         <span className="cp-count">{cpDone}/{task.cp.length}</span>
       </label>
-      <div className="task-desc">{task.d}</div>
+      <div className="task-desc">{task.d} <span className="rt-badge">· ~{readMinutes(task.n, task.f)} min</span></div>
 
       <div className="pills" role="tablist">
         {sections.map((s) => {
@@ -154,6 +165,14 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
             </button>
           );
         })}
+        <button
+          type="button"
+          className={`pill save${isSaved ? ' on' : ''}`}
+          aria-pressed={isSaved}
+          onClick={() => toggleBookmark({ id: bid, type: 'topic', title: task.t, sub: task.d, src: bsrc.src })}
+        >
+          {isSaved ? '★ Saved' : '☆ Save'}
+        </button>
       </div>
 
       {sections.map((s) =>
@@ -174,5 +193,6 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
         ) : null,
       )}
     </li>
+    </BookmarkSource.Provider>
   );
 }

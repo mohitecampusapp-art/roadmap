@@ -38,6 +38,7 @@ export default function Phase({ trackId, phase, stat, state, actions, expandKey,
   return (
     <section
       ref={ref}
+      id={`phase-${phase.n}`}
       className={`phase${shown ? ' shown' : ''}${stat.locked ? ' locked' : ''}${stat.passed ? ' passed' : ''}${shake ? ' shake' : ''}`}
       style={{ '--col': phase.col }}
     >
