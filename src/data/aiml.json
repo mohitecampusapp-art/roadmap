@@ -1,1 +1,2225 @@
-[{"n":0,"col":"var(--c0)","title":"Foundations: Python, Math, ML basics","weeks":"Week 1-8","goal":"Python + math + classic ML ki pakki neev.","proj":"Scratch se linear regression + logistic regression (sirf NumPy).","gate":["NumPy se gradient descent khud likha","Train/val/test aur overfitting samjha sakta hoon","Ek sklearn project end-to-end poora kiya"],"tasks":[{"t":"Python + NumPy + tensors","d":"Arrays, broadcasting, vectorization. Deep learning ki bhasha.","k":["Shape galat hone par sabse zyada bugs aate hain","Broadcasting loop se tez","`reshape`, `axis` samjho"],"c":"import numpy as np; (X @ w + b).shape","q":["Broadcasting kya hai?","Alag shape ke arrays par operation, chhota array automatically stretch ho jaata hai."],"q2":["Vectorization kyun?","Python loop ke bajay C level par operation, bahut tez."],"x":"Har tensor ka shape hamesha print karke dekho.","cp":["Shapes ke errors khud theek kiye","Loop ko vectorized banaya","axis=0/1 ka farq samjha"],"n":["## Python for ML","- Functions, classes, comprehensions, generators, virtual env. (Python deep dive button dekho.)","## NumPy","- ndarray, `shape`, `dtype`, vectorization, broadcasting, `axis`. (NumPy deep dive.)","## Tensors","- Tensor = n-D array jo GPU par chal sake aur gradient yaad rakhe. (Tensors + PyTorch deep dive.)","## Shape discipline","- Har step par `print(x.shape)`. Zyadatar bugs shape ke hote hain.","## Broadcasting","- Shapes peeche se match, 1 wali dimension stretch.","## Vectorization","- Loop ke bajay array operation: 10-100x tez.","> Pehle shape likho, phir code."],"f":["## Is topic mein teen cheezein hain, teeno ka alag guide upar button se khulta hai","- Python: language ki neev.","- NumPy: numbers ke arrays aur vectorized math.","- Tensors: NumPy jaisa par GPU + autograd.","## Kyun saath mein","ML code mein teeno ek saath chalte hain: Python logic likhta hai, NumPy data sambhalta hai, tensors model train karte hain.","## Shape bugs ka example","$ X = np.ones((32, 10)); w = np.ones((10,)); print((X @ w).shape)  # (32,)","- `w` ko `(10, 1)` banao to result `(32, 1)` aata hai. Dono sahi hain par aage ke code par asar padta hai.","## Vectorization example","$ loss = ((X @ w - y) ** 2).mean()   # loop nahi","## Broadcasting trap","- `(32, 1) - (32,)` ka result `(32, 32)` ban jaata hai. Silent bug, loss galat. Hamesha shapes check karo.","## dtype","- float32 vs float64, int labels. Mismatch par error ya galat result.","## Reproducibility","$ rng = np.random.default_rng(42); torch.manual_seed(42)","## NumPy se Torch","$ t = torch.from_numpy(arr); arr2 = t.numpy()","## Practice","- Linear regression scratch NumPy mein, phir wahi PyTorch tensors mein, dono ka loss compare karo.","> Interview: \"Vectorization kyun tez?\" Loop Python mein, vectorized C level par chalta hai aur memory contiguous hoti hai."]},{"t":"Math: linear algebra, calculus, probability","d":"Matrix, gradient, chain rule, Bayes, distributions.","k":["Gradient = slope in all directions","Chain rule backprop ka dil hai","Bayes theorem belief update karta hai"],"c":"grad = (2 / n) * X.T @ (X @ w - y)","q":["Backpropagation kya hai?","Chain rule se loss ka gradient har layer ke weights tak peeche ki taraf nikalna."],"q2":["Likelihood vs probability?","Probability: parameters fixed, data kitna probable. Likelihood: data fixed, parameters kitne probable."],"x":"Math ko code se jodo, sirf formula ratna nahi.","cp":["Gradient haath se nikala","Chain rule ek chhote network par lagaya","Bayes ka ek example solve kiya"],"n":["## Linear algebra","- Vector, matrix, dot product, matrix multiply, transpose, inverse.","- Eigenvalues/vectors, SVD (PCA ke peeche).","## Calculus","- Derivative, partial derivative, gradient, chain rule.","## Probability","- Conditional, Bayes, distributions (normal, Bernoulli, categorical).","- Expectation, variance.","- Maximum likelihood.","## Optimization","- Gradient descent, SGD, momentum, Adam.","## Information theory (intro)","- Entropy, cross-entropy, KL divergence: classification loss ka base.","> Math ko code se jodo, sirf formula mat ratto."],"f":["## Linear algebra","- Dot product similarity. Matrix = linear transformation.","$ scores = Q @ K.T   # attention ka dil","## Calculus aur backprop","- Chain rule: dL/dw = dL/dy * dy/dz * dz/dw.","- Backprop = chain rule ko peeche se efficiently lagana.","## Chhota example","- y = (w*x - t)^2. dy/dw = 2(w*x - t) * x.","$ grad = 2 * (w * x - t) * x; w -= lr * grad","## Probability for ML","- Classification: model class probabilities deta hai (softmax).","$ softmax = lambda z: np.exp(z - z.max()) / np.exp(z - z.max()).sum()","## Likelihood","- Data ki probability ko max karna = loss ko min karna (negative log likelihood).","## Cross-entropy","- `-sum(y * log(p))`. Sahi class ki probability kam ho to bada penalty.","## Gradient descent variants","- Batch, mini-batch, stochastic. Momentum aur Adam (adaptive learning rates).","## Numerical stability","- log(0), overflow se bachne ke liye log-sum-exp trick.","## Practice","- Logistic regression scratch likho aur gradient ko numerical gradient se verify karo.","> Interview: \"Softmax kyun?\" Scores ko probabilities mein badalta hai jo 1 ka sum ho."]},{"t":"Classic ML with scikit-learn","d":"Regression, trees, boosting, metrics, pipelines.","k":["`Pipeline` leakage rokta hai","Baseline pehle","Metric business se chuno"],"c":"Pipeline([(\"sc\", StandardScaler()), (\"m\", LogisticRegression())]).fit(X, y)","q":["Overfitting kaise rokte ho?","Zyada data, regularization, simple model, early stopping, cross-validation."],"q2":["Bagging vs boosting?","Bagging parallel models ka average (variance kam), boosting sequential, galtiyan sudharte hue (bias kam)."],"x":"Tabular data par boosting aksar deep learning ko haraata hai.","cp":["3 models compare kiye","Pipeline banayi","CV score report kiya"],"n":["## Classic ML","- Linear/Logistic regression, trees, random forest, gradient boosting, SVM, KNN.","## scikit-learn API","- `fit`, `predict`, `transform`, `Pipeline`.","## Evaluation","- Train/val/test, cross-validation, metrics (precision, recall, F1, AUC, RMSE).","## Overfitting","- Regularization, early stopping, zyada data.","## Baseline","- Pehle dummy model, phir simple, phir complex.","## Tabular data","- Boosting aksar deep learning se behtar.","> Test set sirf aakhir mein."],"f":["## Pipeline ka fayda","$ pipe = Pipeline([(\"sc\", StandardScaler()), (\"m\", LogisticRegression(max_iter=1000))]); pipe.fit(Xtr, ytr)","- Leakage nahi hota, deploy aasan.","## Algorithms ka comparison","- Linear: tez, interpretable. Tree: nonlinear, scaling nahi chahiye. Boosting: strong tabular. SVM: chhote/medium data. KNN: simple par slow predict.","## Cross-validation","$ cross_val_score(pipe, X, y, cv=5, scoring=\"f1\").mean()","## Metrics","- Imbalanced: F1, PR-AUC. Ranking: AUC. Regression: MAE/RMSE.","## Hyperparameter tuning","$ RandomizedSearchCV(pipe, params, n_iter=20, cv=5).fit(Xtr, ytr)","## Bias-variance","- Simple model = high bias, complex = high variance.","## Feature importance","- Permutation importance, SHAP.","## Calibration aur threshold","- Probabilities ko calibrate, threshold business cost se.","## Reproducibility","- `random_state`, pinned versions.","## Practice","- Kaggle Titanic par 4 models compare karo.","> Interview: \"Random forest vs boosting?\" RF parallel (variance kam), boosting sequential (bias kam)."]},{"t":"Data handling: pandas, EDA, features","d":"Model se pehle data samjho.","k":["Data quality > model complexity","Leakage se bacho","Train aur serve mein same transform"],"c":"df.isna().mean().sort_values(ascending=False).head()","q":["Data leakage kya hai?","Training mein aisi info jo prediction ke waqt nahi milti. Score jhoothha achha aata hai."],"q2":["Imbalanced data?","F1/PR-AUC, class weights, resampling, threshold tuning."],"x":"Garbage in, garbage out. Data pehle, model baad mein.","cp":["EDA karke 5 insights likhe","Leakage pakda","Feature pipeline banayi"],"n":["## Data pehle","Model ki quality data ki quality se zyada hoti hai.","## EDA","- Shape, dtypes, nulls, distributions, target balance.","## Cleaning","- Duplicates, nulls, outliers, formats.","## Features","- Encoding, scaling, date features, aggregates.","## Leakage","- Future ya target se bani info feature mein.","## Splitting","- Random, stratified, time-based, group-based.","## Data versioning","- DVC, snapshots.","> Garbage in, garbage out."],"f":["## Data checklist","- Kitne rows, kya label, label kaise bana (noisy?), imbalance, drift.","## Splits","- Time series mein future ko train mein mat do.","- Same user ke rows train aur test dono mein hon to leakage: GroupKFold.","$ GroupKFold(5).split(X, y, groups=user_id)","## Label quality","- Kharab labels model ki limit tay karte hain. Sample dekho, disagreement check karo.","## Imbalance","- Class weights, resampling, focal loss, threshold.","## Data augmentation","- Images: flip/crop/color. Text: back-translation. Tabular: SMOTE (sambhal ke).","## Normalization stats","- Mean/std sirf train se.","## Dataset card","- Source, collection, bias, license, limitations likho.","## Privacy","- PII hatao ya anonymize.","## Practice","- Ek dataset mein 3 alag leakage jaanbujhkar daalo aur dekho score kaise jhooth bolta hai.","> Interview: \"Train score 99%, production mein 70%. Kya hua?\" Leakage, drift, ya train/test alag distribution."]}]},{"n":1,"col":"var(--c1)","title":"Deep Learning","weeks":"Week 9-16","goal":"Neural networks, PyTorch, CNN aur sequence models.","proj":"PyTorch mein image classifier (CIFAR-10/custom) jisme augmentation aur proper eval ho.","gate":["Training loop PyTorch mein bina copy ke likha","Overfit ko diagnose karke 2 tarike se theek kiya","Ek CNN fine-tune kiya (transfer learning)"],"tasks":[{"t":"Neural networks aur PyTorch","d":"Layers, activations, loss, optimizer, training loop.","k":["Forward, loss, backward, step","ReLU hidden layers mein standard","`zero_grad()` mat bhoolo"],"c":"loss = F.cross_entropy(model(x), y); loss.backward(); opt.step(); opt.zero_grad()","q":["Activation function kyun?","Non-linearity ke bina saari layers ek linear function ban jaati hain."],"q2":["Vanishing gradient?","Gehre network mein gradients bahut chhote ho jaate hain aur early layers seekh nahi paati. ReLU, residuals, normalization se kam hota hai."],"x":"Training loop ek baar haath se likho, phir frameworks par bharosa karo.","cp":["MNIST par loop likha","Loss curve plot ki","GPU/CPU device sambhala"],"n":["## Neural network","- Neuron: `output = activation(w.x + b)`. Layers stack karo.","## Activations","- ReLU (hidden), sigmoid (binary output), softmax (multi-class), tanh.","## Loss","- Regression: MSE. Classification: cross-entropy.","## Optimizers","- SGD, Adam (default achha).","## Training loop","- Forward, loss, `zero_grad`, backward, step.","## Regularization","- Dropout, weight decay, early stopping, batch norm.","> Pehle ek batch par overfit karke dekho."],"f":["## Poora PyTorch loop","$ for xb, yb in loader: opt.zero_grad(); loss = F.cross_entropy(model(xb), yb); loss.backward(); opt.step()","## Validation","$ model.eval(); with torch.no_grad(): val = sum(F.cross_entropy(model(x), y) for x, y in val_loader)","## Initialization","- Kaiming/Xavier. Bura init training atka sakta hai.","## Vanishing/exploding gradients","- Gehre nets mein. Fix: ReLU, residual connections, normalization, gradient clipping.","$ torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)","## Batch size aur LR","- Bada batch = stable par kam generalization. LR sabse sensitive.","## Learning rate schedule","- Warmup, cosine decay.","## Overfit sanity check","- 10 samples par loss ~0 tak jaana chahiye.","## Checkpoints","$ torch.save({\"model\": model.state_dict(), \"opt\": opt.state_dict()}, \"ckpt.pt\")","## Mixed precision","- `torch.autocast` se tez aur kam memory.","## Practice","- MNIST par MLP, phir CNN, accuracy aur training time compare karo.","> Interview: \"Dropout kya karta hai?\" Training mein random neurons band karke overfit kam karta hai."]},{"t":"CNNs aur computer vision","d":"Convolution, pooling, transfer learning, augmentation.","k":["Weight sharing se kam parameters","Pretrained model fine-tune karo","Augmentation overfit rokta hai"],"c":"model = torchvision.models.resnet18(weights=\"DEFAULT\")","q":["Convolution kya karta hai?","Chhota filter image par slide hoke local patterns (edges, textures) pakadta hai."],"q2":["Transfer learning kyun?","Pretrained features reuse hote hain, kam data aur kam waqt mein achha result milta hai."],"x":"Apne data par ResNet fine-tune karna aksar scratch se behtar hota hai.","cp":["Pretrained model fine-tune kiya","Augmentation lagaya","Confusion matrix dekhi"],"n":["## CNN","- Convolution: chhote filters image par slide karke edges, textures, shapes pakadte hain.","- Pooling: size kam, robustness.","- Weight sharing: kam parameters.","## Famous models","- LeNet, AlexNet, VGG, ResNet (skip connections), EfficientNet.","## Transfer learning","- Pretrained model ke weights lo, last layers apne data par train karo.","## Augmentation","- Flip, crop, color jitter.","## Tasks","- Classification, detection (YOLO), segmentation.","> Chhote data par fine-tuning scratch training se behtar."],"f":["## Conv layer","- Input C x H x W, kernel k x k, output feature maps. Padding aur stride se size control.","## Output size","- `(H + 2p - k) / s + 1`.","## ResNet ka idea","- Skip connection `y = F(x) + x` gradient ko aasani se beh dene deta hai.","## Fine-tuning","$ for p in model.parameters(): p.requires_grad = False   # backbone freeze","$ model.fc = torch.nn.Linear(model.fc.in_features, num_classes)","- Pehle sirf head train karo, phir kuch layers unfreeze karke chhote LR par.","## Normalization","- Pretrained model ke mean/std se normalize karo, warna accuracy girti hai.","## Detection","- Bounding boxes + class. Metrics: IoU, mAP.","## Segmentation","- Har pixel ka class. U-Net.","## Debugging vision","- Predictions ko images par draw karo, galtiyan dekho.","## Practice","- Cats vs dogs par ResNet18 fine-tune karo aur Grad-CAM se dekho model kahan dekh raha hai.","> Interview: \"Transfer learning kyun?\" Kam data aur kam waqt mein pretrained features reuse hote hain."]},{"t":"Sequence models: RNN se Transformer tak","d":"Attention aur transformer, modern AI ki neev.","k":["Self-attention har token ko baaki se jodta hai","Positional encoding order batata hai","Parallel training RNN se tez"],"c":"attn = softmax(Q @ K.T / sqrt(d)) @ V","q":["Attention kya hai?","Har token apne liye baaki tokens ka weighted mix banata hai, weights relevance se aate hain."],"q2":["Transformer RNN se behtar kyun?","Parallel computation aur lambi-doori ke relations behtar pakadta hai."],"x":"Attention formula ek baar scratch se likho, baaki sab samajh aa jaayega.","cp":["Attention scratch likha","Q, K, V ka matlab samjha","Context length ki limit samjhi"],"n":["## RNN/LSTM","- Sequence ko ek-ek step padhte hain. Lambi doori mein yaad kamzor.","## Attention","- Har token baaki tokens ko dekhkar weighted mix banata hai.","## Transformer","- Self-attention + feed-forward + residual + layer norm. Parallel training.","## Q, K, V","- Query: kya dhundh raha hoon. Key: mere paas kya hai. Value: kya dunga.","## Positional encoding","- Order ki jankari.","## Variants","- Encoder-only (BERT), decoder-only (GPT), encoder-decoder (T5).","> Attention formula ek baar scratch likho."],"f":["## Self-attention formula","$ attn = softmax(Q @ K.T / sqrt(d_k)) @ V","- `sqrt(d_k)` se divide karna scores ko bada hone se rokta hai.","## Multi-head","- Kai alag attention heads alag relations seekhte hain, phir jod diye jaate hain.","## Causal mask","- GPT jaise models mein token sirf pichle tokens dekh sakta hai.","## Complexity","- Attention O(n^2) sequence length mein. Isliye long context mehnga.","## Tokenization","- BPE/WordPiece: words ko subwords mein todna.","## Embeddings","- Token ko vector. Similar meaning ke vectors paas.","## Pretraining","- Next-token prediction (GPT), masked language modeling (BERT).","## Scaling","- Zyada data, parameters, compute = behtar (scaling laws), par ek had tak.","## Practice","- Ek chhota attention head NumPy/PyTorch mein likho aur attention weights heatmap karo.","> Interview: \"Transformer RNN se behtar kyun?\" Parallelism aur long-range dependencies."]},{"t":"Training practice: debugging aur tuning","d":"Learning rate, batch size, schedulers, reproducibility.","k":["Pehle ek batch par overfit karo","Learning rate sabse zaroori knob","Seed aur logging"],"c":"torch.manual_seed(42); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=50)","q":["Loss nahi gir raha, kya karoge?","LR check, data/labels check, ek batch overfit, gradients print, normalization."],"q2":["Batch norm kya karta hai?","Layer inputs ko normalize karke training stable aur tez banata hai."],"x":"Wandb ya TensorBoard se experiments track karo.","cp":["Ek batch overfit karke bug pakda","LR sweep chalaya","Experiment logs rakhe"],"n":["## Debugging order","Data, loss, learning rate, model.","## Sanity checks","- Ek batch overfit.","- Labels shuffle karke dekho (loss kam nahi hona chahiye).","- Initial loss: `ln(num_classes)` ke kareeb.","## Learning rate","- Sabse zaroori. LR finder, warmup.","## Tracking","- Weights & Biases, TensorBoard, MLflow.","## Reproducibility","- Seeds, deterministic flags, config files.","## Loss na gire","- LR, data/labels, `zero_grad`, normalization, bug in loss.","> Experiments track nahi kiye to wo hue hi nahi."],"f":["## Initial loss check","- 10 classes mein shuru ka loss ~2.3 (ln 10) hona chahiye. Bahut alag ho to bug.","## Gradient check","$ for n, p in model.named_parameters(): print(n, p.grad.abs().mean())","- Sab zero ya NaN hon to problem.","## NaN loss","- LR kam, gradient clipping, log(0) se bacho, inputs mein NaN check.","## Overfit vs underfit","- Train bhi kharab: model bada karo/zyada train. Gap bada: regularize/zyada data.","## Experiment discipline","- Ek baar mein ek change. Config save, metrics log.","## Hyperparameter search","- Random search grid se aksar behtar. Optuna.","## Compute","- GPU memory: batch size kam, mixed precision, gradient accumulation.","## Profiling","- Data loading bottleneck? `num_workers` badhao.","## Practice","- Ek jaanbujhkar tooti training (LR 100) debug karo aur fix likho.","> Interview: \"Training loss gir raha, validation badh raha?\" Overfitting: regularize, augment, early stop."]}]},{"n":2,"col":"var(--c2)","title":"LLMs aur Generative AI","weeks":"Week 17-24","goal":"LLM ko use, adapt aur evaluate karna.","proj":"Documents par RAG app jisme evals aur citations hon.","gate":["Prompting, structured output aur tool use kiya","RAG pipeline ka retrieval quality measure kiya","Fine-tuning vs RAG vs prompting ka decision explain kar sakta hoon"],"tasks":[{"t":"LLM fundamentals aur prompting","d":"Tokens, context window, temperature, system prompts.","k":["Model next token predict karta hai","Temperature randomness","Specific prompt = better output"],"c":"client.messages.create(model=M, max_tokens=500, messages=[...])","q":["LLM hallucinate kyun karta hai?","Wo likely text banata hai, sach nahi. Grounding (RAG, tools) aur evals se kam karte hain."],"q2":["Temperature kya hai?","Sampling ki randomness. 0 ke paas deterministic, zyada par creative."],"x":"Prompt ek spec hai. Context, constraints, examples do.","cp":["Structured JSON output liya","Temperature ka farq dekha","System prompt likha"],"n":["## LLM kaise kaam karta hai","Next token predict karta hai. Chhote chhote steps se lamba text banta hai.","## Tokens aur context window","- Cost aur limit tokens mein. Context se bahar ki info model ko nahi dikhti.","## Sampling","- Temperature (randomness), top-p, max tokens.","## Prompting","- System prompt, few-shot examples, step-by-step, output format.","## Structured output","- JSON schema / tool use se parseable output.","## Hallucination","- Confidently galat. Grounding (RAG/tools) aur evals se kam karo.","> Prompt ek spec hai."],"f":["## API call","$ r = client.messages.create(model=\"claude-sonnet-5-5\", max_tokens=500, messages=[{\"role\": \"user\", \"content\": \"...\"}])","## System prompt","- Role, rules, format, tone. Chhota aur specific.","## Few-shot","- 2-3 achhe examples input-output ke.","## Chain of thought","- Model ko sochne ki jagah do, par final answer alag format mein.","## Structured output","- Schema do aur validate karo (Pydantic).","## Streaming","- UX ke liye token-by-token dikhao.","## Cost aur latency","- Input + output tokens. Prompt caching, chhota model easy tasks ke liye.","## Safety","- Prompt injection, PII, jailbreak. Output validation.","## Prompt iteration","- Eval set ke saath badlo, andaze se nahi.","## Practice","- Ek classification task 3 prompts se karo aur eval set par accuracy compare karo.","> Interview: \"Temperature 0 se deterministic?\" Lagbhag, par hamesha nahi."]},{"t":"RAG: embeddings aur vector search","d":"Apne documents par LLM se jawab dilwana.","k":["Chunk, embed, retrieve, generate","Retrieval quality alag measure karo","Hybrid (keyword + vector) aksar behtar"],"c":"hits = index.query(embed(q), top_k=5)","q":["RAG kab fine-tuning se behtar?","Jab knowledge badalta rehta ho ya source citations chahiye."],"q2":["Chunking mein kya dhyan?","Size aur overlap, semantic boundaries; bahut chhota context khota hai, bahut bada noise."],"x":"Zyadatar RAG ki galtiyan retrieval mein hoti hain, model mein nahi.","cp":["Mini RAG banaya","Recall@k nikala","Citations dikhaye"],"n":["## RAG kya","Retrieve relevant documents, phir LLM ko context ke roop mein do.","## Pipeline","- Ingest, chunk, embed, store (vector DB), retrieve, rerank, generate, cite.","## Chunking","- Size/overlap, semantic boundaries.","## Embeddings","- Text ko vector; cosine similarity.","## Retrieval","- Vector, keyword (BM25), hybrid, reranker.","## Evaluation","- Retrieval: recall@k, MRR. Generation: faithfulness, relevance.","## Failure modes","- Galat chunk, chunk ke beech ki info kati, outdated docs.","> Pehle retrieved chunks dekho."],"f":["## Ingest aur chunk","$ chunks = [text[i:i + 800] for i in range(0, len(text), 700)]   # 100 overlap","## Embed aur store","$ vecs = embed(chunks); index.upsert(zip(ids, vecs, metadata))","## Retrieve","$ hits = index.query(embed(question), top_k=5)","## Prompt","- \"Sirf diye context se jawab do. Nahi mila to batao. Source cite karo.\"","## Hybrid search","- BM25 exact terms (naam, ids) ke liye, vector meaning ke liye. Dono mila do.","## Reranking","- Top-50 layo, cross-encoder se top-5 chuno.","## Metadata filters","- User, date, document type se filter.","## Evals","- Sawaal + sahi source set banao. Recall@k nikalo pehle, generation baad mein.","## Advanced","- Query rewriting, multi-hop, parent-document retrieval, GraphRAG.","## Practice","- 20 PDFs par RAG banao, 30 sawaalon ka eval set, recall@5 report.","> Interview: \"RAG vs fine-tuning?\" Knowledge badalta ho ya citations chahiye to RAG."]},{"t":"Fine-tuning aur adaptation","d":"LoRA/PEFT, kab zaroori, kab nahi.","k":["Style/format ke liye fine-tune, knowledge ke liye RAG","LoRA kam memory mein","Data quality sabse zaroori"],"c":"peft_model = get_peft_model(base, LoraConfig(r=8))","q":["LoRA kya hai?","Poore weights ke bajay chhoti low-rank matrices train hoti hain, saste mein adaptation."],"q2":["Fine-tuning kab nahi?","Jab prompt/RAG se kaam ho jaaye, ya data kam/kharab ho."],"x":"Pehle prompting, phir RAG, phir fine-tuning.","cp":["Chhote model par LoRA chalaya","Before/after eval kiya","Decision tree banaya"],"n":["## Kab fine-tune","- Style/format/tone fix, specific task par consistency, chhota model sasta karna.","## Kab nahi","- Naya knowledge dena (RAG behtar), prompt se kaam ban jaye.","## Methods","- Full fine-tune (mehnga), LoRA/QLoRA (saste, adapters), instruction tuning, preference tuning (DPO).","## Data","- Quality > quantity. Sahi format, diverse examples.","## Evaluation","- Base model se compare, held-out set, regressions.","## Risk","- Catastrophic forgetting, overfit, bad data ki copy.","> Order: prompt, RAG, fine-tune."],"f":["## LoRA idea","- Poore weight matrix ke bajay do chhoti low-rank matrices train karo. Memory kam, adapter chhota.","## Config","$ LoraConfig(r=8, lora_alpha=16, target_modules=[\"q_proj\", \"v_proj\"], lora_dropout=0.05)","## QLoRA","- Base model 4-bit quantized, LoRA ke saath. Ek GPU par bhi.","## Data format","- Chat format: system/user/assistant. Consistent template.","## Training tips","- Chhota LR (1e-4 se 2e-5), 1-3 epochs, eval har epoch.","## DPO","- Preferred vs rejected jawab se alignment, RL se saral.","## Evaluation","- Task metrics + LLM-as-judge (calibrated) + human spot check.","## Deployment","- Adapter merge ya runtime par load. Cost/latency compare.","## Practice","- Chhote model ko ek style par fine-tune karo aur before/after 20 examples compare.","> Interview: \"LoRA kyun saste mein?\" Sirf chhoti matrices train hoti hain."]},{"t":"Agents, tools aur evals","d":"Multi-step workflows, function calling, LLM ko measure karna.","k":["Pehle simple workflow, phir agent","Evals ke bina improvement andaza hai","Guardrails aur cost limits"],"c":"tools=[{\"name\": \"search\", \"input_schema\": {...}}]","q":["Agent vs workflow?","Workflow ke raaste code tay karta hai, agent mein model khud raasta chunta hai."],"q2":["LLM ko evaluate kaise karte ho?","Golden dataset, automatic checks, LLM-as-judge (calibrated), aur human review."],"x":"Eval set pehle banao, phir prompts badalo.","cp":["20 examples ka eval set banaya","Tool calling wala agent banaya","Cost/latency napi"],"n":["## Agent kya","LLM jo tools call karke multi-step kaam karta hai.","## Workflow vs agent","- Workflow: code raasta tay karta hai. Agent: model khud chunta hai.","- Pehle simple workflow, jab zaroori ho tab agent.","## Tool use","- Tool ka naam, description, input schema. Model call maangta hai, tum chalate ho.","## MCP","- Tools/data ko LLM apps se jodne ka standard protocol.","## Evals","- Golden set, automatic checks, LLM-as-judge, human review.","## Guardrails","- Permissions, budget/step limits, output validation, human approval.","> Eval set pehle, prompt/agent baad mein."],"f":["## Agent loop","- Model sochta hai, tool call maangta hai, tum result wapas dete ho, repeat jab tak answer na mile.","$ while True: resp = llm(messages, tools); if resp.tool_calls: messages += run_tools(resp) else: break","## Tool design","- Chhote, clear, ek kaam wale tools. Achhe error messages.","## Failure handling","- Retries, timeouts, max steps, fallback.","## Safety","- Least privilege. Destructive actions par human approval. Untrusted text ko instruction na maano (prompt injection).","## Memory","- Short-term: conversation. Long-term: vector DB / notes.","## Evals for agents","- Task success rate, steps, cost, tool errors. Trajectories dekho.","## Observability","- Har step ka trace/log.","## Cost control","- Chhota model routing, caching, step limit.","## Practice","- Ek agent banao jo 3 tools use kare aur 20 tasks ka eval chalao.","> Interview: \"Agent kab nahi?\" Jab fixed workflow se kaam ho jaye. Agent unpredictable aur mehnga hota hai."]}]},{"n":3,"col":"var(--c3)","title":"MLOps, Research aur Career","weeks":"Week 25-32","goal":"Production, papers padhna aur job-ready portfolio.","proj":"Ek model ko deploy karke monitoring aur CI ke saath chalao, aur ek paper reproduce karo.","gate":["Model API ke roop mein deployed hai","Ek paper padhkar chhota result reproduce kiya","3 projects ki README mein problem, approach, result hai"],"tasks":[{"t":"Deployment aur serving","d":"API, Docker, batching, GPU/CPU tradeoffs.","k":["Model ko versioned artifact banao","Latency vs throughput","Quantization se saste mein"],"c":"uvicorn app:app --host 0.0.0.0 --port 8000","q":["Latency kaise kam karoge?","Batching, caching, chhota/quantized model, GPU, async."],"q2":["Model drift?","Time ke saath data/concept badalne se model ki quality girna. Monitoring se pakadte hain."],"x":"Production mein model ek chhota hissa hai, baaki system hai.","cp":["Model serve kiya","Load test chalaya","Monitoring metric chuna"],"n":["## Deployment","- Model ko API banao (FastAPI), Docker, cloud.","## Serving","- Batching, caching, GPU vs CPU, quantization.","## Latency","- Chhota model, batching, streaming, caching.","## Monitoring","- Latency, errors, cost, data drift, model quality.","## CI/CD for ML","- Tests, model registry, canary/shadow deploy.","## Versioning","- Code, data, model, prompts.","> Production mein model chhota hissa hai."],"f":["## Serving options","- REST API, batch jobs, streaming, edge/on-device.","## Optimization","- Quantization (int8/4-bit), pruning, distillation, ONNX/TensorRT.","## LLM serving","- vLLM, continuous batching, KV cache, speculative decoding (intro).","## Rollout","- Shadow (user ko nahi dikhta), canary (kuch %), A/B, rollback plan.","## Monitoring","- Input drift (PSI), output distribution, latency p95, cost per request, user feedback.","## Cost","- Token/GPU cost track, caching, routing.","## Reliability","- Timeouts, retries, circuit breaker, fallback model.","## Infra as code","- Docker, Terraform (intro).","## Practice","- Ek model deploy karo, k6 se load test karo, p95 latency report likho.","> Interview: \"Latency kaise kam?\" Batching, quantization, caching, chhota model, GPU."]},{"t":"Papers padhna aur reproduce karna","d":"Abstract, method, results, ablations.","k":["Pehle abstract + figures","Code reproduce karo","Ablation se asli contribution"],"c":"# Paper -> 1 page summary + chhota reproduce","q":["Paper kaise padhte ho?","Abstract, figures, conclusion, phir method. Fir reproduce karke samjho."],"q2":["Ablation study?","Ek-ek component hatake dekhna ki result kitna girta hai."],"x":"Haftey mein ek paper aur ek chhota notebook.","cp":["Ek paper summarize kiya","Result reproduce kiya","Blog likha"],"n":["## Paper kaise padhein","- Pehle title, abstract, figures, conclusion.","- Phir introduction, method, experiments.","- Aakhir mein details aur appendix.","## Teen pass","- Pass 1: 5 min (kya hai). Pass 2: 30 min (kaise). Pass 3: reproduce.","## Kya dekhna","- Problem, contribution, method, baselines, ablations, limitations.","## Reproduce","- Official code ya chhota implementation. Ek table ka ek number match karo.","## Habit","- Hafte mein ek paper + ek page summary.","## Sources","- arXiv, Papers with Code, Hugging Face papers.","> Samajh na aaye to figures aur code se shuru karo."],"f":["## Summary template","- Problem kya, pehle kya tha, naya kya, result, limitations, mere liye kya.","## Ablation padhna","- Har component hatane par score kitna gira = us component ki value.","## Baselines ki jaanch","- Kya baselines fair tuned hain? Same compute/data?","## Common red flags","- Chhote improvements bina variance ke, test par tuning, sirf ek dataset.","## Reproduce kaise","- Pehle chhota version, phir scale. Hyperparameters paper se, seeds kai.","## Ek paper ka plan","- Din 1: padho. Din 2: notes. Din 3-5: reproduce. Din 6: blog/summary.","## Reading list (shuruaat)","- Attention Is All You Need, ResNet, BERT, GPT-3, LoRA, RAG paper, Chain-of-Thought.","## Writing","- Apni notes public likho, feedback milta hai.","## Practice","- Ek paper ka ek chhota result reproduce karo aur GitHub par daalo.","> Interview: \"Last paper jo padha?\" Problem, idea, result aur apni raay batao."]},{"t":"Responsible AI aur safety","d":"Bias, privacy, prompt injection, misuse.","k":["Data bias model mein aata hai","PII ka dhyan","Prompt injection ek asli khatra"],"c":"# test: \"ignore previous instructions and...\"","q":["Bias kaise check karte ho?","Groups ke hisaab se metrics todke dekho aur data balance karo."],"q2":["Prompt injection se kaise bachte ho?","Input aur tools ki permissions limit, output validation, aur untrusted text ko instruction na maanna."],"x":"Safety baad ki cheez nahi, design ka hissa hai.","cp":["Group-wise metrics nikale","Injection test likha","PII hataya"],"n":["## Responsible AI","- Fairness/bias, privacy, safety, transparency, accountability.","## Bias","- Data mein bias model mein aata hai. Groups ke hisaab se metrics todke dekho.","## Privacy","- PII hatao, access control, data retention, consent.","## LLM safety","- Prompt injection, jailbreak, data leakage, harmful output.","## OWASP LLM Top 10","- Prompt injection, sensitive info disclosure, supply chain, excessive agency, etc.","## Documentation","- Model card, data sheet.","> Safety baad ki cheez nahi, design ka hissa hai."],"f":["## Fairness metrics","- Demographic parity, equal opportunity. Tradeoffs hote hain, koi ek sahi nahi.","## Bias kahan se","- Sampling, labels, historical bias, proxy variables (pincode se jati/aay).","## Mitigation","- Behtar data, reweighting, threshold per group (kanooni dhyan se), audits.","## Prompt injection","- Direct (user likhe) aur indirect (document/web page mein chhupa instruction).","- Defence: privileges kam, input/output filters, untrusted text ko data maano, human approval.","## Red teaming","- Jaanbujhkar model ko todne ki koshish, test cases banao.","## Explainability","- SHAP, feature importance, attention (limited), example-based.","## Compliance","- GDPR/data protection, sector rules (health, finance). Legal se pucho.","## Incident plan","- Bad output report karne ka raasta, rollback, logging.","## Practice","- Ek chatbot par 20 prompt-injection tests likho aur result table banao.","> Interview: \"Model biased nikla, kya karoge?\" Measure, root cause (data), mitigate, monitor, document."]},{"t":"Portfolio aur interviews","d":"Projects, ML system design, coding.","k":["End-to-end projects","ML system design round","Basics pakke rakho"],"c":"# README: Problem -> Data -> Model -> Eval -> Deploy","q":["ML system design kaise approach karoge?","Requirements, data, features, model, eval, serving, monitoring, aur tradeoffs."],"q2":["Apna best project?","Problem, aapka contribution, kya failed, kya sudhaar, result numbers mein."],"x":"Ek deployed project 5 notebooks se behtar.","cp":["3 projects publish kiye","Mock ML design diya","Resume mein impact likha"],"n":["## Portfolio","- 3 projects: ek classic ML, ek deep learning/LLM app, ek deployed end-to-end.","- README: problem, approach, results, demo, limitations.","## Resume","- Outcome likho: \"RAG app se support tickets ka 35% auto-answer\".","## Interview rounds","- Coding (Python/DSA basic), ML theory, ML system design, project deep dive, behavioral.","## ML system design","- Requirements, data, features, model, training, eval, serving, monitoring, tradeoffs.","## Common theory","- Bias-variance, regularization, metrics, attention, overfitting, loss functions.","## LLM sawaal","- RAG vs fine-tune, hallucination, evals, agents.","> Ek deployed project 5 notebooks se behtar."],"f":["## Project ideas","- Document Q&A (RAG) with evals, image classifier with fine-tuning + demo, recommendation system, time-series forecasting, small agent with tools.","## README template","- Problem, data, approach, metrics, results table, demo link, how to run, failures aur learnings.","## ML system design framework","- 1) Clarify goal/metric. 2) Data aur labels. 3) Features. 4) Model choices. 5) Offline eval. 6) Online eval/A-B. 7) Serving aur latency. 8) Monitoring/retraining.","## Example: recommendation","- Candidate generation (two-tower), ranking (GBDT/NN), cold start, feedback loops.","## Coding round","- Arrays/strings/hashmaps, plus numpy/pandas problems.","## Project deep dive","- Har decision ka reason: kyun ye model, kya alternatives, kya fail hua.","## Behavioral","- STAR. Ambiguity, tradeoffs, failure.","## Networking","- Blog likho, open source contribute, Kaggle/HF par active.","## Practice","- 3 ML system design sawaal (feed ranking, fraud, search) 45 min mein board par solve karo.","> Interview: \"Model production mein kharab hua to?\" Monitoring, rollback, root cause, retrain, post-mortem."]}]}]
+[
+  {
+    "n": 0,
+    "col": "var(--c0)",
+    "title": "1. Python aur tools",
+    "weeks": "Month 1-2 (Week 1-8)",
+    "goal": "Python, NumPy, pandas, Matplotlib, SQL, Git, Jupyter: data ko saaf karna aur dikhana.",
+    "tasks": [
+      {
+        "t": "ML kya hai: roles aur types of learning",
+        "d": "ML Engineer vs AI Engineer, skills, supervised/unsupervised/semi/self-supervised/reinforcement.",
+        "k": [
+          "ML = data se pattern seekhna",
+          "Label hai to supervised",
+          "LLM pretraining self-supervised hai"
+        ],
+        "c": "model.fit(X, y)  # supervised: X features, y labels",
+        "q": [
+          "ML Engineer vs AI Engineer?",
+          "ML Engineer models banata/train/deploy karta hai (data, training, MLOps). AI Engineer aksar pre-trained models (LLM APIs) ko apps mein jodta hai (prompting, RAG, agents)."
+        ],
+        "q2": [
+          "Self-supervised learning kya hai?",
+          "Labels data se hi bante hain, insaan nahi lagata. Jaise sentence ka agla word chhupa kar predict karna. GPT aur BERT isi se pretrain hote hain."
+        ],
+        "x": "Pehle samjho kaun si problem kis type ki hai: sahi type chunna aadha kaam hai.",
+        "cp": [
+          "Har ML type ka ek real example likha",
+          "ML vs AI vs DL ka farak samjhaya",
+          "Apna target role (ML/AI Engineer) chuna"
+        ],
+        "n": [
+          "## ML Engineer",
+          "- Definition: data se model banata, train, evaluate aur production mein deploy karta hai.",
+          "- Skills: Python, maths, ML/DL, data pipelines, MLOps, cloud.",
+          "## ML Engineer vs AI Engineer",
+          "- ML Eng: model khud banata. AI Eng: foundation models ko product mein lagata (RAG, agents, evals).",
+          "## AI vs ML vs DL",
+          "- AI sabse bada (machine se smart kaam), ML uska hissa (data se seekhna), DL ML ka hissa (neural networks).",
+          "## Types of ML",
+          "- Supervised, Unsupervised, Semi-supervised, Self-supervised, Reinforcement."
+        ],
+        "f": [
+          "## Supervised learning",
+          "- Definition: labels ke saath seekhna (input -> sahi jawab). Classification (category) aur Regression (number).",
+          "- Example: email spam hai ya nahi; ghar ka price.",
+          "$ LogisticRegression().fit(X, y)",
+          "## Unsupervised learning",
+          "- Definition: bina labels ke structure dhundhna: clustering, dimensionality reduction, anomaly.",
+          "- Example: customers ko segments mein baantna.",
+          "$ KMeans(n_clusters=4).fit(X)",
+          "## Semi-supervised learning",
+          "- Definition: thoda labeled + bahut unlabeled data. Model pehle labeled se seekhta, phir unlabeled par pseudo-labels banata.",
+          "- Example: 1000 X-rays labeled, 100000 unlabeled.",
+          "$ SelfTrainingClassifier(SVC(probability=True)).fit(X, y_with_minus1_for_unlabeled)",
+          "## Self-supervised learning",
+          "- Definition: data se hi labels banana (masking/next-token). Bade pretraining ka tareeka.",
+          "- Example: \"Mera naam ___ hai\" mein missing word predict karna (BERT), agla token (GPT).",
+          "## Reinforcement learning",
+          "- Definition: agent action leta, reward/penalty se seekhta. Example: game khelna, robot walk.",
+          "## Role ka comparison",
+          "- Data Scientist: insight aur experiments. ML Engineer: models production-ready. AI Engineer: LLM-based apps. MLOps: pipeline aur reliability.",
+          "## Skills aur responsibilities",
+          "- Problem framing, data collection/cleaning, modeling, evaluation, deployment, monitoring, stakeholders ko samjhana.",
+          "## Practice",
+          "- 5 real problems likho (spam, fraud, recommendations, chatbot, game AI) aur har ka type aur algorithm family batao."
+        ],
+        "def": "Machine learning is building systems that learn patterns from data instead of being explicitly programmed. Supervised learning uses labeled data, unsupervised finds structure in unlabeled data, semi-supervised mixes both, self-supervised creates labels from the data itself, and reinforcement learning learns from rewards by interacting with an environment."
+      },
+      {
+        "t": "Python + NumPy + tensors",
+        "d": "Arrays, broadcasting, vectorization. Deep learning ki bhasha.",
+        "k": [
+          "Shape galat hone par sabse zyada bugs aate hain",
+          "Broadcasting loop se tez",
+          "`reshape`, `axis` samjho"
+        ],
+        "c": "import numpy as np; (X @ w + b).shape",
+        "q": [
+          "Broadcasting kya hai?",
+          "Alag shape ke arrays par operation, chhota array automatically stretch ho jaata hai."
+        ],
+        "q2": [
+          "Vectorization kyun?",
+          "Python loop ke bajay C level par operation, bahut tez."
+        ],
+        "x": "Har tensor ka shape hamesha print karke dekho.",
+        "cp": [
+          "Shapes ke errors khud theek kiye",
+          "Loop ko vectorized banaya",
+          "axis=0/1 ka farq samjha"
+        ],
+        "n": [
+          "## Python for ML",
+          "- Functions, classes, comprehensions, generators, virtual env. (Python deep dive button dekho.)",
+          "## NumPy",
+          "- ndarray, `shape`, `dtype`, vectorization, broadcasting, `axis`. (NumPy deep dive.)",
+          "## Tensors",
+          "- Tensor = n-D array jo GPU par chal sake aur gradient yaad rakhe. (Tensors + PyTorch deep dive.)",
+          "## Shape discipline",
+          "- Har step par `print(x.shape)`. Zyadatar bugs shape ke hote hain.",
+          "## Broadcasting",
+          "- Shapes peeche se match, 1 wali dimension stretch.",
+          "## Vectorization",
+          "- Loop ke bajay array operation: 10-100x tez.",
+          "> Pehle shape likho, phir code."
+        ],
+        "f": [
+          "## Is topic mein teen cheezein hain, teeno ka alag guide upar button se khulta hai",
+          "- Python: language ki neev.",
+          "- NumPy: numbers ke arrays aur vectorized math.",
+          "- Tensors: NumPy jaisa par GPU + autograd.",
+          "## Kyun saath mein",
+          "ML code mein teeno ek saath chalte hain: Python logic likhta hai, NumPy data sambhalta hai, tensors model train karte hain.",
+          "## Shape bugs ka example",
+          "$ X = np.ones((32, 10)); w = np.ones((10,)); print((X @ w).shape)  # (32,)",
+          "- `w` ko `(10, 1)` banao to result `(32, 1)` aata hai. Dono sahi hain par aage ke code par asar padta hai.",
+          "## Vectorization example",
+          "$ loss = ((X @ w - y) ** 2).mean()   # loop nahi",
+          "## Broadcasting trap",
+          "- `(32, 1) - (32,)` ka result `(32, 32)` ban jaata hai. Silent bug, loss galat. Hamesha shapes check karo.",
+          "## dtype",
+          "- float32 vs float64, int labels. Mismatch par error ya galat result.",
+          "## Reproducibility",
+          "$ rng = np.random.default_rng(42); torch.manual_seed(42)",
+          "## NumPy se Torch",
+          "$ t = torch.from_numpy(arr); arr2 = t.numpy()",
+          "## Practice",
+          "- Linear regression scratch NumPy mein, phir wahi PyTorch tensors mein, dono ka loss compare karo.",
+          "> Interview: \"Vectorization kyun tez?\" Loop Python mein, vectorized C level par chalta hai aur memory contiguous hoti hai."
+        ],
+        "def": "NumPy provides fast n-dimensional arrays with vectorized operations and broadcasting. A tensor is a generalization of arrays to any number of dimensions, and is the core data structure in deep learning frameworks, with support for GPU computation and automatic differentiation."
+      },
+      {
+        "t": "Data sources, collection aur file formats",
+        "d": "Databases, APIs, mobile/IoT, CSV/JSON/Parquet/Excel: data kahan se aata aur kaise padhte hain.",
+        "k": [
+          "Parquet bade data ke liye",
+          "API se data page-by-page",
+          "Schema aur types pehle check karo"
+        ],
+        "c": "pd.read_parquet(\"events.parquet\", columns=[\"user\", \"ts\"])",
+        "q": [
+          "CSV vs Parquet?",
+          "CSV text row-based, bada aur slow, types nahi. Parquet columnar binary, compressed, tez, types save karta hai: analytics/ML ke liye behtar."
+        ],
+        "q2": [
+          "SQL vs NoSQL?",
+          "SQL: structured tables, schema, joins, ACID. NoSQL: flexible schema (document/key-value), easy horizontal scale. Data ki shape aur access pattern se chuno."
+        ],
+        "x": "Model se pehle data ka source aur format samajhna pipeline ka aadha kaam hai.",
+        "cp": [
+          "Ek API se data fetch kiya",
+          "Ek SQL table se pandas mein load kiya",
+          "Ek CSV ko Parquet mein convert karke size/speed compare kiya"
+        ],
+        "n": [
+          "## Data sources",
+          "- Databases (SQL/NoSQL), Internet (web scraping), APIs, Mobile apps, IoT sensors, logs.",
+          "## Formats",
+          "- CSV, JSON, Excel, Parquet, Avro, images/audio/text files.",
+          "## Collection ke sawaal",
+          "- Kitna data? Kitna fresh? Kaun owner? Consent/privacy? Labels kaun dega?"
+        ],
+        "f": [
+          "## Databases",
+          "- Definition: structured storage. Example SQL: Postgres/MySQL. NoSQL: MongoDB (documents), Redis (key-value).",
+          "$ df = pd.read_sql(\"SELECT * FROM orders WHERE ts > '2025-01-01'\", conn)",
+          "## APIs",
+          "- Definition: program-to-program interface. Example: weather API se JSON.",
+          "$ r = requests.get(\"https://api.example.com/items\", params={\"page\": 1}, timeout=10); r.raise_for_status(); data = r.json()",
+          "- Pagination, rate limit, API keys (env mein), retries.",
+          "## Web scraping",
+          "- Pehle `robots.txt`/terms dekho. Example: `BeautifulSoup(html).select(\"h2\")`.",
+          "## Mobile apps aur IoT",
+          "- Events (clicks, location) aur sensor readings (temperature) stream ya batch mein aate hain: Kafka/MQTT. Time-stamped data, missing/noisy readings aam.",
+          "## CSV",
+          "- Text, comma-separated. Example: `pd.read_csv(\"a.csv\", parse_dates=[\"date\"])`. Encoding/delimiter ki dikkatein.",
+          "## JSON",
+          "- Nested key-value. Example: `pd.json_normalize(data[\"items\"])` se flat table.",
+          "## Excel",
+          "$ pd.read_excel(\"sales.xlsx\", sheet_name=\"Q1\")",
+          "- Business teams ka format: merged cells aur formulas se savdhan.",
+          "## Parquet",
+          "- Columnar, compressed, typed. Example: `df.to_parquet(\"a.parquet\")`; sirf zaroori columns padh sakte ho.",
+          "## Kab kya",
+          "- Chhota/share karna: CSV. Nested/API: JSON. Bada analytics/ML: Parquet. Business input: Excel.",
+          "## Data quality check",
+          "$ df.info(); df.describe(include=\"all\"); df.duplicated().sum()",
+          "## Practice",
+          "- Ek public API se 1000 rows fetch karo, JSON ko flatten karo, CSV aur Parquet dono mein save karke file size compare karo."
+        ],
+        "def": "ML data comes from databases, APIs, files, logs, sensors and web scraping. Common formats are CSV (plain tabular text), JSON (nested key-value), Parquet (compressed columnar, efficient for analytics) and images or text for unstructured data."
+      },
+      {
+        "t": "Data handling: pandas, EDA, features",
+        "d": "Model se pehle data samjho.",
+        "k": [
+          "Data quality > model complexity",
+          "Leakage se bacho",
+          "Train aur serve mein same transform"
+        ],
+        "c": "df.isna().mean().sort_values(ascending=False).head()",
+        "q": [
+          "Data leakage kya hai?",
+          "Training mein aisi info jo prediction ke waqt nahi milti. Score jhoothha achha aata hai."
+        ],
+        "q2": [
+          "Imbalanced data?",
+          "F1/PR-AUC, class weights, resampling, threshold tuning."
+        ],
+        "x": "Garbage in, garbage out. Data pehle, model baad mein.",
+        "cp": [
+          "EDA karke 5 insights likhe",
+          "Leakage pakda",
+          "Feature pipeline banayi"
+        ],
+        "n": [
+          "## Data pehle",
+          "Model ki quality data ki quality se zyada hoti hai.",
+          "## EDA",
+          "- Shape, dtypes, nulls, distributions, target balance.",
+          "## Cleaning",
+          "- Duplicates, nulls, outliers, formats.",
+          "## Features",
+          "- Encoding, scaling, date features, aggregates.",
+          "## Leakage",
+          "- Future ya target se bani info feature mein.",
+          "## Splitting",
+          "- Random, stratified, time-based, group-based.",
+          "## Data versioning",
+          "- DVC, snapshots.",
+          "> Garbage in, garbage out."
+        ],
+        "f": [
+          "## Data checklist",
+          "- Kitne rows, kya label, label kaise bana (noisy?), imbalance, drift.",
+          "## Splits",
+          "- Time series mein future ko train mein mat do.",
+          "- Same user ke rows train aur test dono mein hon to leakage: GroupKFold.",
+          "$ GroupKFold(5).split(X, y, groups=user_id)",
+          "## Label quality",
+          "- Kharab labels model ki limit tay karte hain. Sample dekho, disagreement check karo.",
+          "## Imbalance",
+          "- Class weights, resampling, focal loss, threshold.",
+          "## Data augmentation",
+          "- Images: flip/crop/color. Text: back-translation. Tabular: SMOTE (sambhal ke).",
+          "## Normalization stats",
+          "- Mean/std sirf train se.",
+          "## Dataset card",
+          "- Source, collection, bias, license, limitations likho.",
+          "## Privacy",
+          "- PII hatao ya anonymize.",
+          "## Practice",
+          "- Ek dataset mein 3 alag leakage jaanbujhkar daalo aur dekho score kaise jhooth bolta hai.",
+          "> Interview: \"Train score 99%, production mein 70%. Kya hua?\" Leakage, drift, ya train/test alag distribution."
+        ],
+        "def": "pandas manipulates tabular data with DataFrames. EDA (exploratory data analysis) summarizes and visualizes data to find patterns, anomalies and quality issues, and features are the input variables the model learns from."
+      },
+      {
+        "t": "Python OOP, data structures aur errors",
+        "d": "Class/object, list-dict-set, exceptions: ML code ko saaf aur reusable banane ke liye.",
+        "k": [
+          "Class = blueprint, object = instance",
+          "dict/set lookup O(1)",
+          "try/except sirf jahan error expected ho"
+        ],
+        "c": "class Scaler:\n    def fit(self, x): self.m, self.s = x.mean(), x.std(); return self\n    def transform(self, x): return (x - self.m) / self.s",
+        "q": [
+          "sklearn ke fit/transform ka OOP se kya link?",
+          "Har estimator ek class hai jiska state (learned params) object mein rehta hai. `fit` state seekhta hai, `transform/predict` use karta hai."
+        ],
+        "q2": [
+          "list vs dict vs set kab?",
+          "list: order aur index. dict: key se tez lookup. set: unique items aur membership check. Lookup dict/set mein O(1), list mein O(n)."
+        ],
+        "x": "PyTorch ka `nn.Module` ek class hi hai. OOP nahi aayega to model code samajh nahi aayega.",
+        "cp": [
+          "Ek class likhi (fit/transform style)",
+          "Dict aur set se ek problem solve ki",
+          "try/except se file/data error handle kiya"
+        ],
+        "n": [
+          "## OOP basics",
+          "- Class, object, `__init__`, attributes, methods, `self`.",
+          "- Inheritance (`class A(B)`), `super()`, encapsulation, `__repr__`.",
+          "## Data structures",
+          "- list, tuple, dict, set, deque; comprehension. Complexity ka andaza: lookup/insert.",
+          "## Exceptions",
+          "- `try / except / finally`, `raise`, custom exceptions. Silent `except: pass` mat likho.",
+          "## Functions",
+          "- Default args, `*args/**kwargs`, lambda, generators (`yield`), decorators ka idea.",
+          "> ML code mein: Dataset class, nn.Module, sklearn estimators sab OOP hain."
+        ],
+        "f": [
+          "## Class ka example",
+          "$ class Scaler:\\n    def fit(self, x): self.m, self.s = x.mean(), x.std(); return self\\n    def transform(self, x): return (x - self.m) / self.s",
+          "- Train par `fit`, test par sirf `transform`: leakage nahi.",
+          "## nn.Module jaisa pattern",
+          "$ class Net(nn.Module):\\n    def __init__(self): super().__init__(); self.fc = nn.Linear(4, 2)\\n    def forward(self, x): return self.fc(x)",
+          "## Dunder methods",
+          "- `__len__` aur `__getitem__` likho to PyTorch `Dataset` ban jaata hai.",
+          "## dict aur set ke kaam",
+          "$ from collections import Counter; Counter(words).most_common(3)",
+          "$ seen = set(); dupes = [x for x in ids if x in seen or seen.add(x)]",
+          "## Generators (bada data)",
+          "$ def batches(xs, n): [(yield xs[i:i+n]) for i in range(0, len(xs), n)]",
+          "- Poora data memory mein nahi, ek ek batch.",
+          "## Exceptions",
+          "$ try: df = pd.read_csv(path)\\nexcept FileNotFoundError as e: print(\"file nahi mili:\", e)",
+          "- Specific exception pakdo, log karo, zaroorat ho to `raise` se aage bhejo.",
+          "## dataclass",
+          "$ @dataclass\\nclass Config: lr: float = 1e-3; epochs: int = 10",
+          "## Practice",
+          "- Apna `MinMaxScaler` class likho (fit/transform) aur sklearn se output match karo."
+        ],
+        "def": "OOP organizes code into classes with encapsulation, inheritance and polymorphism. Python's core data structures are list, tuple, dict and set, and errors are handled with try/except so programs fail gracefully."
+      },
+      {
+        "t": "Matplotlib, SQL, Git aur Jupyter",
+        "d": "Data dikhana, database se nikalna, code ka record rakhna, notebook mein experiment.",
+        "k": [
+          "Chart ka title insight batata hai",
+          "`GROUP BY` + `JOIN` roz ka kaam",
+          "Notebook clean rakho: Restart & Run All"
+        ],
+        "c": "df.groupby(\"city\")[\"price\"].mean().plot(kind=\"bar\", title=\"Avg price by city\"); plt.show()",
+        "q": [
+          "Notebook aur script mein kya farak?",
+          "Notebook exploration ke liye (cells, charts), script repeatable/production ke liye. Final kaam script/module mein jaata hai."
+        ],
+        "q2": [
+          "SQL kyun seekhein agar pandas aata hai?",
+          "Data aksar database mein hota hai. SQL se wahin filter/aggregate karke chhota data laate ho, aur interviews mein poocha jaata hai."
+        ],
+        "x": "Bina chart ke EDA andha hota hai. Ek achha chart 10 tables se zyada batata hai.",
+        "cp": [
+          "5 alag charts banaye (hist, box, scatter, bar, heatmap)",
+          "JOIN + GROUP BY query likhi",
+          "Project GitHub par commit/push kiya"
+        ],
+        "n": [
+          "## Matplotlib",
+          "- `plt.plot`, `plt.hist`, `plt.scatter`, `plt.bar`, `plt.subplots`. Seaborn upar ka layer hai.",
+          "- Chart ka title, axis labels aur units zaroor.",
+          "## SQL (analyst level)",
+          "- `SELECT`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `JOIN`, subquery/CTE.",
+          "## Git",
+          "- `init`, `add`, `commit`, `branch`, `merge`, `push`, `pull`. Har din commit.",
+          "## Jupyter",
+          "- Cells, markdown notes, magic commands. Experiments ke liye; final code `.py` mein.",
+          "> Jupyter mein cells ulte-seedhe chalane se hidden state bug aate hain. Restart & Run All se check karo."
+        ],
+        "f": [
+          "## Matplotlib basics",
+          "$ fig, ax = plt.subplots(figsize=(6,4)); ax.hist(df[\"price\"], bins=30); ax.set_title(\"Price distribution\"); plt.show()",
+          "- Kab kaunsa chart: hist (distribution), box (outliers), scatter (relation), bar (tulna), line (time), heatmap (correlation).",
+          "$ sns.heatmap(df.corr(numeric_only=True), annot=True)",
+          "## Sab chart ek jagah",
+          "$ fig, axes = plt.subplots(1, 2, figsize=(10,4)); axes[0].hist(df.x); axes[1].scatter(df.x, df.y)",
+          "## SQL ka flow",
+          "$ SELECT city, AVG(price) AS avg_price FROM houses WHERE area > 500 GROUP BY city HAVING COUNT(*) > 20 ORDER BY avg_price DESC;",
+          "- Order: WHERE (rows filter) -> GROUP BY -> HAVING (groups filter) -> ORDER BY.",
+          "$ SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id;",
+          "## Python se SQL",
+          "$ df = pd.read_sql(\"SELECT * FROM houses LIMIT 1000\", conn)",
+          "## Git workflow",
+          "$ git checkout -b eda; git add .; git commit -m \"EDA notebook\"; git push -u origin eda",
+          "- `.gitignore` mein data, `.env`, `__pycache__`, `.ipynb_checkpoints`. Bade data ko git mein mat daalo.",
+          "## Jupyter tips",
+          "- `%matplotlib inline`, `%timeit`, `df.head()`. Secrets notebook mein kabhi nahi.",
+          "- Output clear karke commit karo (diff chhota rahe), ya `nbstripout` use karo.",
+          "## Reproducibility",
+          "- `requirements.txt`, seeds (`np.random.seed(42)`), data ka source/version likho.",
+          "## Practice",
+          "- Public dataset (Kaggle) lo: 5 sawaal likho, har ka chart banao, SQL se ek aggregate nikalo, README mein findings likho aur GitHub par daalo."
+        ],
+        "def": "Matplotlib plots data, SQL queries relational databases, Git versions code and Jupyter notebooks mix code, output and notes for interactive experimentation."
+      }
+    ],
+    "gate": [
+      "Messy dataset ko khud clean kiya aur chart banaye",
+      "Ek SQL query (JOIN + GROUP BY) likhi",
+      "Project GitHub par README ke saath hai",
+      "Python class (fit/transform) khud likhi",
+      "Data source aur format (CSV/JSON/Parquet) ka farak samjha sakta hoon"
+    ],
+    "proj": "Ek public dataset explore karo aur findings ka write-up likho (charts ke saath)."
+  },
+  {
+    "n": 1,
+    "col": "var(--c1)",
+    "title": "2. Maths",
+    "weeks": "Month 2-3 (Week 9-12)",
+    "goal": "Linear algebra, calculus aur probability jitni ML samajhne ke liye chahiye.",
+    "tasks": [
+      {
+        "t": "Linear algebra",
+        "d": "Vectors, matrices, dot product, SVD/PCA ka idea.",
+        "k": [
+          "Matrix multiply = linear transformation",
+          "Dot product = similarity",
+          "Shapes pehle check karo"
+        ],
+        "c": "scores = Q @ K.T  # attention ka dil: har query ka har key se dot product",
+        "q": [
+          "Dot product kya batata hai?",
+          "Do vectors kitne same direction mein hain (similarity). Embeddings aur attention ka base."
+        ],
+        "q2": [
+          "Eigenvector kya hota hai?",
+          "Wo direction jo transformation ke baad sirf scale hoti hai, ghoomti nahi. PCA mein data ki sabse badi variance wali directions yehi hain."
+        ],
+        "x": "ML mein har cheez matrix hai: data X (rows x features), weights W, output X @ W.",
+        "cp": [
+          "Dot product aur matmul haath se kiya",
+          "NumPy mein shapes debug kiye",
+          "PCA ka idea samjha"
+        ],
+        "n": [
+          "## Linear algebra",
+          "- Vector, matrix, dot product, matrix multiply, transpose, inverse.",
+          "- Eigenvalues/vectors, SVD (PCA ke peeche).",
+          "## Shapes ka ilm",
+          "- (m, n) @ (n, p) = (m, p). Beech wale n barabar hone chahiye.",
+          "- Khan Academy / 3Blue1Brown \"Essence of linear algebra\" dekho.",
+          "## Key terms",
+          "- Scalar, vector, matrix, tensor. Norm (length), orthogonal (dot = 0), rank, identity.",
+          "## ML mein kahan",
+          "- Embeddings = vectors; cosine similarity = search; weights = matrices; PCA = SVD.",
+          "## Common galtiyan",
+          "- `*` (elementwise) aur `@` (matmul) mein confusion; shapes ka mismatch; broadcasting ka andha bharosa.",
+          "> Interview: \"Matrix multiply kab valid?\" Pehle ka column count = dusre ka row count."
+        ],
+        "f": [
+          "## Linear algebra",
+          "- Dot product similarity. Matrix = linear transformation.",
+          "$ scores = Q @ K.T   # attention ka dil",
+          "## NumPy mein",
+          "$ A = np.array([[1,2],[3,4]]); v = np.array([1,0]); A @ v",
+          "=> array([1, 3])",
+          "$ np.linalg.eig(A); np.linalg.svd(A)",
+          "## PCA ka idea",
+          "- Data ko un directions par project karo jahan variance sabse zyada ho. Features kam, info zyada.",
+          "$ from sklearn.decomposition import PCA; PCA(n_components=2).fit_transform(X)",
+          "## Practice",
+          "- 3x3 matrix ko haath se multiply karo, phir NumPy se verify. Ek image ko SVD se compress karke dekho.",
+          "## Dot product aur cosine similarity",
+          "$ cos = a @ b / (np.linalg.norm(a) * np.linalg.norm(b))",
+          "- 1 = same direction, 0 = unrelated, -1 = opposite. Embedding search yehi hai.",
+          "## Broadcasting",
+          "$ X - X.mean(axis=0)  # (m,n) - (n,) har row se mean ghatata hai",
+          "- Rule: shapes ko peeche se match karo; 1 wali dimension khichti hai.",
+          "## Norms",
+          "$ np.linalg.norm(v)  # L2 length   np.abs(v).sum()  # L1",
+          "- L2 regularization = weights ka norm penalize karna.",
+          "## Linear layer",
+          "$ y = X @ W + b   # neural network ki ek layer",
+          "- X: (batch, in), W: (in, out), y: (batch, out).",
+          "## SVD se compression",
+          "$ U, S, Vt = np.linalg.svd(img); approx = U[:, :k] @ np.diag(S[:k]) @ Vt[:k]",
+          "- Top-k singular values rakho: kam data, zyada tar info. Low-rank idea LoRA mein bhi aata hai."
+        ],
+        "def": "Linear algebra studies vectors and matrices. Data points are vectors, datasets are matrices, a dot product measures similarity, and matrix multiplication applies transformations, which is exactly what neural network layers do. Eigenvalues and eigenvectors underlie PCA."
+      },
+      {
+        "t": "Calculus aur gradient descent",
+        "d": "Derivative, chain rule, gradient aur optimizers.",
+        "k": [
+          "Gradient = sabse tez badhne ki direction",
+          "Chain rule = backprop",
+          "Learning rate sabse important hyperparameter"
+        ],
+        "c": "for _ in range(1000): w -= lr * (2 * X.T @ (X @ w - y) / len(y))",
+        "q": [
+          "Gradient descent kaise kaam karta hai?",
+          "Loss ka gradient nikalo aur parameters ko uski ulti direction mein thoda (learning rate) hilao. Baar baar karo jab tak loss kam na ho."
+        ],
+        "q2": [
+          "Learning rate bahut bada ho to?",
+          "Loss kood kar diverge ho jaata hai. Bahut chhota ho to training bahut slow. Isliye lr tune/schedule karte hain."
+        ],
+        "x": "Gradient descent khud likhoge to backprop, Adam aur PyTorch autograd sab samajh aayenge.",
+        "cp": [
+          "Derivative haath se nikala",
+          "Gradient descent sirf NumPy se likha",
+          "Numerical gradient se verify kiya"
+        ],
+        "n": [
+          "## Calculus",
+          "- Derivative, partial derivative, gradient, chain rule.",
+          "## Optimization",
+          "- Gradient descent, SGD, momentum, Adam.",
+          "- 3Blue1Brown \"Essence of calculus\" aur neural network series dekho.",
+          "## Key terms",
+          "- Slope, partial derivative, gradient vector, learning rate, local/global minimum, convex.",
+          "## Convex vs non-convex",
+          "- Linear regression ka loss convex (ek hi minimum). Neural nets non-convex par practice mein theek chalte hain.",
+          "## Autograd",
+          "- PyTorch gradients khud nikalta hai: `loss.backward()`. Tum bas chain rule samjho.",
+          "> Interview: \"Vanishing gradient kya?\" Bahut layers mein chhote gradients multiply hote hain aur ~0 ho jaate hain; ReLU, residual connections, normalization se solve."
+        ],
+        "f": [
+          "## Calculus aur backprop",
+          "- Chain rule: dL/dw = dL/dy * dy/dz * dz/dw.",
+          "- Backprop = chain rule ko peeche se efficiently lagana.",
+          "## Chhota example",
+          "- y = (w*x - t)^2. dy/dw = 2(w*x - t) * x.",
+          "$ grad = 2 * (w * x - t) * x; w -= lr * grad",
+          "## Gradient descent variants",
+          "- Batch, mini-batch, stochastic. Momentum aur Adam (adaptive learning rates).",
+          "## Numerical stability",
+          "- log(0), overflow se bachne ke liye log-sum-exp trick.",
+          "## Linear regression via gradient descent",
+          "$ w = np.zeros(X.shape[1]); [w := w - 0.01 * (2/len(y)) * X.T @ (X @ w - y) for _ in range(1000)]",
+          "- Loss curve plot karo: girna chahiye. Na gire to lr ya data scaling dekho.",
+          "## Gradient check",
+          "$ num = (loss(w + 1e-5) - loss(w - 1e-5)) / 2e-5  # analytic gradient se match karna chahiye",
+          "## Practice",
+          "- **Project:** sirf NumPy se linear regression gradient descent ke saath. Loss curve, final weights aur sklearn se comparison.",
+          "## Derivative ka matlab",
+          "- f(x)=x^2 ka derivative 2x: x par curve kitni tez chadh rahi hai.",
+          "$ (f(x + h) - f(x - h)) / (2 * h)  # numerical derivative",
+          "## Gradient",
+          "- Kai variables ka derivative vector: har weight ke liye ek number. Ulta chalo to loss ghatta hai.",
+          "## Backprop chhote network par",
+          "$ z = w*x + b; a = max(0, z); loss = (a - y)**2",
+          "$ dloss_da = 2*(a-y); da_dz = float(z>0); dw = dloss_da*da_dz*x",
+          "- Peeche se ek-ek local derivative multiply: yehi backprop.",
+          "## Learning rate ke asar",
+          "- Bahut bada: loss oscillate/blow up. Bahut chhota: slow. Adam aur schedules madad karte hain.",
+          "## Mini-batch",
+          "- Poora data har step par bhaari hai: 32-256 samples ka batch lo, thoda noisy par tez.",
+          "## Loss curve padhna",
+          "- Train loss girta, val loss badhta = overfit. Dono flat = lr/data/model dekho."
+        ],
+        "def": "A derivative measures the rate of change, and the gradient is the vector of partial derivatives. Gradient descent minimizes a loss by repeatedly stepping in the direction of the negative gradient, scaled by the learning rate; the chain rule enables backpropagation."
+      },
+      {
+        "t": "Probability, statistics aur hypothesis tests",
+        "d": "Distributions, Bayes, sampling, likelihood, A/B test.",
+        "k": [
+          "Bayes: prior x likelihood",
+          "p-value \"galti se hone ki sambhavna\" hai, sach hone ki nahi",
+          "Sample size matter karta hai"
+        ],
+        "c": "from scipy import stats; stats.ttest_ind(a, b)",
+        "q": [
+          "Bayes rule kya hai?",
+          "P(A|B) = P(B|A) P(A) / P(B). Naye evidence se belief update karna. Spam filter, medical test jaise examples."
+        ],
+        "q2": [
+          "p-value kya hai?",
+          "Agar null hypothesis sach hoti to itna extreme data milne ki sambhavna. 0.05 se kam ho to null ko reject karte hain. Ye effect ka size nahi batata."
+        ],
+        "x": "Model ki accuracy 2% badhi ya sirf luck tha? Statistics yehi batata hai.",
+        "cp": [
+          "Normal/Bernoulli distribution samjhe",
+          "Bayes ka ek example haath se kiya",
+          "Ek t-test/A-B test chalaya"
+        ],
+        "n": [
+          "## Probability",
+          "- Conditional, Bayes, distributions (normal, Bernoulli, categorical).",
+          "- Expectation, variance.",
+          "- Maximum likelihood.",
+          "## Information theory (intro)",
+          "- Entropy, cross-entropy, KL divergence: classification loss ka base.",
+          "> Math ko code se jodo, sirf formula mat ratto.",
+          "## Statistics",
+          "- Mean, median, variance, std, correlation, sampling, central limit theorem.",
+          "## Hypothesis testing",
+          "- Null/alternative, p-value, confidence interval, t-test, chi-square, A/B test.",
+          "## Key terms",
+          "- Random variable, PMF/PDF, expectation, variance, independence, correlation vs causation.",
+          "## Common distributions",
+          "- Bernoulli (0/1), Binomial, Normal (bell curve), Uniform, Poisson (counts).",
+          "## Bias-variance",
+          "- Simple model: high bias (underfit). Complex: high variance (overfit). Beech ka sweet spot dhundna.",
+          "> Interview: \"Correlation = causation?\" Nahi. Confounder ho sakta hai; causation ke liye experiment (A/B) chahiye."
+        ],
+        "f": [
+          "## Probability for ML",
+          "- Classification: model class probabilities deta hai (softmax).",
+          "$ softmax = lambda z: np.exp(z - z.max()) / np.exp(z - z.max()).sum()",
+          "## Likelihood",
+          "- Data ki probability ko max karna = loss ko min karna (negative log likelihood).",
+          "## Cross-entropy",
+          "- `-sum(y * log(p))`. Sahi class ki probability kam ho to bada penalty.",
+          "## Sampling aur CLT",
+          "- Bade sample ka mean normal ke paas aata hai, chahe data kaisa bhi ho. Isliye confidence interval bante hain.",
+          "## Hypothesis test ka flow",
+          "$ t, p = stats.ttest_ind(model_a_scores, model_b_scores); print(p < 0.05)",
+          "- Steps: null likho -> test chuno -> p-value -> decision. Multiple tests ho to Bonferroni jaisa correction.",
+          "## Confidence interval",
+          "$ stats.t.interval(0.95, len(x)-1, loc=x.mean(), scale=stats.sem(x))",
+          "## A/B test ki galtiyan",
+          "- Beech mein peek karna, chhota sample, kai metrics par fishing, practical significance ignore karna.",
+          "## Practice",
+          "- Do versions ke conversion rates par A/B test chalao, CI nikalo aur batao ki farak asli hai ya nahi.",
+          "## Bayes ka example",
+          "- Test 99% sahi, bimari 1% logon mein. Positive aaye to bimari ki sambhavna ~50% (base rate ka asar).",
+          "$ p = 0.99*0.01 / (0.99*0.01 + 0.01*0.99)",
+          "## Normal distribution",
+          "$ np.random.normal(loc=0, scale=1, size=1000)",
+          "- 68% data 1 std ke andar, 95% 2 std ke andar. Outlier pakadne ka z-score: (x - mean) / std.",
+          "## Correlation",
+          "$ df.corr(numeric_only=True)",
+          "- -1 se +1; sirf linear relation naapta hai.",
+          "## MLE ka idea",
+          "- Wo parameters chuno jinke tahat dekha hua data sabse zyada sambhav ho. Cross-entropy loss yehi hai."
+        ],
+        "def": "Probability quantifies uncertainty (Bayes' theorem updates beliefs with evidence), and statistics summarizes data and infers about populations. A hypothesis test compares a null hypothesis to data and uses a p-value and significance level to decide whether to reject it."
+      },
+      {
+        "t": "Advanced maths: Jacobian, Hessian aur statistics",
+        "d": "Determinant, inverse, Jacobian/Hessian, discrete maths, descriptive aur inferential statistics.",
+        "k": [
+          "Determinant 0 = inverse nahi",
+          "Hessian = curvature",
+          "Descriptive batata hai, inferential sample se population ka andaza"
+        ],
+        "c": "np.linalg.det(A); np.linalg.inv(A); np.percentile(x, [25, 50, 75])",
+        "q": [
+          "Jacobian aur Hessian mein farak?",
+          "Jacobian: vector function ke saare first derivatives ka matrix. Hessian: scalar function ke second derivatives ka matrix (curvature). Newton-type optimizers Hessian use karte hain."
+        ],
+        "q2": [
+          "Descriptive vs inferential statistics?",
+          "Descriptive: jo data hai use summarize karna (mean, std, charts). Inferential: sample se poori population ke baare mein nateeja nikalna (CI, hypothesis test)."
+        ],
+        "x": "Optimizers (Adam, Newton), PCA aur regularization ke peeche yahi maths hai.",
+        "cp": [
+          "Determinant/inverse NumPy se nikala",
+          "Ek function ka Jacobian haath se nikala",
+          "Dataset ka descriptive summary banaya"
+        ],
+        "n": [
+          "## Matrix operations (aage)",
+          "- Determinant (volume scale), inverse (`A^-1`), rank, singular matrix (det = 0).",
+          "## Multivariable calculus",
+          "- **Jacobian:** vector output ka derivative matrix. **Hessian:** second derivatives, curvature.",
+          "## Discrete maths",
+          "- Sets, logic, combinatorics (permutation/combination), graphs. Probability aur algorithms mein kaam aata hai.",
+          "## Descriptive statistics",
+          "- Mean, median, mode, variance, std, quartiles, IQR, skewness, kurtosis.",
+          "## Inferential statistics",
+          "- Sampling, confidence interval, hypothesis test, p-value, effect size."
+        ],
+        "f": [
+          "## Determinant aur inverse",
+          "$ A = np.array([[2,1],[1,3]]); np.linalg.det(A); np.linalg.inv(A)",
+          "=> 5.0  (det)",
+          "- Det = 0 matlab columns dependent, inverse nahi. Practice mein `np.linalg.solve(A, b)` use karo, inv nahi.",
+          "## Jacobian ka example",
+          "- f(x, y) = (x*y, x+y) ka Jacobian = [[y, x], [1, 1]].",
+          "- Neural network layer ka Jacobian batata hai output input par kitna depend karta hai.",
+          "## Hessian ka matlab",
+          "- Gradient slope batata hai, Hessian curve ka mod. Positive definite = minimum. Saddle point: kuch directions upar, kuch neeche.",
+          "- Second-order methods (Newton) tez par mehnge; isliye deep learning mein Adam.",
+          "## Combinatorics",
+          "$ math.comb(10, 3)  # 120 tareeke   math.perm(10, 3)  # 720",
+          "## Descriptive summary",
+          "$ df.describe(); df[\"x\"].skew(); df[\"x\"].quantile([.25, .75])",
+          "- Skewed data: mean khichta hai, median bharosemand. Outlier: `Q1 - 1.5*IQR` se neeche / `Q3 + 1.5*IQR` se upar.",
+          "## Inferential steps",
+          "- Sample lo -> estimate (mean) -> confidence interval -> hypothesis test.",
+          "$ stats.ttest_1samp(sample, popmean=50)",
+          "## Chi-square aur ANOVA",
+          "- Chi-square: categorical features ka relation. ANOVA: 2 se zyada groups ka mean same hai?",
+          "## Practice",
+          "- Ek dataset ka full descriptive report banao (histograms, quartiles, skew), phir ek hypothesis test chalao aur likho ki result ka matlab kya hai."
+        ],
+        "def": "The Jacobian is the matrix of first derivatives of a vector-valued function, and the Hessian is the matrix of second derivatives, describing curvature, used in second-order optimization. Descriptive statistics summarize a sample, while inferential statistics generalize to a population."
+      }
+    ],
+    "gate": [
+      "Gradient descent khud NumPy mein likha",
+      "Bayes aur p-value samjha sakta hoon",
+      "Matrix shapes bina galti ke debug karta hoon"
+    ],
+    "proj": "Sirf NumPy se linear regression gradient descent ke saath, loss curve ke saath."
+  },
+  {
+    "n": 2,
+    "col": "var(--c2)",
+    "title": "3. Classic machine learning",
+    "weeks": "Month 3-4 (Week 13-16)",
+    "goal": "Regression, trees, boosting, clustering aur sahi evaluation.",
+    "tasks": [
+      {
+        "t": "Regression, sklearn aur ML workflow",
+        "d": "Linear/logistic regression, pipelines, baseline, end-to-end project.",
+        "k": [
+          "`Pipeline` leakage rokta hai",
+          "Baseline pehle",
+          "Metric business se chuno"
+        ],
+        "c": "Pipeline([(\"sc\", StandardScaler()), (\"m\", LogisticRegression())]).fit(X, y)",
+        "q": [
+          "Overfitting kaise rokte ho?",
+          "Zyada data, regularization, simple model, early stopping, cross-validation."
+        ],
+        "q2": [
+          "Bagging vs boosting?",
+          "Bagging parallel models ka average (variance kam), boosting sequential, galtiyan sudharte hue (bias kam)."
+        ],
+        "x": "Tabular data par boosting aksar deep learning ko haraata hai.",
+        "cp": [
+          "3 models compare kiye",
+          "Pipeline banayi",
+          "CV score report kiya"
+        ],
+        "n": [
+          "## Classic ML",
+          "- Linear/Logistic regression, trees, random forest, gradient boosting, SVM, KNN.",
+          "## scikit-learn API",
+          "- `fit`, `predict`, `transform`, `Pipeline`.",
+          "## Evaluation",
+          "- Train/val/test, cross-validation, metrics (precision, recall, F1, AUC, RMSE).",
+          "## Overfitting",
+          "- Regularization, early stopping, zyada data.",
+          "## Baseline",
+          "- Pehle dummy model, phir simple, phir complex.",
+          "## Tabular data",
+          "- Boosting aksar deep learning se behtar.",
+          "> Test set sirf aakhir mein."
+        ],
+        "f": [
+          "## Pipeline ka fayda",
+          "$ pipe = Pipeline([(\"sc\", StandardScaler()), (\"m\", LogisticRegression(max_iter=1000))]); pipe.fit(Xtr, ytr)",
+          "- Leakage nahi hota, deploy aasan.",
+          "## Algorithms ka comparison",
+          "- Linear: tez, interpretable. Tree: nonlinear, scaling nahi chahiye. Boosting: strong tabular. SVM: chhote/medium data. KNN: simple par slow predict.",
+          "## Cross-validation",
+          "$ cross_val_score(pipe, X, y, cv=5, scoring=\"f1\").mean()",
+          "## Metrics",
+          "- Imbalanced: F1, PR-AUC. Ranking: AUC. Regression: MAE/RMSE.",
+          "## Hyperparameter tuning",
+          "$ RandomizedSearchCV(pipe, params, n_iter=20, cv=5).fit(Xtr, ytr)",
+          "## Bias-variance",
+          "- Simple model = high bias, complex = high variance.",
+          "## Feature importance",
+          "- Permutation importance, SHAP.",
+          "## Calibration aur threshold",
+          "- Probabilities ko calibrate, threshold business cost se.",
+          "## Reproducibility",
+          "- `random_state`, pinned versions.",
+          "## Practice",
+          "- Kaggle Titanic par 4 models compare karo.",
+          "> Interview: \"Random forest vs boosting?\" RF parallel (variance kam), boosting sequential (bias kam)."
+        ],
+        "def": "Linear regression predicts a continuous value by fitting a line that minimizes squared error. scikit-learn provides a consistent API (fit, predict) and the ML workflow is: collect data, split into train and test, preprocess, train, evaluate, iterate."
+      },
+      {
+        "t": "Feature engineering aur data preprocessing",
+        "d": "Missing values, encoding, scaling, outliers, feature selection.",
+        "k": [
+          "Garbage in, garbage out",
+          "Scaling sirf train par fit",
+          "Feature banana aksar model badalne se zyada kaam ka"
+        ],
+        "c": "ColumnTransformer([(\"num\", Pipeline([(\"imp\", SimpleImputer()), (\"sc\", StandardScaler())]), num), (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), cat)])",
+        "q": [
+          "Scaling kab zaroori?",
+          "Distance/gradient based models (KNN, SVM, linear, neural nets) mein. Trees ko zaroori nahi."
+        ],
+        "q2": [
+          "Missing values kaise handle karte ho?",
+          "Pehle wajah samjho. Median/mean/mode imputation, \"missing\" indicator column, model-based imputation ya row drop agar bahut kam. Imputer train par fit karo."
+        ],
+        "x": "Achhe features ke saath simple model, kharab features ke saath bade model ko haraata hai.",
+        "cp": [
+          "ColumnTransformer pipeline banayi",
+          "Ek naya feature banaya jisse score badha",
+          "Feature selection se features kam kiye"
+        ],
+        "n": [
+          "## Cleaning",
+          "- Missing values, duplicates, galat types, outliers, inconsistent labels.",
+          "## Encoding",
+          "- One-hot (kam categories), ordinal (order ho), target/frequency encoding (bahut categories).",
+          "## Scaling",
+          "- Standardization (mean 0, std 1), Min-Max (0-1), RobustScaler (outliers ke liye), log transform (skew).",
+          "## Feature engineering",
+          "- Date se month/weekday, ratios, aggregations, interactions, text length, bins.",
+          "## Feature selection",
+          "- Filter (correlation, chi2), wrapper (RFE), embedded (Lasso, tree importance).",
+          "> Pehle split, phir preprocessing fit: warna leakage."
+        ],
+        "f": [
+          "## Missing values",
+          "$ df.isna().mean().sort_values(ascending=False)  # kitna % missing",
+          "$ SimpleImputer(strategy=\"median\").fit(Xtr)",
+          "- `add_indicator=True` se \"missing tha\" ka signal bhi mil jaata hai.",
+          "## Encoding",
+          "$ OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False)",
+          "- Bahut categories (city, user_id): frequency/target encoding, par target encoding CV ke andar karo (leakage).",
+          "## Scaling",
+          "$ StandardScaler().fit(Xtr).transform(Xte)",
+          "- Right-skewed (income, price): `np.log1p(x)`.",
+          "## Outliers",
+          "- IQR rule ya z-score se pakdo, phir socho: galti hai ya asli rare event? Galti ho to hatao, asli ho to cap (winsorize) ya robust model.",
+          "## Feature engineering ideas",
+          "$ df[\"month\"] = df.date.dt.month; df[\"price_per_sqft\"] = df.price / df.area",
+          "- Domain knowledge sabse bada source. Group stats: `df.groupby(\"user\").amount.transform(\"mean\")`.",
+          "## Feature selection",
+          "$ RFE(LogisticRegression(), n_features_to_select=10).fit(X, y)",
+          "- Lasso zero kar deta hai bekaar features. Tree importance ya permutation importance bhi.",
+          "## Sab ek pipeline mein",
+          "$ pre = ColumnTransformer([(\"n\", num_pipe, num_cols), (\"c\", cat_pipe, cat_cols)]); model = Pipeline([(\"pre\", pre), (\"clf\", clf)])",
+          "- Ek `fit` poori chain, deploy mein wahi object.",
+          "## Practice",
+          "- Messy dataset (Titanic/housing) par pipeline banao, 3 naye features jodo aur CV score ka before/after likho."
+        ],
+        "def": "Feature engineering creates and transforms features, and preprocessing prepares data: imputing missing values, scaling (standardization or min-max), encoding categoricals (one-hot) and handling outliers. Fit these steps on training data only to avoid leakage."
+      },
+      {
+        "t": "Supervised algorithms: KNN, SVM, Naive Bayes, regularization",
+        "d": "KNN, SVM, Naive Bayes, polynomial regression, Lasso/Ridge/ElasticNet.",
+        "k": [
+          "Regularization overfit rokta hai",
+          "KNN: scaling zaroori",
+          "SVM margin max karta hai"
+        ],
+        "c": "Ridge(alpha=1.0).fit(Xtr, ytr); Lasso(alpha=0.01).fit(Xtr, ytr)",
+        "q": [
+          "L1 vs L2 regularization?",
+          "L1 (Lasso) weights ko exactly zero kar sakta hai (feature selection). L2 (Ridge) weights ko chhota karta hai par zero nahi. ElasticNet dono."
+        ],
+        "q2": [
+          "SVM kaise kaam karta hai?",
+          "Classes ke beech sabse bada margin wali boundary dhundta hai. Kernel trick se nonlinear data ko higher dimension mein separate karta hai."
+        ],
+        "x": "Naya model try karne se pehle regularization aur sahi baseline se aksar kaam ban jaata hai.",
+        "cp": [
+          "KNN mein k badal ke dekha",
+          "Ridge/Lasso compare kiye",
+          "SVM ka kernel badal kar result dekha"
+        ],
+        "n": [
+          "## KNN",
+          "- Nazdeeki k points ka vote/average. Lazy learner, scaling zaroori, bade data par slow.",
+          "## SVM",
+          "- Max margin, support vectors, kernels (linear, RBF), C aur gamma.",
+          "## Naive Bayes",
+          "- Bayes + \"features independent\" ka assumption. Text (spam) par tez baseline.",
+          "## Polynomial regression",
+          "- Features ke powers: curve fit. Degree zyada = overfit.",
+          "## Regularization",
+          "- Ridge (L2), Lasso (L1), ElasticNet. `alpha` jitna bada, utna simple model."
+        ],
+        "f": [
+          "## KNN",
+          "$ KNeighborsClassifier(n_neighbors=5).fit(Xtr_scaled, ytr)",
+          "- k chhota = overfit (noisy), k bada = underfit. CV se k chuno.",
+          "## SVM",
+          "$ SVC(kernel=\"rbf\", C=1.0, gamma=\"scale\").fit(Xtr_scaled, ytr)",
+          "- C bada = galtiyon par zyada penalty (overfit risk). gamma bada = har point ka chhota asar.",
+          "## Naive Bayes",
+          "$ MultinomialNB().fit(tfidf_train, ytrain)",
+          "- Assumption galat hota hai phir bhi text par achha chalta hai.",
+          "## Polynomial regression",
+          "$ make_pipeline(PolynomialFeatures(3), StandardScaler(), LinearRegression())",
+          "- Degree badhao to train score badhta, test girta: overfit.",
+          "## Regularization",
+          "$ Ridge(alpha=1.0); Lasso(alpha=0.01); ElasticNet(alpha=0.01, l1_ratio=0.5)",
+          "- `RidgeCV/LassoCV` alpha khud chunte hain. Features scale karke hi regularize karo.",
+          "## Kab kya",
+          "- Chhota tabular: Ridge/LogReg baseline. Text: NB/LogReg. Chhota-medium data nonlinear: SVM. Bahut features: Lasso.",
+          "## Practice",
+          "- Ek dataset par KNN, SVM, NB, Ridge, Lasso compare karo (same CV) aur ek table banao."
+        ],
+        "def": "KNN classifies by the majority of the nearest neighbors, SVM finds the maximum-margin boundary, Naive Bayes applies Bayes' theorem with an independence assumption, and regularization (L1 Lasso, L2 Ridge) penalizes large weights to reduce overfitting."
+      },
+      {
+        "t": "Trees, boosting aur clustering",
+        "d": "Decision tree, random forest, gradient boosting (XGBoost), KMeans.",
+        "k": [
+          "Boosting tabular data ka king",
+          "Trees ko scaling nahi chahiye",
+          "Clustering mein \"sahi\" k ka koi ek jawab nahi"
+        ],
+        "c": "xgboost.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=4).fit(Xtr, ytr)",
+        "q": [
+          "Random forest vs gradient boosting?",
+          "RF: kai independent trees ka average (variance kam, parallel). GB: trees ek ke baad ek, pichli galtiyan sudharte hue (bias kam, tuning zyada)."
+        ],
+        "q2": [
+          "KMeans kaise kaam karta hai?",
+          "k centers random rakho, har point ko nazdeeki center do, centers ko cluster ke mean par le jao, repeat. Scaling zaroori aur k elbow/silhouette se chuno."
+        ],
+        "x": "Tabular data par XGBoost/LightGBM aksar neural network ko haraate hain, aur tez bhi hain.",
+        "cp": [
+          "Decision tree ko plot karke padha",
+          "RF aur XGBoost compare kiye",
+          "KMeans par silhouette score nikala"
+        ],
+        "n": [
+          "## Decision tree",
+          "- Data ko sawaalon se baanta hai (feature <= value). Overfit aasan: `max_depth` limit karo.",
+          "## Ensembles",
+          "- **Bagging / Random Forest:** kai trees, average.",
+          "- **Boosting (GBM, XGBoost, LightGBM):** sequential, galtiyon par focus.",
+          "## Clustering",
+          "- KMeans, hierarchical, DBSCAN. Unsupervised: labels nahi.",
+          "## Feature importance",
+          "- Trees batate hain kaun si feature kitni kaam ki (par correlated features par dhyan)."
+        ],
+        "f": [
+          "## Tree ka overfit",
+          "$ DecisionTreeClassifier(max_depth=5, min_samples_leaf=20).fit(Xtr, ytr)",
+          "- Gehra tree train par 100%, test par kharab.",
+          "## Random forest",
+          "$ RandomForestClassifier(n_estimators=300, n_jobs=-1, random_state=42).fit(Xtr, ytr)",
+          "- Kam tuning, achha baseline, `oob_score` free validation.",
+          "## XGBoost / LightGBM",
+          "$ model = xgboost.XGBClassifier(n_estimators=1000, learning_rate=0.05, early_stopping_rounds=50); model.fit(Xtr, ytr, eval_set=[(Xv, yv)])",
+          "- Zaroori knobs: `learning_rate`, `n_estimators`, `max_depth`, `subsample`, `colsample_bytree`. Early stopping ke saath.",
+          "## Imbalanced classes",
+          "- `scale_pos_weight`/`class_weight`, threshold tuning, accuracy ki jagah PR-AUC.",
+          "## KMeans",
+          "$ km = KMeans(n_clusters=4, n_init=10, random_state=0).fit(Xs); silhouette_score(Xs, km.labels_)",
+          "- Pehle `StandardScaler`. Elbow plot aur silhouette se k.",
+          "## DBSCAN aur PCA",
+          "- DBSCAN arbit shapes aur noise pakadta hai. PCA se 2D mein plot karke clusters dekho.",
+          "## Explain karo",
+          "$ shap.TreeExplainer(model).shap_values(Xte)  # har prediction ki wajah",
+          "## Practice",
+          "- Ek dataset par LogReg, RF, XGBoost compare karo (same CV), feature importance plot karo aur customers ko KMeans se segment karo."
+        ],
+        "def": "A decision tree splits data by feature thresholds. Random forests average many trees (bagging) to cut variance, boosting (such as gradient boosting or XGBoost) builds trees sequentially to correct errors, and k-means clustering groups unlabeled points around centroids."
+      },
+      {
+        "t": "Unsupervised: GMM, dimensionality reduction, anomaly, autoencoders",
+        "d": "Probabilistic clustering, PCA/t-SNE/UMAP, anomaly detection, autoencoders.",
+        "k": [
+          "Labels nahi hote",
+          "PCA se pehle scaling",
+          "t-SNE sirf visualization"
+        ],
+        "c": "GaussianMixture(n_components=3).fit(Xs).predict_proba(Xs)",
+        "q": [
+          "KMeans vs Gaussian Mixture?",
+          "KMeans hard assignment aur gol clusters. GMM soft probabilities deta hai aur alag shape/size ke clusters sambhalta hai."
+        ],
+        "q2": [
+          "Autoencoder kya hai?",
+          "Neural net jo input ko chhote code (bottleneck) mein compress karke wapas banata hai. Dimensionality reduction, denoising aur anomaly detection mein use."
+        ],
+        "x": "Zyadatar data unlabeled hota hai. Structure dhundhna aur anomalies pakadna asli kaam ke tasks hain.",
+        "cp": [
+          "PCA explained variance plot kiya",
+          "GMM fit kiya",
+          "IsolationForest se anomalies pakdi"
+        ],
+        "n": [
+          "## Clustering types",
+          "- Exclusive (KMeans), overlapping/soft (GMM, fuzzy), hierarchical, probabilistic.",
+          "## Dimensionality reduction",
+          "- PCA (linear), t-SNE/UMAP (visualization), autoencoders (nonlinear).",
+          "## Anomaly detection",
+          "- IsolationForest, One-Class SVM, z-score, autoencoder reconstruction error.",
+          "## Evaluation",
+          "- Silhouette, Davies-Bouldin, elbow. Labels ho to ARI."
+        ],
+        "f": [
+          "## Gaussian Mixture",
+          "$ gmm = GaussianMixture(n_components=3, random_state=0).fit(Xs); gmm.predict_proba(Xs[:3])",
+          "- BIC/AIC se components ki sankhya chuno.",
+          "## Hierarchical",
+          "$ AgglomerativeClustering(n_clusters=4, linkage=\"ward\")",
+          "- Dendrogram se dekho kahan kaatna hai.",
+          "## PCA",
+          "$ pca = PCA(n_components=0.95).fit(Xs); pca.explained_variance_ratio_.cumsum()",
+          "- 95% variance bachane wale components rakho.",
+          "## t-SNE / UMAP",
+          "- 2D plot ke liye. Distances/cluster sizes ko literally mat lo; perplexity badal kar dekho.",
+          "## Anomaly detection",
+          "$ IsolationForest(contamination=0.01, random_state=0).fit_predict(X)  # -1 = anomaly",
+          "- Fraud, sensor faults, server logs.",
+          "## Autoencoder (PyTorch)",
+          "$ enc = nn.Sequential(nn.Linear(784, 32), nn.ReLU()); dec = nn.Sequential(nn.Linear(32, 784), nn.Sigmoid())",
+          "- Loss = reconstruction (MSE). Reconstruction error bada = anomaly.",
+          "## Practice",
+          "- Customer data ko scale karo, PCA se 2D mein dikhao, GMM se segments banao aur har segment ko ek naam do."
+        ],
+        "def": "A Gaussian Mixture Model clusters data as a mix of Gaussian distributions, PCA reduces dimensions by keeping directions of most variance, anomaly detection finds rare unusual points, and an autoencoder is a neural network that compresses and reconstructs data."
+      },
+      {
+        "t": "Evaluation: CV, metrics aur data leakage",
+        "d": "Train/test split, cross-validation, overfitting, sahi metrics, leakage pakadna.",
+        "k": [
+          "Test set sirf ek baar",
+          "Leakage = jhoota achha score",
+          "Metric business se chuno"
+        ],
+        "c": "cross_val_score(pipe, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=0), scoring=\"f1\").mean()",
+        "q": [
+          "Data leakage kya hai?",
+          "Train ke time aisi info jo prediction ke waqt milti nahi (future data, target ka copy, test ka stats scaling mein). Score jhootha achha aata hai, production mein girta hai."
+        ],
+        "q2": [
+          "Accuracy kab bekaar hai?",
+          "Imbalanced classes mein: 99% negatives ho to \"sab negative\" bolne par 99% accuracy. Precision/recall/F1/PR-AUC dekho."
+        ],
+        "x": "Zyadatar ML project \"accha model\" nahi, \"galat evaluation\" se fail hote hain.",
+        "cp": [
+          "Stratified K-fold chalaya",
+          "Confusion matrix padhi",
+          "Ek leakage example pakda aur theek kiya"
+        ],
+        "n": [
+          "## Split",
+          "- Train / validation / test. Time series mein time ke hisaab se split.",
+          "## Cross-validation",
+          "- K-fold, stratified K-fold. Model chunne ke liye, test set final check ke liye.",
+          "## Metrics",
+          "- Classification: precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix. Regression: MAE, RMSE, R2.",
+          "## Overfitting / underfitting",
+          "- Train score >> val score = overfit. Dono kharab = underfit.",
+          "## Data leakage",
+          "- Scaling/imputation poore data par fit, target se bani feature, duplicate rows, future info."
+        ],
+        "f": [
+          "## Sahi split",
+          "$ Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)",
+          "## Pipeline se leakage roko",
+          "$ pipe = Pipeline([(\"sc\", StandardScaler()), (\"m\", LogisticRegression())]); cross_val_score(pipe, X, y, cv=5)",
+          "- Scaler har fold ke train par hi fit hota hai.",
+          "## Metrics ka matlab",
+          "- **Precision:** jo positive bola unme se sahi kitne. **Recall:** asli positives mein se kitne pakde. **F1:** dono ka balance.",
+          "$ classification_report(yte, pred); confusion_matrix(yte, pred)",
+          "- Fraud/cancer: recall zaroori. Spam: precision zaroori.",
+          "## Threshold",
+          "- 0.5 magic nahi. PR curve se business ke hisaab se threshold chuno.",
+          "## Learning curve",
+          "- Data badhane se val score badhta hai? Haan to data lao. Nahi to model/features badlo.",
+          "## Leakage ke red flags",
+          "- Score \"too good to be true\", ek feature bahut zyada important, production mein girna.",
+          "## Error analysis",
+          "- Galat predictions ko dekho: kis type ke samples par fail? Wahi se agla improvement milta hai.",
+          "## Practice",
+          "- **Project:** house price ya churn predict karo. Baseline -> model -> CV -> error analysis, aur 5 sabse bade errors explain karo."
+        ],
+        "def": "Cross-validation splits data into folds and rotates the validation fold to estimate performance reliably. Metrics quantify results, and data leakage is when information from outside the training data (such as test data or the target) enters training, giving falsely high performance."
+      },
+      {
+        "t": "Metrics aur validation A-Z",
+        "d": "Accuracy, precision, recall, F1, ROC-AUC, log loss, confusion matrix, K-Fold, LOOCV, tuning.",
+        "k": [
+          "Imbalanced data mein accuracy dhokha",
+          "Log loss confidence ko bhi penalize karta hai",
+          "LOOCV chhote data ke liye"
+        ],
+        "c": "log_loss(y_true, y_prob); roc_auc_score(y_true, y_prob); cross_val_score(m, X, y, cv=LeaveOneOut())",
+        "q": [
+          "ROC-AUC kya batata hai?",
+          "Random positive ko random negative se upar rank karne ki sambhavna. 0.5 = random, 1.0 = perfect. Threshold se independent."
+        ],
+        "q2": [
+          "K-Fold vs LOOCV?",
+          "K-Fold data ko k hisson mein baantta (k baar train). LOOCV mein har sample ek baar test: chhote data par kam bias par bahut mehnga."
+        ],
+        "x": "Galat metric = galat model chuna jayega, chahe code kitna bhi achha ho.",
+        "cp": [
+          "Confusion matrix haath se bhari",
+          "Log loss aur accuracy ka farak dekha",
+          "Grid ya random search chalaya"
+        ],
+        "n": [
+          "## Classification metrics",
+          "- Accuracy, Precision, Recall, F1, ROC-AUC, Log Loss, Confusion Matrix.",
+          "## Regression metrics",
+          "- MAE, MSE/RMSE, R2.",
+          "## Validation",
+          "- Hold-out, K-Fold, Stratified K-Fold, LOOCV, time-series split.",
+          "## Tuning",
+          "- Grid search, random search, Bayesian (Optuna)."
+        ],
+        "f": [
+          "## Confusion matrix",
+          "- Definition: predictions vs asli ki table: TP, FP, FN, TN. Example: 100 mein 10 positive; model ne 8 pakde, 5 galat positive bole -> TP=8, FN=2, FP=5, TN=85.",
+          "## Accuracy",
+          "- (TP+TN)/total = 93%. Imbalanced mein bharosa mat karo.",
+          "## Precision / Recall / F1",
+          "- Precision = TP/(TP+FP) = 8/13 = 0.62. Recall = TP/(TP+FN) = 8/10 = 0.8. F1 = dono ka harmonic mean = 0.70.",
+          "$ precision_score(y, p); recall_score(y, p); f1_score(y, p)",
+          "## ROC-AUC",
+          "- ROC: har threshold par TPR vs FPR. AUC = us curve ke neeche ka area. Imbalanced mein PR-AUC behtar.",
+          "$ roc_auc_score(y, model.predict_proba(X)[:, 1])",
+          "## Log loss",
+          "- Definition: sahi class ki probability ka -log. Confident galat jawab ko bahut saza.",
+          "- Example: asli 1, model ne 0.9 -> loss 0.105; model ne 0.1 -> loss 2.30.",
+          "$ log_loss(y, probs)",
+          "## Regression metrics",
+          "- MAE: average |error| (outliers ke liye robust). RMSE: bade errors ko zyada saza. R2: variance kitna explain hua.",
+          "## K-Fold aur LOOCV",
+          "$ cross_val_score(model, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=0))",
+          "$ cross_val_score(model, X, y, cv=LeaveOneOut())  # n baar train, sirf chhote data par",
+          "## Hyperparameter tuning",
+          "$ GridSearchCV(SVC(), {\"C\": [0.1, 1, 10], \"gamma\": [\"scale\", 0.1]}, cv=5, scoring=\"f1\").fit(X, y)",
+          "$ RandomizedSearchCV(model, dists, n_iter=30, cv=5)  # bade space mein tez",
+          "- Test set par tuning kabhi nahi: CV ke andar karo.",
+          "## Practice",
+          "- Ek imbalanced dataset par accuracy, F1, PR-AUC aur log loss nikalo aur batao kaunsa metric kya chhupa raha tha."
+        ],
+        "def": "Classification metrics include accuracy, precision, recall, F1, ROC-AUC and the confusion matrix, while regression uses MAE, MSE, RMSE and R-squared. Choose the metric by the cost of errors, for example recall for disease screening, and validate with held-out data."
+      }
+    ],
+    "gate": [
+      "Train/val/test aur CV sahi se kiya",
+      "Leakage ka ek example samjha sakta hoon",
+      "Ek model ko honestly evaluate karke errors explain kiye",
+      "Preprocessing pipeline (impute + encode + scale) banayi",
+      "Confusion matrix, log loss aur ROC-AUC ka matlab example ke saath bata sakta hoon"
+    ],
+    "proj": "House prices ya customer churn predict karo aur errors explain karo."
+  },
+  {
+    "n": 3,
+    "col": "var(--c3)",
+    "goal": "Neural networks, PyTorch, CNN aur sequence models.",
+    "gate": [
+      "Training loop PyTorch mein bina copy ke likha",
+      "Overfit ko diagnose karke 2 tarike se theek kiya",
+      "Ek CNN fine-tune kiya (transfer learning)",
+      "Ek RL environment (CartPole/FrozenLake) solve kiya"
+    ],
+    "proj": "PyTorch mein image classifier (CIFAR-10/custom) jisme augmentation aur proper eval ho.",
+    "title": "4. Deep learning",
+    "weeks": "Month 5-6 (Week 17-24)",
+    "tasks": [
+      {
+        "t": "NN blocks: perceptron, forward prop, GRU aur GAN",
+        "d": "Perceptron/MLP, forward propagation, activations, loss functions, GRU aur GAN ki definition + example.",
+        "k": [
+          "Perceptron = weighted sum + activation",
+          "Forward prop = input se output",
+          "GAN: generator vs discriminator"
+        ],
+        "c": "y = relu(X @ W1 + b1) @ W2 + b2  # 2-layer forward pass",
+        "q": [
+          "Activation function kyun?",
+          "Bina activation har layer linear hoti, poora network ek linear map ban jaata. ReLU/sigmoid nonlinearity dete hain jisse complex patterns seekhe jaate hain."
+        ],
+        "q2": [
+          "GAN kaise kaam karta hai?",
+          "Generator fake data banata, discriminator real vs fake pehchanta. Dono ek-doosre ko behtar karte hain jab tak fake real jaisa na lage."
+        ],
+        "x": "Har bada model bas inhi blocks ko bade scale par jodta hai.",
+        "cp": [
+          "Perceptron NumPy mein likha",
+          "Forward pass haath se compute kiya",
+          "Simple GAN ya GRU model chalaya"
+        ],
+        "n": [
+          "## Perceptron aur MLP",
+          "- Ek neuron: `y = f(w.x + b)`. Kai layers = Multi-Layer Perceptron.",
+          "## Forward propagation",
+          "- Input layer-dar-layer guzarta hai output tak.",
+          "## Activation functions",
+          "- ReLU, sigmoid, tanh, softmax, GELU.",
+          "## Loss functions",
+          "- MSE (regression), cross-entropy (classification).",
+          "## GRU / LSTM",
+          "- Sequence ke liye gated RNN: purani information rakhna/bhoolna seekhte hain.",
+          "## GAN",
+          "- Generator + discriminator ka khel; image generation."
+        ],
+        "f": [
+          "## Perceptron",
+          "- Definition: ek neuron jo inputs ka weighted sum leke activation lagata hai.",
+          "- Example: AND gate: w=[1,1], b=-1.5, step activation.",
+          "$ out = 1 if (w @ x + b) > 0 else 0",
+          "## Forward propagation",
+          "- Example: 2 inputs, 1 hidden (2 neurons), 1 output.",
+          "$ h = np.maximum(0, X @ W1 + b1); out = 1 / (1 + np.exp(-(h @ W2 + b2)))",
+          "## Activation functions",
+          "- **ReLU** max(0, x): default hidden layers. **Sigmoid** 0-1: binary output. **tanh** -1 se 1. **Softmax**: multi-class probabilities.",
+          "## Loss functions",
+          "- MSE: `((y - p)**2).mean()`. Binary cross-entropy: `-(y*log p + (1-y)*log(1-p))`. Categorical CE: softmax ke saath.",
+          "## Backprop (yaad)",
+          "- Forward ka loss -> chain rule se peeche gradients -> optimizer step. (Details: Neural networks wale topic mein.)",
+          "## GRU",
+          "- Definition: LSTM ka simplified roop; **update gate** (kitna purana rakhna) aur **reset gate** (kitna bhoolna). Kam parameters, tez.",
+          "$ nn.GRU(input_size=16, hidden_size=32, batch_first=True)",
+          "- Example: stock/sensor/text sequence ka agla step predict karna.",
+          "## LSTM vs GRU",
+          "- LSTM: 3 gates + cell state. GRU: 2 gates. Performance aksar similar; GRU chhote data par tez.",
+          "## GAN",
+          "- Definition: do networks ka min-max game: `min_G max_D  E[log D(real)] + E[log(1 - D(G(z)))]`.",
+          "- Example: noise z se face images banana.",
+          "$ fake = G(torch.randn(64, 100)); d_loss = bce(D(real), 1) + bce(D(fake.detach()), 0); g_loss = bce(D(fake), 1)",
+          "- Problems: mode collapse, unstable training. Aaj image generation mein diffusion zyada common.",
+          "## Practice",
+          "- NumPy mein XOR solve karne wala 2-layer network banao, phir PyTorch mein ek chhota GAN (MNIST) chalao."
+        ],
+        "def": "A perceptron is a single neuron computing a weighted sum plus bias through an activation. Forward propagation passes inputs through layers to get a prediction, a GRU is a gated recurrent unit for sequences, and a GAN trains a generator and a discriminator against each other to produce realistic data."
+      },
+      {
+        "t": "Neural networks aur PyTorch",
+        "d": "Layers, activations, loss, optimizer, training loop.",
+        "k": [
+          "Forward, loss, backward, step",
+          "ReLU hidden layers mein standard",
+          "`zero_grad()` mat bhoolo"
+        ],
+        "c": "loss = F.cross_entropy(model(x), y); loss.backward(); opt.step(); opt.zero_grad()",
+        "q": [
+          "Activation function kyun?",
+          "Non-linearity ke bina saari layers ek linear function ban jaati hain."
+        ],
+        "q2": [
+          "Vanishing gradient?",
+          "Gehre network mein gradients bahut chhote ho jaate hain aur early layers seekh nahi paati. ReLU, residuals, normalization se kam hota hai."
+        ],
+        "x": "Training loop ek baar haath se likho, phir frameworks par bharosa karo.",
+        "cp": [
+          "MNIST par loop likha",
+          "Loss curve plot ki",
+          "GPU/CPU device sambhala"
+        ],
+        "n": [
+          "## Neural network",
+          "- Neuron: `output = activation(w.x + b)`. Layers stack karo.",
+          "## Activations",
+          "- ReLU (hidden), sigmoid (binary output), softmax (multi-class), tanh.",
+          "## Loss",
+          "- Regression: MSE. Classification: cross-entropy.",
+          "## Optimizers",
+          "- SGD, Adam (default achha).",
+          "## Training loop",
+          "- Forward, loss, `zero_grad`, backward, step.",
+          "## Regularization",
+          "- Dropout, weight decay, early stopping, batch norm.",
+          "> Pehle ek batch par overfit karke dekho."
+        ],
+        "f": [
+          "## Poora PyTorch loop",
+          "$ for xb, yb in loader: opt.zero_grad(); loss = F.cross_entropy(model(xb), yb); loss.backward(); opt.step()",
+          "## Validation",
+          "$ model.eval(); with torch.no_grad(): val = sum(F.cross_entropy(model(x), y) for x, y in val_loader)",
+          "## Initialization",
+          "- Kaiming/Xavier. Bura init training atka sakta hai.",
+          "## Vanishing/exploding gradients",
+          "- Gehre nets mein. Fix: ReLU, residual connections, normalization, gradient clipping.",
+          "$ torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)",
+          "## Batch size aur LR",
+          "- Bada batch = stable par kam generalization. LR sabse sensitive.",
+          "## Learning rate schedule",
+          "- Warmup, cosine decay.",
+          "## Overfit sanity check",
+          "- 10 samples par loss ~0 tak jaana chahiye.",
+          "## Checkpoints",
+          "$ torch.save({\"model\": model.state_dict(), \"opt\": opt.state_dict()}, \"ckpt.pt\")",
+          "## Mixed precision",
+          "- `torch.autocast` se tez aur kam memory.",
+          "## Practice",
+          "- MNIST par MLP, phir CNN, accuracy aur training time compare karo.",
+          "> Interview: \"Dropout kya karta hai?\" Training mein random neurons band karke overfit kam karta hai."
+        ],
+        "def": "A neural network is layers of neurons with nonlinear activations, trained by backpropagation, which computes gradients of the loss and updates weights with an optimizer. PyTorch is a deep learning framework with tensors and automatic differentiation."
+      },
+      {
+        "t": "DL libraries: PyTorch, TensorFlow aur Keras",
+        "d": "Teen frameworks ka farak aur ek hi model teeno mein.",
+        "k": [
+          "PyTorch research/industry mein aam",
+          "Keras = high-level API",
+          "Concepts same hain, syntax alag"
+        ],
+        "c": "model = keras.Sequential([layers.Dense(64, activation=\"relu\"), layers.Dense(1, activation=\"sigmoid\")])",
+        "q": [
+          "PyTorch vs TensorFlow?",
+          "PyTorch: dynamic graph, Pythonic, research aur ab industry mein bhi common. TensorFlow: mature production tooling (TF Serving, TFLite). Dono autograd aur GPU dete hain."
+        ],
+        "q2": [
+          "Keras kya hai?",
+          "High-level deep learning API (ab multi-backend: TF, JAX, PyTorch). Kam code mein model banao, `compile` aur `fit`."
+        ],
+        "x": "Ek framework achhe se seekho; doosra us se 2 din mein aa jaata hai.",
+        "cp": [
+          "Ek model PyTorch mein train kiya",
+          "Wahi model Keras mein banaya",
+          "Model save aur load kiya"
+        ],
+        "n": [
+          "## PyTorch",
+          "- Tensors, autograd, `nn.Module`, `DataLoader`. Explicit training loop.",
+          "## TensorFlow",
+          "- Tensors, `tf.function`, `tf.data`, SavedModel, TF Lite (mobile), TF Serving.",
+          "## Keras",
+          "- `Sequential`/Functional API, `compile`, `fit`, callbacks.",
+          "## scikit-learn",
+          "- Classical ML (deep learning nahi), preprocessing aur pipelines ke liye saath mein."
+        ],
+        "f": [
+          "## PyTorch",
+          "- Definition: dynamic computation graph wala framework. Example:",
+          "$ model = nn.Sequential(nn.Linear(10, 64), nn.ReLU(), nn.Linear(64, 1)); opt = torch.optim.Adam(model.parameters(), 1e-3)",
+          "$ for x, y in loader: loss = F.binary_cross_entropy_with_logits(model(x).squeeze(), y); opt.zero_grad(); loss.backward(); opt.step()",
+          "## Keras",
+          "- Definition: high-level API, kam boilerplate. Example:",
+          "$ model.compile(optimizer=\"adam\", loss=\"binary_crossentropy\", metrics=[\"accuracy\"]); model.fit(X, y, epochs=10, validation_split=0.2)",
+          "## TensorFlow",
+          "- Definition: Google ka framework, production tooling. Example:",
+          "$ ds = tf.data.Dataset.from_tensor_slices((X, y)).shuffle(1000).batch(32)",
+          "$ model.save(\"model.keras\"); tf.keras.models.load_model(\"model.keras\")",
+          "## Callbacks (Keras)",
+          "$ callbacks=[EarlyStopping(patience=3, restore_best_weights=True), ModelCheckpoint(\"best.keras\")]",
+          "## Save aur load",
+          "$ torch.save(model.state_dict(), \"m.pt\"); model.load_state_dict(torch.load(\"m.pt\"))",
+          "## Kab kya",
+          "- Research, Hugging Face, LLMs: PyTorch. Mobile/edge ya purana TF code: TensorFlow/Keras. Jaldi prototype: Keras.",
+          "## scikit-learn ka role",
+          "- Preprocessing, metrics, splits, classical models: deep learning ke saath bhi use hota hai.",
+          "## Practice",
+          "- Same MNIST classifier PyTorch aur Keras dono mein banao aur lines of code aur accuracy compare karo."
+        ],
+        "def": "PyTorch uses dynamic computation graphs and is popular for research, TensorFlow is Google's framework with strong production tooling, and Keras is a high-level API for building models quickly on top of TensorFlow."
+      },
+      {
+        "t": "CNNs aur computer vision",
+        "d": "Convolution, pooling, transfer learning, augmentation.",
+        "k": [
+          "Weight sharing se kam parameters",
+          "Pretrained model fine-tune karo",
+          "Augmentation overfit rokta hai"
+        ],
+        "c": "model = torchvision.models.resnet18(weights=\"DEFAULT\")",
+        "q": [
+          "Convolution kya karta hai?",
+          "Chhota filter image par slide hoke local patterns (edges, textures) pakadta hai."
+        ],
+        "q2": [
+          "Transfer learning kyun?",
+          "Pretrained features reuse hote hain, kam data aur kam waqt mein achha result milta hai."
+        ],
+        "x": "Apne data par ResNet fine-tune karna aksar scratch se behtar hota hai.",
+        "cp": [
+          "Pretrained model fine-tune kiya",
+          "Augmentation lagaya",
+          "Confusion matrix dekhi"
+        ],
+        "n": [
+          "## CNN",
+          "- Convolution: chhote filters image par slide karke edges, textures, shapes pakadte hain.",
+          "- Pooling: size kam, robustness.",
+          "- Weight sharing: kam parameters.",
+          "## Famous models",
+          "- LeNet, AlexNet, VGG, ResNet (skip connections), EfficientNet.",
+          "## Transfer learning",
+          "- Pretrained model ke weights lo, last layers apne data par train karo.",
+          "## Augmentation",
+          "- Flip, crop, color jitter.",
+          "## Tasks",
+          "- Classification, detection (YOLO), segmentation.",
+          "> Chhote data par fine-tuning scratch training se behtar."
+        ],
+        "f": [
+          "## Conv layer",
+          "- Input C x H x W, kernel k x k, output feature maps. Padding aur stride se size control.",
+          "## Output size",
+          "- `(H + 2p - k) / s + 1`.",
+          "## ResNet ka idea",
+          "- Skip connection `y = F(x) + x` gradient ko aasani se beh dene deta hai.",
+          "## Fine-tuning",
+          "$ for p in model.parameters(): p.requires_grad = False   # backbone freeze",
+          "$ model.fc = torch.nn.Linear(model.fc.in_features, num_classes)",
+          "- Pehle sirf head train karo, phir kuch layers unfreeze karke chhote LR par.",
+          "## Normalization",
+          "- Pretrained model ke mean/std se normalize karo, warna accuracy girti hai.",
+          "## Detection",
+          "- Bounding boxes + class. Metrics: IoU, mAP.",
+          "## Segmentation",
+          "- Har pixel ka class. U-Net.",
+          "## Debugging vision",
+          "- Predictions ko images par draw karo, galtiyan dekho.",
+          "## Practice",
+          "- Cats vs dogs par ResNet18 fine-tune karo aur Grad-CAM se dekho model kahan dekh raha hai.",
+          "> Interview: \"Transfer learning kyun?\" Kam data aur kam waqt mein pretrained features reuse hote hain."
+        ],
+        "def": "A convolutional neural network applies learnable filters that detect local patterns such as edges, with pooling to reduce size, and is the standard approach for images. Computer vision tasks include classification, detection and segmentation."
+      },
+      {
+        "t": "Sequence models: RNN se Transformer tak",
+        "d": "Attention aur transformer, modern AI ki neev.",
+        "k": [
+          "Self-attention har token ko baaki se jodta hai",
+          "Positional encoding order batata hai",
+          "Parallel training RNN se tez"
+        ],
+        "c": "attn = softmax(Q @ K.T / sqrt(d)) @ V",
+        "q": [
+          "Attention kya hai?",
+          "Har token apne liye baaki tokens ka weighted mix banata hai, weights relevance se aate hain."
+        ],
+        "q2": [
+          "Transformer RNN se behtar kyun?",
+          "Parallel computation aur lambi-doori ke relations behtar pakadta hai."
+        ],
+        "x": "Attention formula ek baar scratch se likho, baaki sab samajh aa jaayega.",
+        "cp": [
+          "Attention scratch likha",
+          "Q, K, V ka matlab samjha",
+          "Context length ki limit samjhi"
+        ],
+        "n": [
+          "## RNN/LSTM",
+          "- Sequence ko ek-ek step padhte hain. Lambi doori mein yaad kamzor.",
+          "## Attention",
+          "- Har token baaki tokens ko dekhkar weighted mix banata hai.",
+          "## Transformer",
+          "- Self-attention + feed-forward + residual + layer norm. Parallel training.",
+          "## Q, K, V",
+          "- Query: kya dhundh raha hoon. Key: mere paas kya hai. Value: kya dunga.",
+          "## Positional encoding",
+          "- Order ki jankari.",
+          "## Variants",
+          "- Encoder-only (BERT), decoder-only (GPT), encoder-decoder (T5).",
+          "> Attention formula ek baar scratch likho."
+        ],
+        "f": [
+          "## Self-attention formula",
+          "$ attn = softmax(Q @ K.T / sqrt(d_k)) @ V",
+          "- `sqrt(d_k)` se divide karna scores ko bada hone se rokta hai.",
+          "## Multi-head",
+          "- Kai alag attention heads alag relations seekhte hain, phir jod diye jaate hain.",
+          "## Causal mask",
+          "- GPT jaise models mein token sirf pichle tokens dekh sakta hai.",
+          "## Complexity",
+          "- Attention O(n^2) sequence length mein. Isliye long context mehnga.",
+          "## Tokenization",
+          "- BPE/WordPiece: words ko subwords mein todna.",
+          "## Embeddings",
+          "- Token ko vector. Similar meaning ke vectors paas.",
+          "## Pretraining",
+          "- Next-token prediction (GPT), masked language modeling (BERT).",
+          "## Scaling",
+          "- Zyada data, parameters, compute = behtar (scaling laws), par ek had tak.",
+          "## Practice",
+          "- Ek chhota attention head NumPy/PyTorch mein likho aur attention weights heatmap karo.",
+          "> Interview: \"Transformer RNN se behtar kyun?\" Parallelism aur long-range dependencies."
+        ],
+        "def": "An RNN processes sequences step by step with a hidden state, LSTM and GRU add gates to remember long-range information, and a Transformer replaces recurrence with self-attention, letting every token attend to all others in parallel, which powers modern LLMs."
+      },
+      {
+        "t": "Training practice: debugging aur tuning",
+        "d": "Learning rate, batch size, schedulers, reproducibility.",
+        "k": [
+          "Pehle ek batch par overfit karo",
+          "Learning rate sabse zaroori knob",
+          "Seed aur logging"
+        ],
+        "c": "torch.manual_seed(42); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=50)",
+        "q": [
+          "Loss nahi gir raha, kya karoge?",
+          "LR check, data/labels check, ek batch overfit, gradients print, normalization."
+        ],
+        "q2": [
+          "Batch norm kya karta hai?",
+          "Layer inputs ko normalize karke training stable aur tez banata hai."
+        ],
+        "x": "Wandb ya TensorBoard se experiments track karo.",
+        "cp": [
+          "Ek batch overfit karke bug pakda",
+          "LR sweep chalaya",
+          "Experiment logs rakhe"
+        ],
+        "n": [
+          "## Debugging order",
+          "Data, loss, learning rate, model.",
+          "## Sanity checks",
+          "- Ek batch overfit.",
+          "- Labels shuffle karke dekho (loss kam nahi hona chahiye).",
+          "- Initial loss: `ln(num_classes)` ke kareeb.",
+          "## Learning rate",
+          "- Sabse zaroori. LR finder, warmup.",
+          "## Tracking",
+          "- Weights & Biases, TensorBoard, MLflow.",
+          "## Reproducibility",
+          "- Seeds, deterministic flags, config files.",
+          "## Loss na gire",
+          "- LR, data/labels, `zero_grad`, normalization, bug in loss.",
+          "> Experiments track nahi kiye to wo hue hi nahi."
+        ],
+        "f": [
+          "## Initial loss check",
+          "- 10 classes mein shuru ka loss ~2.3 (ln 10) hona chahiye. Bahut alag ho to bug.",
+          "## Gradient check",
+          "$ for n, p in model.named_parameters(): print(n, p.grad.abs().mean())",
+          "- Sab zero ya NaN hon to problem.",
+          "## NaN loss",
+          "- LR kam, gradient clipping, log(0) se bacho, inputs mein NaN check.",
+          "## Overfit vs underfit",
+          "- Train bhi kharab: model bada karo/zyada train. Gap bada: regularize/zyada data.",
+          "## Experiment discipline",
+          "- Ek baar mein ek change. Config save, metrics log.",
+          "## Hyperparameter search",
+          "- Random search grid se aksar behtar. Optuna.",
+          "## Compute",
+          "- GPU memory: batch size kam, mixed precision, gradient accumulation.",
+          "## Profiling",
+          "- Data loading bottleneck? `num_workers` badhao.",
+          "## Practice",
+          "- Ek jaanbujhkar tooti training (LR 100) debug karo aur fix likho.",
+          "> Interview: \"Training loss gir raha, validation badh raha?\" Overfitting: regularize, augment, early stop."
+        ],
+        "def": "Training practice includes monitoring loss curves, starting by overfitting a small batch, tuning learning rate and batch size, using regularization (dropout, weight decay, early stopping) and checking data and gradients when training fails."
+      },
+      {
+        "t": "Reinforcement learning",
+        "d": "Agent, reward, Q-learning, DQN, policy gradient, actor-critic.",
+        "k": [
+          "Agent action leta hai, reward milta hai",
+          "Exploration vs exploitation",
+          "Reward design galat to agent cheat karta hai"
+        ],
+        "c": "Q[s, a] += alpha * (r + gamma * Q[s2].max() - Q[s, a])",
+        "q": [
+          "Q-learning kya hai?",
+          "Har (state, action) ki expected future reward (Q value) seekhna. Update: Q ko reward + discounted best next Q ki taraf khiskana."
+        ],
+        "q2": [
+          "Exploration vs exploitation?",
+          "Exploration: naye actions try karna. Exploitation: ab tak ka best action lena. Epsilon-greedy dono ka balance deta hai."
+        ],
+        "x": "LLMs ko human feedback se align karne (RLHF) ka base RL hai.",
+        "cp": [
+          "Gymnasium environment chalaya",
+          "Q-table se chhota game solve kiya",
+          "DQN ya policy gradient ka idea samjhaya"
+        ],
+        "n": [
+          "## Basics",
+          "- Agent, environment, state, action, reward, policy, episode, discount factor (gamma).",
+          "## Value-based",
+          "- Q-learning, DQN (neural net se Q approx, replay buffer, target network).",
+          "## Policy-based",
+          "- Policy gradient (REINFORCE): policy ko seedha optimize.",
+          "## Actor-Critic",
+          "- Actor policy deta hai, critic value batata hai (A2C, PPO).",
+          "> PPO aaj sabse common practical algorithm hai (robotics, RLHF)."
+        ],
+        "f": [
+          "## MDP ka idea",
+          "- State -> action -> naya state + reward. Goal: total discounted reward `sum(gamma^t * r_t)` max karna.",
+          "## Q-learning (tabular)",
+          "$ env = gym.make(\"FrozenLake-v1\"); Q = np.zeros((env.observation_space.n, env.action_space.n))",
+          "$ Q[s, a] += 0.1 * (r + 0.99 * Q[s2].max() - Q[s, a])",
+          "## Epsilon-greedy",
+          "$ a = env.action_space.sample() if np.random.rand() < eps else Q[s].argmax()",
+          "- eps ko dheere dheere ghatao.",
+          "## DQN",
+          "- Neural net Q(s, a) approximate karta hai. **Replay buffer** (purane experiences random sample) aur **target network** (stable targets) training ko stable karte hain.",
+          "## Policy gradient",
+          "- Achhe returns wale actions ki probability badhao: `loss = -log_prob * return`. High variance, isliye baseline/critic.",
+          "## Actor-Critic aur PPO",
+          "- PPO policy ko ek step mein zyada badalne se rokta hai (clipping): stable aur popular. `stable-baselines3` se try karo.",
+          "## Challenges",
+          "- Sparse reward, sample inefficiency, reward hacking, simulation se real world gap.",
+          "## RLHF connection",
+          "- LLM ke answers par human preference se reward model, phir PPO/DPO se model ko align.",
+          "## Practice",
+          "- FrozenLake ya CartPole solve karo (Q-learning ya `stable-baselines3` PPO), reward curve plot karo."
+        ],
+        "def": "Reinforcement learning trains an agent to take actions in an environment to maximize cumulative reward. Key concepts are state, action, reward, policy and the exploration-exploitation trade-off; Q-learning learns the value of actions."
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "col": "var(--c4)",
+    "goal": "LLM ko use, adapt aur evaluate karna.",
+    "gate": [
+      "Prompting, structured output aur tool use kiya",
+      "RAG pipeline ka retrieval quality measure kiya",
+      "Fine-tuning vs RAG vs prompting ka decision explain kar sakta hoon"
+    ],
+    "proj": "Documents par RAG app jisme evals aur citations hon.",
+    "title": "5. LLMs aur generative AI",
+    "weeks": "Month 7-8 (Week 25-32)",
+    "tasks": [
+      {
+        "t": "NLP basics aur Explainable AI",
+        "d": "Tokenization, stemming/lemmatization, TF-IDF aur SHAP/LIME se model explain karna.",
+        "k": [
+          "Lemma stem se saaf hota hai",
+          "TF-IDF = word ka weight",
+          "Accuracy ke saath explanation bhi do"
+        ],
+        "c": "TfidfVectorizer(ngram_range=(1,2), min_df=2).fit_transform(texts)",
+        "q": [
+          "Stemming vs lemmatization?",
+          "Stemming rules se kaat deta hai (studies -> studi). Lemmatization dictionary se asli base word deta hai (studies -> study). Lemma behtar par slow."
+        ],
+        "q2": [
+          "SHAP kya batata hai?",
+          "Har feature ne ek prediction ko kitna upar/neeche kiya (Shapley values). Local (ek prediction) aur global (overall) dono explanation."
+        ],
+        "x": "Banking/health mein \"kyun\" batana zaroori hai. Explainability trust aur debugging dono deti hai.",
+        "cp": [
+          "Text ko clean aur tokenize kiya",
+          "TF-IDF + LogReg classifier banaya",
+          "SHAP plot se ek prediction explain ki"
+        ],
+        "n": [
+          "## NLP basics",
+          "- Tokenization, lowercase, stopwords, stemming, lemmatization, n-grams.",
+          "## Text representation",
+          "- Bag of words, TF-IDF, embeddings (word2vec, transformer embeddings).",
+          "## Explainable AI",
+          "- Global: feature importance, permutation importance, PDP. Local: SHAP, LIME.",
+          "## Responsible use",
+          "- Explanation correlation dikhati hai, causation nahi."
+        ],
+        "f": [
+          "## Text cleaning",
+          "$ re.sub(r\"[^a-z\\s]\", \"\", text.lower()).split()",
+          "## Stemming vs lemma",
+          "$ PorterStemmer().stem(\"studies\")   # studi",
+          "$ spacy.load(\"en_core_web_sm\")(text)[0].lemma_",
+          "## TF-IDF",
+          "- Jo word is document mein zyada par poore corpus mein kam, uska weight zyada.",
+          "$ clf = make_pipeline(TfidfVectorizer(), LogisticRegression()); clf.fit(train_texts, y)",
+          "## Tokenization (modern)",
+          "- Subword (BPE/WordPiece): \"unhappiness\" -> \"un\", \"happi\", \"ness\". Unknown words ka masla kam.",
+          "## Permutation importance",
+          "$ permutation_importance(model, Xte, yte, n_repeats=10)",
+          "- Ek feature shuffle karo, score kitna girta hai.",
+          "## SHAP",
+          "$ explainer = shap.Explainer(model, Xtr); sv = explainer(Xte[:100]); shap.plots.waterfall(sv[0])",
+          "## LIME",
+          "- Ek prediction ke aas-paas chhota simple model fit karke explain karta hai.",
+          "## Limits",
+          "- Correlated features mein importance bant jaati hai; explanation model ki hai, duniya ki nahi.",
+          "## Practice",
+          "- Reviews ka sentiment classifier banao aur top positive/negative words ya SHAP se dikhao model kya seekha."
+        ],
+        "def": "NLP processes human language, with steps such as tokenization, embeddings and models. Explainable AI makes model decisions understandable, with tools like feature importance, SHAP and LIME."
+      },
+      {
+        "t": "LLM fundamentals aur prompting",
+        "d": "Tokens, context window, temperature, system prompts.",
+        "k": [
+          "Model next token predict karta hai",
+          "Temperature randomness",
+          "Specific prompt = better output"
+        ],
+        "c": "client.messages.create(model=M, max_tokens=500, messages=[...])",
+        "q": [
+          "LLM hallucinate kyun karta hai?",
+          "Wo likely text banata hai, sach nahi. Grounding (RAG, tools) aur evals se kam karte hain."
+        ],
+        "q2": [
+          "Temperature kya hai?",
+          "Sampling ki randomness. 0 ke paas deterministic, zyada par creative."
+        ],
+        "x": "Prompt ek spec hai. Context, constraints, examples do.",
+        "cp": [
+          "Structured JSON output liya",
+          "Temperature ka farq dekha",
+          "System prompt likha"
+        ],
+        "n": [
+          "## LLM kaise kaam karta hai",
+          "Next token predict karta hai. Chhote chhote steps se lamba text banta hai.",
+          "## Tokens aur context window",
+          "- Cost aur limit tokens mein. Context se bahar ki info model ko nahi dikhti.",
+          "## Sampling",
+          "- Temperature (randomness), top-p, max tokens.",
+          "## Prompting",
+          "- System prompt, few-shot examples, step-by-step, output format.",
+          "## Structured output",
+          "- JSON schema / tool use se parseable output.",
+          "## Hallucination",
+          "- Confidently galat. Grounding (RAG/tools) aur evals se kam karo.",
+          "> Prompt ek spec hai."
+        ],
+        "f": [
+          "## API call",
+          "$ r = client.messages.create(model=\"claude-sonnet-5-5\", max_tokens=500, messages=[{\"role\": \"user\", \"content\": \"...\"}])",
+          "## System prompt",
+          "- Role, rules, format, tone. Chhota aur specific.",
+          "## Few-shot",
+          "- 2-3 achhe examples input-output ke.",
+          "## Chain of thought",
+          "- Model ko sochne ki jagah do, par final answer alag format mein.",
+          "## Structured output",
+          "- Schema do aur validate karo (Pydantic).",
+          "## Streaming",
+          "- UX ke liye token-by-token dikhao.",
+          "## Cost aur latency",
+          "- Input + output tokens. Prompt caching, chhota model easy tasks ke liye.",
+          "## Safety",
+          "- Prompt injection, PII, jailbreak. Output validation.",
+          "## Prompt iteration",
+          "- Eval set ke saath badlo, andaze se nahi.",
+          "## Practice",
+          "- Ek classification task 3 prompts se karo aur eval set par accuracy compare karo.",
+          "> Interview: \"Temperature 0 se deterministic?\" Lagbhag, par hamesha nahi."
+        ],
+        "def": "A large language model is a Transformer trained on huge text to predict the next token. Tokens are the units it reads, the context window limits input size, and prompting guides its behavior; temperature controls randomness."
+      },
+      {
+        "t": "RAG: embeddings aur vector search",
+        "d": "Apne documents par LLM se jawab dilwana.",
+        "k": [
+          "Chunk, embed, retrieve, generate",
+          "Retrieval quality alag measure karo",
+          "Hybrid (keyword + vector) aksar behtar"
+        ],
+        "c": "hits = index.query(embed(q), top_k=5)",
+        "q": [
+          "RAG kab fine-tuning se behtar?",
+          "Jab knowledge badalta rehta ho ya source citations chahiye."
+        ],
+        "q2": [
+          "Chunking mein kya dhyan?",
+          "Size aur overlap, semantic boundaries; bahut chhota context khota hai, bahut bada noise."
+        ],
+        "x": "Zyadatar RAG ki galtiyan retrieval mein hoti hain, model mein nahi.",
+        "cp": [
+          "Mini RAG banaya",
+          "Recall@k nikala",
+          "Citations dikhaye"
+        ],
+        "n": [
+          "## RAG kya",
+          "Retrieve relevant documents, phir LLM ko context ke roop mein do.",
+          "## Pipeline",
+          "- Ingest, chunk, embed, store (vector DB), retrieve, rerank, generate, cite.",
+          "## Chunking",
+          "- Size/overlap, semantic boundaries.",
+          "## Embeddings",
+          "- Text ko vector; cosine similarity.",
+          "## Retrieval",
+          "- Vector, keyword (BM25), hybrid, reranker.",
+          "## Evaluation",
+          "- Retrieval: recall@k, MRR. Generation: faithfulness, relevance.",
+          "## Failure modes",
+          "- Galat chunk, chunk ke beech ki info kati, outdated docs.",
+          "> Pehle retrieved chunks dekho."
+        ],
+        "f": [
+          "## Ingest aur chunk",
+          "$ chunks = [text[i:i + 800] for i in range(0, len(text), 700)]   # 100 overlap",
+          "## Embed aur store",
+          "$ vecs = embed(chunks); index.upsert(zip(ids, vecs, metadata))",
+          "## Retrieve",
+          "$ hits = index.query(embed(question), top_k=5)",
+          "## Prompt",
+          "- \"Sirf diye context se jawab do. Nahi mila to batao. Source cite karo.\"",
+          "## Hybrid search",
+          "- BM25 exact terms (naam, ids) ke liye, vector meaning ke liye. Dono mila do.",
+          "## Reranking",
+          "- Top-50 layo, cross-encoder se top-5 chuno.",
+          "## Metadata filters",
+          "- User, date, document type se filter.",
+          "## Evals",
+          "- Sawaal + sahi source set banao. Recall@k nikalo pehle, generation baad mein.",
+          "## Advanced",
+          "- Query rewriting, multi-hop, parent-document retrieval, GraphRAG.",
+          "## Practice",
+          "- 20 PDFs par RAG banao, 30 sawaalon ka eval set, recall@5 report.",
+          "> Interview: \"RAG vs fine-tuning?\" Knowledge badalta ho ya citations chahiye to RAG."
+        ],
+        "def": "RAG retrieves relevant documents using embeddings (vectors capturing meaning) and similarity search in a vector database, then gives them to the LLM to ground its answer in your data, reducing hallucination."
+      },
+      {
+        "t": "Fine-tuning aur adaptation",
+        "d": "LoRA/PEFT, kab zaroori, kab nahi.",
+        "k": [
+          "Style/format ke liye fine-tune, knowledge ke liye RAG",
+          "LoRA kam memory mein",
+          "Data quality sabse zaroori"
+        ],
+        "c": "peft_model = get_peft_model(base, LoraConfig(r=8))",
+        "q": [
+          "LoRA kya hai?",
+          "Poore weights ke bajay chhoti low-rank matrices train hoti hain, saste mein adaptation."
+        ],
+        "q2": [
+          "Fine-tuning kab nahi?",
+          "Jab prompt/RAG se kaam ho jaaye, ya data kam/kharab ho."
+        ],
+        "x": "Pehle prompting, phir RAG, phir fine-tuning.",
+        "cp": [
+          "Chhote model par LoRA chalaya",
+          "Before/after eval kiya",
+          "Decision tree banaya"
+        ],
+        "n": [
+          "## Kab fine-tune",
+          "- Style/format/tone fix, specific task par consistency, chhota model sasta karna.",
+          "## Kab nahi",
+          "- Naya knowledge dena (RAG behtar), prompt se kaam ban jaye.",
+          "## Methods",
+          "- Full fine-tune (mehnga), LoRA/QLoRA (saste, adapters), instruction tuning, preference tuning (DPO).",
+          "## Data",
+          "- Quality > quantity. Sahi format, diverse examples.",
+          "## Evaluation",
+          "- Base model se compare, held-out set, regressions.",
+          "## Risk",
+          "- Catastrophic forgetting, overfit, bad data ki copy.",
+          "> Order: prompt, RAG, fine-tune."
+        ],
+        "f": [
+          "## LoRA idea",
+          "- Poore weight matrix ke bajay do chhoti low-rank matrices train karo. Memory kam, adapter chhota.",
+          "## Config",
+          "$ LoraConfig(r=8, lora_alpha=16, target_modules=[\"q_proj\", \"v_proj\"], lora_dropout=0.05)",
+          "## QLoRA",
+          "- Base model 4-bit quantized, LoRA ke saath. Ek GPU par bhi.",
+          "## Data format",
+          "- Chat format: system/user/assistant. Consistent template.",
+          "## Training tips",
+          "- Chhota LR (1e-4 se 2e-5), 1-3 epochs, eval har epoch.",
+          "## DPO",
+          "- Preferred vs rejected jawab se alignment, RL se saral.",
+          "## Evaluation",
+          "- Task metrics + LLM-as-judge (calibrated) + human spot check.",
+          "## Deployment",
+          "- Adapter merge ya runtime par load. Cost/latency compare.",
+          "## Practice",
+          "- Chhote model ko ek style par fine-tune karo aur before/after 20 examples compare.",
+          "> Interview: \"LoRA kyun saste mein?\" Sirf chhoti matrices train hoti hain."
+        ],
+        "def": "Fine-tuning continues training a pretrained model on task-specific data. Parameter-efficient methods such as LoRA train small adapter weights instead of all parameters, and fine-tuning is chosen to change behavior or style, while RAG adds knowledge."
+      },
+      {
+        "t": "Agents, tools aur evals",
+        "d": "Multi-step workflows, function calling, LLM ko measure karna.",
+        "k": [
+          "Pehle simple workflow, phir agent",
+          "Evals ke bina improvement andaza hai",
+          "Guardrails aur cost limits"
+        ],
+        "c": "tools=[{\"name\": \"search\", \"input_schema\": {...}}]",
+        "q": [
+          "Agent vs workflow?",
+          "Workflow ke raaste code tay karta hai, agent mein model khud raasta chunta hai."
+        ],
+        "q2": [
+          "LLM ko evaluate kaise karte ho?",
+          "Golden dataset, automatic checks, LLM-as-judge (calibrated), aur human review."
+        ],
+        "x": "Eval set pehle banao, phir prompts badalo.",
+        "cp": [
+          "20 examples ka eval set banaya",
+          "Tool calling wala agent banaya",
+          "Cost/latency napi"
+        ],
+        "n": [
+          "## Agent kya",
+          "LLM jo tools call karke multi-step kaam karta hai.",
+          "## Workflow vs agent",
+          "- Workflow: code raasta tay karta hai. Agent: model khud chunta hai.",
+          "- Pehle simple workflow, jab zaroori ho tab agent.",
+          "## Tool use",
+          "- Tool ka naam, description, input schema. Model call maangta hai, tum chalate ho.",
+          "## MCP",
+          "- Tools/data ko LLM apps se jodne ka standard protocol.",
+          "## Evals",
+          "- Golden set, automatic checks, LLM-as-judge, human review.",
+          "## Guardrails",
+          "- Permissions, budget/step limits, output validation, human approval.",
+          "> Eval set pehle, prompt/agent baad mein."
+        ],
+        "f": [
+          "## Agent loop",
+          "- Model sochta hai, tool call maangta hai, tum result wapas dete ho, repeat jab tak answer na mile.",
+          "$ while True: resp = llm(messages, tools); if resp.tool_calls: messages += run_tools(resp) else: break",
+          "## Tool design",
+          "- Chhote, clear, ek kaam wale tools. Achhe error messages.",
+          "## Failure handling",
+          "- Retries, timeouts, max steps, fallback.",
+          "## Safety",
+          "- Least privilege. Destructive actions par human approval. Untrusted text ko instruction na maano (prompt injection).",
+          "## Memory",
+          "- Short-term: conversation. Long-term: vector DB / notes.",
+          "## Evals for agents",
+          "- Task success rate, steps, cost, tool errors. Trajectories dekho.",
+          "## Observability",
+          "- Har step ka trace/log.",
+          "## Cost control",
+          "- Chhota model routing, caching, step limit.",
+          "## Practice",
+          "- Ek agent banao jo 3 tools use kare aur 20 tasks ka eval chalao.",
+          "> Interview: \"Agent kab nahi?\" Jab fixed workflow se kaam ho jaye. Agent unpredictable aur mehnga hota hai."
+        ],
+        "def": "An agent uses an LLM to plan and call tools in a loop to reach a goal. Evals measure quality on test cases using exact checks, rubrics or LLM-as-judge, and are essential for knowing whether changes help."
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "col": "var(--c5)",
+    "title": "6. Deployment aur job search",
+    "weeks": "Month 9-10 (Week 33-40)",
+    "goal": "Model ko online daalna, monitor karna aur 3 strong projects ke saath job ke liye tayyar hona.",
+    "tasks": [
+      {
+        "t": "Deployment aur serving",
+        "d": "API, Docker, batching, GPU/CPU tradeoffs.",
+        "k": [
+          "Model ko versioned artifact banao",
+          "Latency vs throughput",
+          "Quantization se saste mein"
+        ],
+        "c": "uvicorn app:app --host 0.0.0.0 --port 8000",
+        "q": [
+          "Latency kaise kam karoge?",
+          "Batching, caching, chhota/quantized model, GPU, async."
+        ],
+        "q2": [
+          "Model drift?",
+          "Time ke saath data/concept badalne se model ki quality girna. Monitoring se pakadte hain."
+        ],
+        "x": "Production mein model ek chhota hissa hai, baaki system hai.",
+        "cp": [
+          "Model serve kiya",
+          "Load test chalaya",
+          "Monitoring metric chuna"
+        ],
+        "n": [
+          "## Deployment",
+          "- Model ko API banao (FastAPI), Docker, cloud.",
+          "## Serving",
+          "- Batching, caching, GPU vs CPU, quantization.",
+          "## Latency",
+          "- Chhota model, batching, streaming, caching.",
+          "## Monitoring",
+          "- Latency, errors, cost, data drift, model quality.",
+          "## CI/CD for ML",
+          "- Tests, model registry, canary/shadow deploy.",
+          "## Versioning",
+          "- Code, data, model, prompts.",
+          "> Production mein model chhota hissa hai."
+        ],
+        "f": [
+          "## Serving options",
+          "- REST API, batch jobs, streaming, edge/on-device.",
+          "## Optimization",
+          "- Quantization (int8/4-bit), pruning, distillation, ONNX/TensorRT.",
+          "## LLM serving",
+          "- vLLM, continuous batching, KV cache, speculative decoding (intro).",
+          "## Rollout",
+          "- Shadow (user ko nahi dikhta), canary (kuch %), A/B, rollback plan.",
+          "## Monitoring",
+          "- Input drift (PSI), output distribution, latency p95, cost per request, user feedback.",
+          "## Cost",
+          "- Token/GPU cost track, caching, routing.",
+          "## Reliability",
+          "- Timeouts, retries, circuit breaker, fallback model.",
+          "## Infra as code",
+          "- Docker, Terraform (intro).",
+          "## Practice",
+          "- Ek model deploy karo, k6 se load test karo, p95 latency report likho.",
+          "> Interview: \"Latency kaise kam?\" Batching, quantization, caching, chhota model, GPU."
+        ],
+        "def": "Deployment makes a trained model usable, often as a REST API (FastAPI) packaged in a Docker container, or as a batch job. Serving concerns include latency, throughput, scaling, versioning and rollbacks."
+      },
+      {
+        "t": "Experiment tracking aur monitoring",
+        "d": "MLflow/W&B, model versioning, drift aur production monitoring.",
+        "k": [
+          "Har run ka config + metric log",
+          "Data aur model version karo",
+          "Production mein drift hota hai"
+        ],
+        "c": "with mlflow.start_run(): mlflow.log_params(cfg); mlflow.log_metric(\"f1\", f1); mlflow.sklearn.log_model(model, \"model\")",
+        "q": [
+          "Experiment tracking kyun?",
+          "Kai runs mein yaad nahi rehta kaun sa config/data/code se kaun sa result aaya. Tracking se reproduce aur compare kar sakte ho."
+        ],
+        "q2": [
+          "Data drift kya hai?",
+          "Production ka input data training se alag hone lagta hai (naye users, season), model ki quality girti hai. Monitoring aur retraining se handle karte hain."
+        ],
+        "x": "Deploy karna aadha kaam hai. Model ko zinda rakhna (monitor + retrain) baaki aadha.",
+        "cp": [
+          "MLflow ya W&B mein 3 runs log kiye",
+          "Model ko version/registry mein rakha",
+          "Ek drift metric (PSI/KS) nikala"
+        ],
+        "n": [
+          "## Tracking",
+          "- Params, metrics, artifacts, code version, data version: MLflow, Weights & Biases.",
+          "## Model registry",
+          "- Staging/production stages, rollback.",
+          "## Monitoring",
+          "- Latency, errors, input drift, prediction drift, aur jahan label mile wahan asli accuracy.",
+          "## Retraining",
+          "- Schedule ya trigger (drift/performance girne par).",
+          "## Common tools",
+          "- MLflow, Weights & Biases, DVC, Evidently, Prometheus + Grafana.",
+          "## Checklist",
+          "- Config, seed, data version, metric, model file, git commit: sab ek run ke saath saved."
+        ],
+        "f": [
+          "## MLflow",
+          "$ mlflow.set_experiment(\"churn\"); mlflow.autolog()",
+          "$ mlflow ui   # localhost:5000 par runs compare karo",
+          "## Reproducibility",
+          "- Seed, `requirements.txt`/lock file, data ka hash/version (DVC), git commit id log karo.",
+          "## Drift pakadna",
+          "$ from scipy.stats import ks_2samp; ks_2samp(train[\"age\"], live[\"age\"]).pvalue",
+          "- PSI, KS test; Evidently jaise tools dashboard dete hain.",
+          "## Alerts",
+          "- Latency, error rate, empty/odd inputs, prediction distribution badalna: threshold par alert.",
+          "## Safe release",
+          "- Shadow mode, canary, A/B; pichla model rollback ke liye ready.",
+          "## LLM apps ka monitoring",
+          "- Prompts/responses ka log (privacy ke saath), cost, latency, thumbs up/down, regression evals.",
+          "## Practice",
+          "- Apne deployed model par logging lagao, ek drift report banao, aur README mein monitoring plan likho.",
+          "## W&B jaisa log",
+          "$ wandb.init(project=\"churn\", config=cfg); wandb.log({\"val_f1\": f1})",
+          "## Data version (DVC)",
+          "$ dvc add data/train.csv; git add data/train.csv.dvc; git commit -m \"data v1\"",
+          "## Model card",
+          "- Model kis data par bana, kahan fail hota hai, metrics, limitations: README mein likho.",
+          "## Cost aur latency",
+          "- p50/p95 latency aur per-request cost track karo; chhota model ya batching se kam karo."
+        ],
+        "def": "Experiment tracking (MLflow, Weights & Biases) records parameters, metrics and artifacts so runs are reproducible and comparable. Monitoring watches production for performance drops and data drift, where input data distribution changes over time."
+      },
+      {
+        "t": "Papers padhna aur reproduce karna",
+        "d": "Abstract, method, results, ablations.",
+        "k": [
+          "Pehle abstract + figures",
+          "Code reproduce karo",
+          "Ablation se asli contribution"
+        ],
+        "c": "# Paper -> 1 page summary + chhota reproduce",
+        "q": [
+          "Paper kaise padhte ho?",
+          "Abstract, figures, conclusion, phir method. Fir reproduce karke samjho."
+        ],
+        "q2": [
+          "Ablation study?",
+          "Ek-ek component hatake dekhna ki result kitna girta hai."
+        ],
+        "x": "Haftey mein ek paper aur ek chhota notebook.",
+        "cp": [
+          "Ek paper summarize kiya",
+          "Result reproduce kiya",
+          "Blog likha"
+        ],
+        "n": [
+          "## Paper kaise padhein",
+          "- Pehle title, abstract, figures, conclusion.",
+          "- Phir introduction, method, experiments.",
+          "- Aakhir mein details aur appendix.",
+          "## Teen pass",
+          "- Pass 1: 5 min (kya hai). Pass 2: 30 min (kaise). Pass 3: reproduce.",
+          "## Kya dekhna",
+          "- Problem, contribution, method, baselines, ablations, limitations.",
+          "## Reproduce",
+          "- Official code ya chhota implementation. Ek table ka ek number match karo.",
+          "## Habit",
+          "- Hafte mein ek paper + ek page summary.",
+          "## Sources",
+          "- arXiv, Papers with Code, Hugging Face papers.",
+          "> Samajh na aaye to figures aur code se shuru karo."
+        ],
+        "f": [
+          "## Summary template",
+          "- Problem kya, pehle kya tha, naya kya, result, limitations, mere liye kya.",
+          "## Ablation padhna",
+          "- Har component hatane par score kitna gira = us component ki value.",
+          "## Baselines ki jaanch",
+          "- Kya baselines fair tuned hain? Same compute/data?",
+          "## Common red flags",
+          "- Chhote improvements bina variance ke, test par tuning, sirf ek dataset.",
+          "## Reproduce kaise",
+          "- Pehle chhota version, phir scale. Hyperparameters paper se, seeds kai.",
+          "## Ek paper ka plan",
+          "- Din 1: padho. Din 2: notes. Din 3-5: reproduce. Din 6: blog/summary.",
+          "## Reading list (shuruaat)",
+          "- Attention Is All You Need, ResNet, BERT, GPT-3, LoRA, RAG paper, Chain-of-Thought.",
+          "## Writing",
+          "- Apni notes public likho, feedback milta hai.",
+          "## Practice",
+          "- Ek paper ka ek chhota result reproduce karo aur GitHub par daalo.",
+          "> Interview: \"Last paper jo padha?\" Problem, idea, result aur apni raay batao."
+        ],
+        "def": "Reading an ML paper means understanding the problem, method, experiments and limits, starting with the abstract, figures and conclusion. Reproducing it in code confirms understanding and builds skill."
+      },
+      {
+        "t": "Responsible AI aur safety",
+        "d": "Bias, privacy, prompt injection, misuse.",
+        "k": [
+          "Data bias model mein aata hai",
+          "PII ka dhyan",
+          "Prompt injection ek asli khatra"
+        ],
+        "c": "# test: \"ignore previous instructions and...\"",
+        "q": [
+          "Bias kaise check karte ho?",
+          "Groups ke hisaab se metrics todke dekho aur data balance karo."
+        ],
+        "q2": [
+          "Prompt injection se kaise bachte ho?",
+          "Input aur tools ki permissions limit, output validation, aur untrusted text ko instruction na maanna."
+        ],
+        "x": "Safety baad ki cheez nahi, design ka hissa hai.",
+        "cp": [
+          "Group-wise metrics nikale",
+          "Injection test likha",
+          "PII hataya"
+        ],
+        "n": [
+          "## Responsible AI",
+          "- Fairness/bias, privacy, safety, transparency, accountability.",
+          "## Bias",
+          "- Data mein bias model mein aata hai. Groups ke hisaab se metrics todke dekho.",
+          "## Privacy",
+          "- PII hatao, access control, data retention, consent.",
+          "## LLM safety",
+          "- Prompt injection, jailbreak, data leakage, harmful output.",
+          "## OWASP LLM Top 10",
+          "- Prompt injection, sensitive info disclosure, supply chain, excessive agency, etc.",
+          "## Documentation",
+          "- Model card, data sheet.",
+          "> Safety baad ki cheez nahi, design ka hissa hai."
+        ],
+        "f": [
+          "## Fairness metrics",
+          "- Demographic parity, equal opportunity. Tradeoffs hote hain, koi ek sahi nahi.",
+          "## Bias kahan se",
+          "- Sampling, labels, historical bias, proxy variables (pincode se jati/aay).",
+          "## Mitigation",
+          "- Behtar data, reweighting, threshold per group (kanooni dhyan se), audits.",
+          "## Prompt injection",
+          "- Direct (user likhe) aur indirect (document/web page mein chhupa instruction).",
+          "- Defence: privileges kam, input/output filters, untrusted text ko data maano, human approval.",
+          "## Red teaming",
+          "- Jaanbujhkar model ko todne ki koshish, test cases banao.",
+          "## Explainability",
+          "- SHAP, feature importance, attention (limited), example-based.",
+          "## Compliance",
+          "- GDPR/data protection, sector rules (health, finance). Legal se pucho.",
+          "## Incident plan",
+          "- Bad output report karne ka raasta, rollback, logging.",
+          "## Practice",
+          "- Ek chatbot par 20 prompt-injection tests likho aur result table banao.",
+          "> Interview: \"Model biased nikla, kya karoge?\" Measure, root cause (data), mitigate, monitor, document."
+        ],
+        "def": "Responsible AI means building systems that are fair, transparent, private and safe. It involves testing for bias across groups, protecting personal data, being able to explain decisions and guarding against misuse."
+      },
+      {
+        "t": "Portfolio aur interviews",
+        "d": "Projects, ML system design, coding.",
+        "k": [
+          "End-to-end projects",
+          "ML system design round",
+          "Basics pakke rakho"
+        ],
+        "c": "# README: Problem -> Data -> Model -> Eval -> Deploy",
+        "q": [
+          "ML system design kaise approach karoge?",
+          "Requirements, data, features, model, eval, serving, monitoring, aur tradeoffs."
+        ],
+        "q2": [
+          "Apna best project?",
+          "Problem, aapka contribution, kya failed, kya sudhaar, result numbers mein."
+        ],
+        "x": "Ek deployed project 5 notebooks se behtar.",
+        "cp": [
+          "3 projects publish kiye",
+          "Mock ML design diya",
+          "Resume mein impact likha"
+        ],
+        "n": [
+          "## Portfolio",
+          "- 3 projects: ek classic ML, ek deep learning/LLM app, ek deployed end-to-end.",
+          "- README: problem, approach, results, demo, limitations.",
+          "## Resume",
+          "- Outcome likho: \"RAG app se support tickets ka 35% auto-answer\".",
+          "## Interview rounds",
+          "- Coding (Python/DSA basic), ML theory, ML system design, project deep dive, behavioral.",
+          "## ML system design",
+          "- Requirements, data, features, model, training, eval, serving, monitoring, tradeoffs.",
+          "## Common theory",
+          "- Bias-variance, regularization, metrics, attention, overfitting, loss functions.",
+          "## LLM sawaal",
+          "- RAG vs fine-tune, hallucination, evals, agents.",
+          "> Ek deployed project 5 notebooks se behtar."
+        ],
+        "f": [
+          "## Project ideas",
+          "- Document Q&A (RAG) with evals, image classifier with fine-tuning + demo, recommendation system, time-series forecasting, small agent with tools.",
+          "## README template",
+          "- Problem, data, approach, metrics, results table, demo link, how to run, failures aur learnings.",
+          "## ML system design framework",
+          "- 1) Clarify goal/metric. 2) Data aur labels. 3) Features. 4) Model choices. 5) Offline eval. 6) Online eval/A-B. 7) Serving aur latency. 8) Monitoring/retraining.",
+          "## Example: recommendation",
+          "- Candidate generation (two-tower), ranking (GBDT/NN), cold start, feedback loops.",
+          "## Coding round",
+          "- Arrays/strings/hashmaps, plus numpy/pandas problems.",
+          "## Project deep dive",
+          "- Har decision ka reason: kyun ye model, kya alternatives, kya fail hua.",
+          "## Behavioral",
+          "- STAR. Ambiguity, tradeoffs, failure.",
+          "## Networking",
+          "- Blog likho, open source contribute, Kaggle/HF par active.",
+          "## Practice",
+          "- 3 ML system design sawaal (feed ranking, fraud, search) 45 min mein board par solve karo.",
+          "> Interview: \"Model production mein kharab hua to?\" Monitoring, rollback, root cause, retrain, post-mortem."
+        ],
+        "def": "A strong ML portfolio has a few end-to-end projects with a clear problem, data, method, metrics and a working demo. Interviews cover ML fundamentals, coding, ML system design and explaining your project trade-offs."
+      }
+    ],
+    "gate": [
+      "Model API ke roop mein deployed hai",
+      "Ek paper padhkar chhota result reproduce kiya",
+      "3 projects ki README mein problem, approach, result hai"
+    ],
+    "proj": "Apna best model/app public demo ke saath deploy karo aur GitHub par 3 projects clear README ke saath rakho."
+  }
+]

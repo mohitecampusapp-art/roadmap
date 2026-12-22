@@ -20,11 +20,16 @@ import dsa from './dsa.js';
 import cloud from './cloud.js';
 import systemdesign from './systemdesign.js';
 import security from './security.js';
+import excel from './excel.js';
+import cicd from './cicd.js';
+import kubernetes from './kubernetes.js';
+import terraform from './terraform.js';
 
 // Har deep dive ka ek id (tick keys isi se). Naya guide: file banao, yahan import + add karo.
 export const guides = {
   python, numpy, tensors, sql, javascript, llm, pandas, git, linux, docker, restapi, fastapi,
   playwright, sklearn, statistics, htmlcss, react, rag, dsa, cloud, systemdesign, security,
+  excel, cicd, kubernetes, terraform,
 };
 
 // topic key (`track-phase-index`) -> guide ids. Ek topic par kai buttons ban sakte hain.
@@ -92,17 +97,34 @@ export const topicGuides = {
   'ds-2-3': ['sklearn'],
   'ds-3-0': ['statistics'],
   'ds-3-1': ['fastapi', 'docker', 'cloud'],
-  'aiml-0-0': ['python', 'numpy', 'tensors'],
-  'aiml-0-1': ['numpy', 'statistics'],
-  'aiml-0-2': ['sklearn'],
+  'aiml-0-0': ['python'],
+  'aiml-0-1': ['python', 'numpy', 'tensors'],
+  'aiml-0-2': ['pandas', 'sql'],
   'aiml-0-3': ['pandas'],
-  'aiml-1-0': ['tensors'],
-  'aiml-1-3': ['tensors'],
-  'aiml-2-0': ['llm'],
-  'aiml-2-1': ['rag'],
-  'aiml-2-3': ['llm'],
-  'aiml-3-0': ['fastapi', 'docker', 'cloud'],
-  'aiml-3-2': ['security'],
+  'aiml-0-4': ['python'],
+  'aiml-0-5': ['sql', 'git'],
+  'aiml-1-0': ['numpy'],
+  'aiml-1-1': ['numpy'],
+  'aiml-1-2': ['statistics'],
+  'aiml-1-3': ['statistics', 'numpy'],
+  'aiml-2-0': ['sklearn'],
+  'aiml-2-1': ['sklearn', 'pandas'],
+  'aiml-2-2': ['sklearn'],
+  'aiml-2-3': ['sklearn'],
+  'aiml-2-4': ['sklearn'],
+  'aiml-2-5': ['sklearn', 'statistics'],
+  'aiml-2-6': ['sklearn', 'statistics'],
+  'aiml-3-0': ['tensors', 'numpy'],
+  'aiml-3-1': ['tensors'],
+  'aiml-3-2': ['tensors'],
+  'aiml-3-5': ['tensors'],
+  'aiml-3-6': ['python'],
+  'aiml-4-0': ['llm'],
+  'aiml-4-1': ['llm'],
+  'aiml-4-2': ['rag'],
+  'aiml-4-4': ['llm'],
+  'aiml-5-0': ['fastapi', 'docker', 'cloud'],
+  'aiml-5-3': ['security'],
   'qa-0-3': ['git'],
   'qa-1-0': ['restapi'],
   'qa-1-1': ['sql'],
@@ -111,6 +133,26 @@ export const topicGuides = {
   'qa-2-1': ['playwright'],
   'qa-2-2': ['restapi', 'python'],
   'qa-2-3': ['docker', 'git'],
+  'da-0-0': ['excel'],
+  'da-0-1': ['sql'],
+  'da-0-2': ['statistics'],
+  'da-1-0': ['python', 'pandas'],
+  'da-1-1': ['pandas'],
+  'da-1-2': ['pandas', 'statistics'],
+  'da-1-3': ['sql'],
+  'da-3-3': ['sql'],
+  'devops-0-0': ['linux'],
+  'devops-0-2': ['git'],
+  'devops-0-3': ['linux', 'python'],
+  'devops-1-0': ['docker'],
+  'devops-1-1': ['cicd', 'git'],
+  'devops-1-2': ['cicd'],
+  'devops-1-3': ['security'],
+  'devops-2-0': ['cloud'],
+  'devops-2-1': ['terraform'],
+  'devops-2-2': ['kubernetes', 'docker'],
+  'devops-2-3': ['kubernetes'],
+  'devops-3-2': ['security', 'cicd'],
 };
 
 export const guidesFor = (trackId, phaseN, idx) =>

@@ -1,0 +1,18 @@
+module.exports = {
+'0-0':"Excel and Google Sheets are spreadsheet tools. Formulas calculate values (SUM, IF, VLOOKUP/XLOOKUP), a pivot table summarizes data by grouping and aggregating, and charts visualize results.",
+'0-1':"SQL is the language for querying relational databases. SELECT chooses columns, WHERE filters rows, GROUP BY aggregates, ORDER BY sorts and JOIN combines tables on matching keys (INNER, LEFT, RIGHT, FULL).",
+'0-2':"Statistics for analysts covers descriptive measures (mean, median, standard deviation), distributions, correlation (which is not causation), sampling and confidence intervals, and hypothesis testing with p-values.",
+'0-3':"A KPI (key performance indicator) is a measurable value showing progress toward a business goal. Common metrics are revenue, conversion rate, churn, retention, CAC and LTV, and good metrics are clearly defined and tied to decisions.",
+'1-0':"pandas is a Python library for tabular data. With DataFrames you load, filter, group, merge, reshape and summarize data far faster and more reproducibly than manual spreadsheets.",
+'1-1':"Data cleaning fixes quality problems: handling missing values, removing duplicates, correcting types and inconsistent formats and treating outliers, so analysis is reliable.",
+'1-2':"Exploratory Data Analysis investigates data with summaries and charts to understand distributions, relationships and anomalies, and to form questions before drawing conclusions.",
+'1-3':"A window function computes a value across a set of related rows without collapsing them (ROW_NUMBER, RANK, LAG, running SUM with OVER). A CTE (WITH clause) defines a named temporary result to make complex queries readable.",
+'2-0':"Power BI, Tableau and Looker Studio are business intelligence tools that connect to data, model it and build interactive dashboards. They use measures (aggregated calculations) and filters for self-serve exploration.",
+'2-1':"A good dashboard answers specific business questions at a glance, with the key KPI first, the right chart type for each question, consistent colors, minimal clutter and clear labels.",
+'2-2':"Data storytelling turns analysis into a narrative for stakeholders: state the business question, give the finding and recommendation first, support it with a few clear visuals and explain the impact in their language.",
+'2-3':"Product analytics studies user behavior (activation, retention, cohorts), marketing analytics measures campaigns (CTR, CAC, ROI) and funnel analysis tracks how users drop off between steps such as visit, signup and purchase.",
+'3-0':"AI tools help analysts write SQL and formulas, clean data, summarize findings and draft insights faster. Outputs must be verified for correctness, and sensitive data must not be shared carelessly.",
+'3-1':"Domain knowledge is deep understanding of an industry's data, metrics and processes, such as e-commerce, finance or healthcare, so you can ask the right questions and give relevant recommendations.",
+'3-2':"A data analyst portfolio shows real analyses with the business question, method, charts and recommendation, plus a dashboard, hosted publicly. A resume highlights measurable impact rather than tool lists.",
+'3-3':"Analyst interviews test SQL (joins, aggregations, window functions), a business case (define a metric, investigate a drop, design an analysis) and metrics and statistics, so structure your thinking aloud.",
+};

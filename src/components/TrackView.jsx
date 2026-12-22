@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTrackState } from '../hooks/useTrackState.js';
 import { computeStats } from '../lib/game.js';
+import BackupControls from './BackupControls.jsx';
+import DailyCard from './DailyCard.jsx';
+import Flashcards from './Flashcards.jsx';
 import Phase from './Phase.jsx';
 import ReadingControls from './ReadingControls.jsx';
 import Toast from './Toast.jsx';
@@ -19,6 +22,8 @@ export default function TrackView({ track }) {
   const [expandAll, setExpandAll] = useState(false);
   const [expandKey, setExpandKey] = useState(0);
   const [toast, setToast] = useState(null);
+  const [jump, setJump] = useState(null);
+  const [cardsOpen, setCardsOpen] = useState(false);
   const toastTimer = useRef(null);
   const prev = useRef(null);
   const progressRef = useRef(null);
@@ -36,11 +41,11 @@ export default function TrackView({ track }) {
       stats.phases.forEach((s, i) => {
         if (s.passed && !p.phases[i].passed) {
           const next = track.phases[i + 1];
-          say(next ? `🎉 Phase ${track.phases[i].n} clear! Agla phase unlock: ${next.title}` : '🏆 Aakhri phase clear!');
+          say(next ? `🎉 Phase ${track.phases[i].n} clear! Next phase unlocked: ${next.title}` : '🏆 Final phase cleared!');
         }
       });
       if (stats.level > p.level) say(`⬆️ Level ${stats.level}: ${stats.levelTitle}`);
-      if (stats.allPassed && !p.allPassed) say('🏆 Saare phases clear! Tum ready ho.');
+      if (stats.allPassed && !p.allPassed) say('🏆 All phases cleared! You are ready.');
     }
     prev.current = stats;
   }, [stats, track]);
@@ -78,7 +83,7 @@ export default function TrackView({ track }) {
   };
 
   const reset = () => {
-    if (window.confirm('Saara progress reset karein? (Teri likhi hui notes bachi rahengi.)')) state.resetProgress();
+    if (window.confirm('Reset all progress? (Your notes will be kept.)')) state.resetProgress();
   };
 
   const xpPct = stats.maxXp ? (stats.xp / stats.maxXp) * 100 : 0;
@@ -107,6 +112,17 @@ export default function TrackView({ track }) {
         )}
       </header>
 
+      <DailyCard
+        track={track}
+        stats={stats}
+        checks={checks}
+        onFlashcards={() => setCardsOpen(true)}
+        onResume={(j) => {
+          setQuery('');
+          setJump({ ...j, n: Date.now() });
+        }}
+      />
+
       <div className="hud">
         <div className="hud-top">
           <b>
@@ -125,10 +141,13 @@ export default function TrackView({ track }) {
         <ReadingControls />
         <input
           type="search"
-          placeholder="🔍 Topic, notes ya Q&A mein dhundo..."
+          placeholder="🔍 Search topics, notes or Q&A..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <details className="more">
+          <summary>⋯ More</summary>
+          <div className="more-menu">
         <button type="button" onClick={toggleExpand}>
           {expandAll ? 'Collapse all' : 'Expand all'}
         </button>
@@ -138,9 +157,12 @@ export default function TrackView({ track }) {
         <button type="button" onClick={print}>
           🖨 Print / PDF
         </button>
+        <BackupControls onMessage={say} />
         <button type="button" className="danger" onClick={reset}>
           Reset
         </button>
+          </div>
+        </details>
       </div>
 
       {track.impact && (
@@ -165,7 +187,7 @@ export default function TrackView({ track }) {
 
       {track.rules && (
         <section className="rules">
-          <h2>5 Golden Rules</h2>
+          <h2>{track.rulesTitle || "5 Golden Rules"}</h2>
           <ol>
             {track.rules.map(([h, d]) => (
               <li key={h}>
@@ -183,7 +205,7 @@ export default function TrackView({ track }) {
         </section>
       )}
 
-      {track.research && <section className="research" dangerouslySetInnerHTML={{ __html: track.research }} />}
+      {track.research && <section className="research" dangerouslySetInnerHTML={{ __html: track.research.replace(/<details\s+open/g, '<details') }} />}
 
       <main className="timeline">
         {track.phases.map((ph, i) => (
@@ -199,12 +221,21 @@ export default function TrackView({ track }) {
             query={q}
             matches={matches}
             defaultOpen={i === 0}
-            onLockedClick={() => say(`🔒 Pehle Phase ${track.phases[i - 1].n} ka Gate Check poora karo.`)}
+            jump={jump && jump.phase === ph.n ? jump : null}
+            onLockedClick={() => say(`🔒 First finish the Gate Check of Phase ${track.phases[i - 1].n}.`)}
           />
         ))}
       </main>
 
       <footer className="foot">{track.footer}</footer>
+      <nav className="bottomnav" aria-label="Quick nav">
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>⬆<span>Top</span></button>
+        <button type="button" onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.querySelector('.toolbar input[type=search]')?.focus(), 300); }}>⌕<span>Search</span></button>
+        <button type="button" onClick={() => setCardsOpen(true)}>▣<span>Cards</span></button>
+        <button type="button" onClick={() => document.querySelector('.daily .resume')?.click()}>▶<span>Resume</span></button>
+      </nav>
+
+      {cardsOpen && <Flashcards track={track} onClose={() => setCardsOpen(false)} />}
       <Toast toast={toast} />
     </>
   );

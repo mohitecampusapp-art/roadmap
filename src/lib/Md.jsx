@@ -1,4 +1,20 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
+
+function CodeBlock({ text }) {
+  const [ok, setOk] = useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(text).then(() => {
+      setOk(true);
+      setTimeout(() => setOk(false), 1500);
+    });
+  };
+  return (
+    <div className="codewrap">
+      <pre className="code">{text}</pre>
+      <button type="button" className="copybtn" onClick={copy}>{ok ? 'Copied' : 'Copy'}</button>
+    </div>
+  );
+}
 
 // Inline: `code` aur **bold**
 function Inline({ text }) {
@@ -45,7 +61,7 @@ export default function Md({ lines }) {
         </div>,
       );
     } else if (ln.startsWith('=> ')) out.push(<pre className="code out" key={idx}>{ln.slice(3)}</pre>);
-    else if (ln.startsWith('$ ')) out.push(<pre className="code" key={idx}>{ln.slice(2).split("\\n").join("\n")}</pre>);
+    else if (ln.startsWith('$ ')) out.push(<CodeBlock key={idx} text={ln.slice(2).split("\\n").join("\n")} />);
     else if (ln.trim()) {
       out.push(
         <p key={idx}>

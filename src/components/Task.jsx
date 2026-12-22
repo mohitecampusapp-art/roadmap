@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Md, { Inline } from '../lib/Md.jsx';
+import { logActivity, setLastRead } from '../lib/activity.js';
 import { cpKey, taskKey } from '../lib/game.js';
 
 // Revision: deeper explanation, key points, code, Q&A, checkpoints
@@ -26,18 +27,18 @@ function Revision({ task, phaseN, idx, checks, onCheckpoint }) {
       )}
       <h5>Oral Q&amp;A</h5>
       {[task.q, task.q2].filter(Boolean).map(([q, a], i) => (
-        <div className="qa" key={i}>
-          <div className="q">Q: {q}</div>
+        <details className="qa" key={i}>
+          <summary className="q">{q}</summary>
           <div className="a"><Inline text={a} /></div>
-        </div>
+        </details>
       ))}
-      <h5>Checkpoints (tick karo jab ho jaye)</h5>
+      <h5>Checkpoints (tick when done)</h5>
       {task.cp.map((c, j) => (
         <label className="cp" key={j}>
           <input
             type="checkbox"
             checked={!!checks[cpKey(phaseN, idx, j)]}
-            onChange={(e) => onCheckpoint(phaseN, idx, j, e.target.checked, task.cp.length)}
+            onChange={(e) => { onCheckpoint(phaseN, idx, j, e.target.checked, task.cp.length); if (e.target.checked) logActivity(); }}
           />
           <span>{c}</span>
         </label>
@@ -46,8 +47,38 @@ function Revision({ task, phaseN, idx, checks, onCheckpoint }) {
   );
 }
 
-export default function Task({ task, phaseN, idx, checks, notes, onToggle, onCheckpoint, onNote, forceOpen }) {
-  const [panel, setPanel] = useState(null);
+function Toc({ lines }) {
+  const [open, setOpen] = useState(false);
+  const heads = (lines || []).filter((l) => l.startsWith("## ")).map((l) => l.slice(3));
+  if (heads.length < 2) return null;
+  const go = (i, e) => {
+    const els = e.currentTarget.closest(".panel").querySelectorAll("h5");
+    els[i]?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setOpen(false);
+  };
+  return (
+    <div className="toc">
+      <button type="button" className="toc-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>☰ Sections</button>
+      {open && (
+        <div className="toc-sheet">
+          {heads.map((h, i) => (
+            <button type="button" key={i} onClick={(e) => go(i, e)}>{h}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, onToggle, onCheckpoint, onNote, forceOpen }) {
+  const [panel, setPanelRaw] = useState(null);
+  const ref = useRef(null);
+
+  // Panel kholne par yaad rakho ki kahan tak padha (Continue button ke liye)
+  const setPanel = (p) => {
+    setPanelRaw(p);
+    if (trackId) setLastRead(trackId, { phase: phaseN, idx, panel: p });
+  };
   const done = !!checks[taskKey(phaseN, idx)];
   const cpDone = task.cp.filter((_, j) => checks[cpKey(phaseN, idx, j)]).length;
   const noteKey = `${phaseN}-${idx}`;
@@ -55,15 +86,26 @@ export default function Task({ task, phaseN, idx, checks, notes, onToggle, onChe
 
   // Kaun kaun se sections hain (order yahi rahega)
   const sections = [
-    task.n && { id: 'n', label: '📚 Notes', title: 'Puri notes' },
+    task.n && { id: 'n', label: '📚 Notes', title: 'Full notes' },
     task.f && { id: 'f', label: '📖 Chapter', title: 'Full chapter' },
-    { id: 'r', label: '🧠 Q&A + Checkpoints', title: 'Revision + Oral Q&A + Checkpoints' },
-    { id: 'm', label: '✍️ Meri notes', title: 'Meri notes' },
+    { id: 'r', label: '🧠 Q&A + Checkpoints', title: 'Revision + Q&A + Checkpoints' },
+    { id: 'm', label: '✍️ My notes', title: 'My notes' },
   ].filter(Boolean);
+
+  // "Wahin se padho": is topic par scroll karo aur pichla section kholo
+  useEffect(() => {
+    if (!jump) return undefined;
+    const first = jump.panel || (task.n ? 'n' : 'r');
+    setPanelRaw(first);
+    const t = setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jump]);
 
   const show = (id) => forceOpen || panel === id;
   const markRead = (id, value) => {
     onToggle(readKey(id), value);
+    if (value) logActivity();
     // Padh liya to agla section khud khul jaye (padhte rehne ka flow)
     if (value) {
       const order = sections.filter((s) => s.id !== 'm');
@@ -73,13 +115,13 @@ export default function Task({ task, phaseN, idx, checks, notes, onToggle, onChe
   };
 
   const body = (id) => {
-    if (id === 'n') return <Md lines={task.n} />;
+    if (id === 'n') return (<>{task.def && <div className="defbox"><b>Interview definition</b><p><Inline text={task.def} /></p></div>}<Md lines={task.n} /></>);
     if (id === 'f') return <Md lines={task.f} />;
     if (id === 'r') return <Revision task={task} phaseN={phaseN} idx={idx} checks={checks} onCheckpoint={onCheckpoint} />;
     return (
       <textarea
         className="mynote"
-        placeholder="Yahan apni notes likho. Auto-save hoti hain."
+        placeholder="Write your notes here. They save automatically."
         value={notes[noteKey] ?? ''}
         onChange={(e) => onNote(noteKey, e.target.value)}
       />
@@ -87,9 +129,9 @@ export default function Task({ task, phaseN, idx, checks, notes, onToggle, onChe
   };
 
   return (
-    <li className={`task${done ? ' done' : ''}`}>
+    <li ref={ref} id={`t-${phaseN}-${idx}`} className={`task${done ? ' done' : ''}`}>
       <label className="task-head">
-        <input type="checkbox" checked={done} onChange={(e) => onToggle(taskKey(phaseN, idx), e.target.checked)} />
+        <input type="checkbox" checked={done} onChange={(e) => { onToggle(taskKey(phaseN, idx), e.target.checked); if (e.target.checked) logActivity(); }} />
         <span className="task-title">{task.t}</span>
         <span className="cp-count">{cpDone}/{task.cp.length}</span>
       </label>
@@ -117,7 +159,7 @@ export default function Task({ task, phaseN, idx, checks, notes, onToggle, onChe
       {sections.map((s) =>
         show(s.id) ? (
           <section className="panel" key={s.id}>
-            <h4 className="panel-title">{s.title}</h4>
+            <div className="panel-bar"><h4 className="panel-title">{s.title} <span className="panel-of">· {task.t}</span></h4>{(s.id === 'n' || s.id === 'f') && <Toc lines={s.id === 'n' ? task.n : task.f} />}</div>
             {body(s.id)}
             {s.id !== 'm' && (
               <button
@@ -125,7 +167,7 @@ export default function Task({ task, phaseN, idx, checks, notes, onToggle, onChe
                 className={`readbtn${checks[readKey(s.id)] ? ' on' : ''}`}
                 onClick={() => markRead(s.id, !checks[readKey(s.id)])}
               >
-                {checks[readKey(s.id)] ? '✓ Padh liya (hatane ke liye dabao)' : '✓ Maine ye padh liya'}
+                {checks[readKey(s.id)] ? '✓ Marked as read (tap to undo)' : '✓ Mark as read'}
               </button>
             )}
           </section>

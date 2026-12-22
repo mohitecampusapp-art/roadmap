@@ -3,6 +3,8 @@ import sdePhases from './sde.json';
 import dsPhases from './ds.json';
 import aimlPhases from './aiml.json';
 import qaPhases from './qa.json';
+import daPhases from './da.json';
+import devopsPhases from './devops.json';
 import fdeResearch from './research-fde.html?raw';
 import sdeResearch from './research-sde.html?raw';
 
@@ -106,8 +108,21 @@ export const tracks = [
     storageKey: 'aiml-roadmap-v1',
     title: 'AI / ML Engineer Roadmap',
     subtitle: 'Math aur classic ML se deep learning, LLMs, RAG, agents aur MLOps tak. Tick karte jao, progress save hota hai.',
-    duration: '~32 weeks',
-    levelsStrip: ['Foundations', 'Deep Learning', 'GenAI', 'ML Engineer'],
+    duration: '~10 months (10-12 ghante/hafta)',
+    levelsStrip: ['Python', 'Maths', 'Classic ML', 'Deep Learning', 'LLMs', 'Deploy'],
+    rulesTitle: 'Resources aur weekly habits',
+    rules: [
+      ['📚 Rule: har phase mein ek main resource', 'Ek resource chuno aur use poora karo, phir hi doosra jodo.'],
+      ['Phase 1 · Python aur tools', 'Kaggle Learn (Python, pandas, Data Viz, SQL).'],
+      ['Phase 2 · Maths', '3Blue1Brown videos aur Khan Academy.'],
+      ['Phase 3 · Classic ML', 'Andrew Ng ki Machine Learning Specialization.'],
+      ['Phase 4 · Deep learning', 'fast.ai ya Andrej Karpathy ki Neural Networks: Zero to Hero.'],
+      ['Phase 5 · LLMs', 'Hugging Face courses.'],
+      ['Phase 6 · Deployment', 'Made With ML aur Full Stack Deep Learning.'],
+      ['⏱ Weekly habit: 60% build, 40% study', 'Padhne se zyada banao. Hafte ke 10-12 ghante ka 6:4 ka hisaab.'],
+      ['🔁 Har hafte GitHub push', 'Chhota hi sahi, par har hafte commit. Green squares tumhara proof hain.'],
+      ['📝 Mahine ke end mein note', 'Chhota note: kya banaya aur kya samajh nahi aaya. Agle mahine ka plan wahin se.'],
+    ],
     phases: aimlPhases,
     research: '',
     goalbox: { title: '🎯 Goal: AI / ML Engineer', text: 'Titles: ML Engineer, AI Engineer, Applied Scientist, LLM Engineer. Model banana + production mein chalana, dono.' },
@@ -135,6 +150,34 @@ export const tracks = [
       coreIdea: 'Entry level par bhi ek itni cheezein aani chahiye: testing basics, bug reports, API (Postman), SQL, ek automation tool, Git aur CI. Sirf manual par rukoge to competition mein peeche rahoge.',
     },
     footer: 'Bug dhundhna kaam ka aadha hissa hai. Aadha hissa risk ko clearly batana hai.',
+  },
+{
+    id: 'da',
+    label: 'Data Analyst',
+    fullName: 'Data Analyst',
+    storageKey: 'da-roadmap-v1',
+    title: 'Data Analyst Roadmap',
+    subtitle: 'Excel, SQL, Python, BI dashboards aur storytelling. Data se business ke sawaalon ke jawab dena.',
+    duration: '~20 weeks',
+    levelsStrip: ['Excel + SQL', 'Python', 'BI + Story', 'Job ready'],
+    phases: daPhases,
+    research: '',
+    goalbox: { title: '🎯 Goal: Data Analyst', text: 'Titles: Data Analyst, Business Analyst, BI Analyst, Product Analyst. SQL + dashboard + insight batana: yehi core hai.' },
+    footer: 'Tool nahi, sawaal aur insight tumhari value hai.',
+  },
+  {
+    id: 'devops',
+    label: 'DevOps',
+    fullName: 'DevOps / Cloud Engineer',
+    storageKey: 'devops-roadmap-v1',
+    title: 'DevOps Roadmap',
+    subtitle: 'Linux, Docker, CI/CD, Cloud, Terraform, Kubernetes aur monitoring tak. Code ko safely production tak pahunchana.',
+    duration: '~26 weeks',
+    levelsStrip: ['Basics', 'Containers + CI/CD', 'Cloud + K8s', 'SRE'],
+    phases: devopsPhases,
+    research: '',
+    goalbox: { title: '🎯 Goal: DevOps / Cloud Engineer', text: 'Titles: DevOps Engineer, Cloud Engineer, SRE, Platform Engineer. Automation, reliability aur security teeno.' },
+    footer: 'Sab kuch automate karo, sab kuch measure karo.',
   },
 ];
 

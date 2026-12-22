@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { guides, topicGuides } from '../data/deep/index.js';
-import Md from '../lib/Md.jsx';
+import { logActivity, setLastRead, useActivity } from '../lib/activity.js';
+import Md, { Inline } from '../lib/Md.jsx';
+import { chapterDefs } from '../data/deep/defs.js';
 import ReadingControls from './ReadingControls.jsx';
 
 export const dpKey = (id, i) => `dp-${id}-${i}`;
@@ -12,6 +14,12 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
   const [openId, setOpenId] = useState(startId || null);
   const [cur, setCur] = useState(0);
   const [q, setQ] = useState('');
+  const lastGuide = useActivity().last.guide;
+
+  // Kaun sa guide/chapter khula hai, yaad rakho
+  useEffect(() => {
+    if (openId) setLastRead('guide', { id: openId, cur });
+  }, [openId, cur]);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -32,9 +40,10 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
   const others = all.filter((id) => !mine.includes(id));
   const match = (id) => !q || `${guides[id].title} ${guides[id].intro}`.toLowerCase().includes(q.toLowerCase());
 
-  const open = (id) => {
+  const open = (id, chapter) => {
     setOpenId(id);
-    setCur(0);
+    const saved = lastGuide && lastGuide.id === id ? lastGuide.cur : 0;
+    setCur(Math.min(chapter ?? saved, guides[id].chapters.length - 1));
   };
 
   const Card = ({ id }) => {
@@ -62,19 +71,24 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
         <div className="drawer-head">
           <div>
             {g ? (
-              <button type="button" className="backlink" onClick={() => setOpenId(null)}>← Saare guides</button>
+              <button type="button" className="backlink" onClick={() => setOpenId(null)}>← All guides</button>
             ) : null}
-            <h3>{g ? `🎓 ${g.title}` : '📚 Guides: W3Schools style'}</h3>
-            <div className="muted">{g ? g.intro : `${all.length} guides. Chapter chuno, padho, tick karo.`}</div>
+            <h3>{g ? `🎓 ${g.title}` : '📚 Guides: A to Z'}</h3>
+            <div className="muted">{g ? g.intro : `${all.length} guides. Pick a chapter, read it, tick it.`}</div>
           </div>
-          <button type="button" className="x" onClick={onClose} aria-label="Band karo">✕</button>
+          <button type="button" className="x" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
         <ReadingControls />
 
         {!g && (
           <div className="glist">
-            <input type="search" className="gsearch" placeholder="🔍 Guide dhundo (SQL, Python...)" value={q} onChange={(e) => setQ(e.target.value)} />
+            {lastGuide && guides[lastGuide.id] && !q && (
+              <button type="button" className="resume" onClick={() => open(lastGuide.id, lastGuide.cur)}>
+                ▶ Wahin se padho: {guides[lastGuide.id].title}, {guides[lastGuide.id].chapters[Math.min(lastGuide.cur, guides[lastGuide.id].chapters.length - 1)].title}
+              </button>
+            )}
+            <input type="search" className="gsearch" placeholder="🔍 Search guides (SQL, Python...)" value={q} onChange={(e) => setQ(e.target.value)} />
             {mine.filter(match).length > 0 && (
               <>
                 <h4 className="gsec">Is track ke liye</h4>
@@ -106,14 +120,15 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
               </nav>
               <article className="drawer-chapter" key={`${openId}-${cur}`}>
                 <h4>{ch.title}</h4>
+                {chapterDefs[openId]?.[cur] && <div className="defbox"><b>Interview definition</b><p><Inline text={chapterDefs[openId][cur]} /></p></div>}
                 <Md lines={ch.lines} />
                 <label className="cp done-btn">
-                  <input type="checkbox" checked={!!done[dpKey(openId, cur)]} onChange={(e) => onToggle(dpKey(openId, cur), e.target.checked)} />
-                  <span>Ye chapter padh liya</span>
+                  <input type="checkbox" checked={!!done[dpKey(openId, cur)]} onChange={(e) => { onToggle(dpKey(openId, cur), e.target.checked); if (e.target.checked) logActivity(); }} />
+                  <span>I read this chapter</span>
                 </label>
                 <div className="drawer-pager">
-                  <button type="button" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← Pichla</button>
-                  <button type="button" disabled={cur === g.chapters.length - 1} onClick={() => setCur(cur + 1)}>Agla →</button>
+                  <button type="button" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← Previous</button>
+                  <button type="button" disabled={cur === g.chapters.length - 1} onClick={() => setCur(cur + 1)}>Next →</button>
                 </div>
               </article>
             </div>

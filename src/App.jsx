@@ -49,6 +49,13 @@ export default function App() {
 
   return (
     <>
+      <header className="brand">
+        <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="Roadmaps" />
+        <span className="brand-dark">
+          <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
+          <b>Roadmaps</b>
+        </span>
+      </header>
       <div className="tabs">
         <nav className="tabs-scroll" role="tablist" ref={navRef}>
           {tracks.map((t) => (

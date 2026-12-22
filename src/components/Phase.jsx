@@ -4,13 +4,18 @@ import { gateKey } from '../lib/game.js';
 import { Inline } from '../lib/Md.jsx';
 import Task from './Task.jsx';
 
-export default function Phase({ trackId, phase, stat, state, actions, expandKey, forceOpen, query, matches, onLockedClick, defaultOpen }) {
+export default function Phase({ trackId, phase, stat, state, actions, expandKey, forceOpen, query, matches, onLockedClick, defaultOpen, jump }) {
   const [ref, shown] = useReveal();
   const [open, setOpen] = useState(defaultOpen);
   const [shake, setShake] = useState(false);
   const { checks, notes } = state;
   const isOpen = (open || forceOpen || !!query) && !stat.locked;
   const pct = stat.tasks ? Math.round((stat.tasksDone / stat.tasks) * 100) : 0;
+
+  // "Wahin se padho" dabane par ye phase khul jaye
+  useEffect(() => {
+    if (jump) setOpen(true);
+  }, [jump]);
 
   useEffect(() => {
     if (!shake) return undefined;
@@ -36,7 +41,7 @@ export default function Phase({ trackId, phase, stat, state, actions, expandKey,
       className={`phase${shown ? ' shown' : ''}${stat.locked ? ' locked' : ''}${stat.passed ? ' passed' : ''}${shake ? ' shake' : ''}`}
       style={{ '--col': phase.col }}
     >
-      <span className="dot">{stat.locked ? '🔒' : stat.passed ? '✔' : phase.n}</span>
+      <span className={'dot ' + (stat.locked ? 'st-lock' : stat.passed ? 'st-done' : stat.tasksDone > 0 ? 'st-part' : 'st-none')} aria-label={stat.locked ? 'Locked' : stat.passed ? 'Completed' : stat.tasksDone > 0 ? 'In progress' : 'Not started'}>{stat.locked ? '🔒' : stat.passed ? '✓' : stat.tasksDone > 0 ? '◐' : phase.n}</span>
       <div className="card">
         <button type="button" className="phase-head" onClick={headClick} aria-expanded={isOpen}>
           <div>
@@ -57,7 +62,7 @@ export default function Phase({ trackId, phase, stat, state, actions, expandKey,
           <i style={{ width: `${pct}%` }} />
         </div>
         {stat.locked && (
-          <div className="lockmsg">🔒 Pichla phase ka Gate Check poora karo, tab ye khulega (ya toolbar se lock band karo).</div>
+          <div className="lockmsg">🔒 Finish the Gate Check of the previous phase to unlock this one (or turn Lock off in More).</div>
         )}
 
         {isOpen && (
@@ -72,6 +77,7 @@ export default function Phase({ trackId, phase, stat, state, actions, expandKey,
                 <Task
                   key={i}
                   trackId={trackId}
+                  jump={jump && jump.idx === i ? jump : null}
                   task={phase.tasks[i]}
                   phaseN={phase.n}
                   idx={i}
@@ -90,7 +96,7 @@ export default function Phase({ trackId, phase, stat, state, actions, expandKey,
               <h4>
                 🚧 Gate Check ({stat.gatesDone}/{stat.gates})
               </h4>
-              <p className="gate-hint">Ye sab tick karoge tabhi agla phase khulega.</p>
+              <p className="gate-hint">Tick all of these to unlock the next phase.</p>
               {phase.gate.map((g, i) => (
                 <label className="cp" key={i}>
                   <input
