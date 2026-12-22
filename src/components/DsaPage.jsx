@@ -5,6 +5,7 @@ import Md, { Inline } from '../lib/Md.jsx';
 import { logActivity } from '../lib/activity.js';
 import { pushHistory } from '../lib/history.js';
 import DsaMock from './DsaMock.jsx';
+import { TERMS } from '../data/dsa/terms.js';
 import { schedule, unschedule } from '../lib/srs.js';
 import { BookmarkSource, dsaId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
 
@@ -15,11 +16,56 @@ const SOLVED = 'dsa-solved-v1';
 const loadSolved = () => { try { const v = JSON.parse(localStorage.getItem(SOLVED)); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
 const lc = (t) => `https://leetcode.com/problemset/?search=${encodeURIComponent(t)}`;
 
+function TermPopup({ term, onClose }) {
+  const e = TERMS[term];
+  useEffect(() => {
+    const b = document.body, h = document.documentElement;
+    const p = [b.style.overflow, b.style.paddingRight, h.style.overflow, b.style.position, b.style.top, b.style.width];
+    const y = window.scrollY, sw = window.innerWidth - h.clientWidth;
+    h.style.overflow = 'hidden'; b.style.overflow = 'hidden';
+    b.style.position = 'fixed'; b.style.top = '-' + y + 'px'; b.style.width = '100%';
+    if (sw > 0) b.style.paddingRight = sw + 'px';
+    const box = () => document.querySelector('.tp-box');
+    const stop = (ev) => {
+      const bx = box();
+      if (!bx || !bx.contains(ev.target)) { ev.preventDefault(); return; }
+      if (ev.type === 'wheel') {
+        const up = ev.deltaY < 0;
+        if ((up && bx.scrollTop <= 0) || (!up && bx.scrollTop + bx.clientHeight >= bx.scrollHeight - 1)) ev.preventDefault();
+      }
+    };
+    const k = (ev) => { if (ev.key === 'Escape') onClose(); };
+    document.addEventListener('wheel', stop, { passive: false });
+    document.addEventListener('touchmove', stop, { passive: false });
+    window.addEventListener('keydown', k);
+    return () => {
+      b.style.overflow = p[0]; b.style.paddingRight = p[1]; h.style.overflow = p[2]; b.style.position = p[3]; b.style.top = p[4]; b.style.width = p[5];
+      window.scrollTo(0, y);
+      document.removeEventListener('wheel', stop); document.removeEventListener('touchmove', stop); window.removeEventListener('keydown', k);
+    };
+  }, [onClose]);
+  return (
+    <div className="tp-back" onClick={onClose}>
+      <div className="tp-box" role="dialog" aria-modal="true" aria-label={term} onClick={(ev) => ev.stopPropagation()}>
+        <button type="button" className="tp-x" aria-label="Close" onClick={onClose}>✕</button>
+        <h3>{term}</h3>
+        {e ? (<>
+          <h4>Ye kya hai?</h4><p>{e[0]}</p>
+          <h4>Kyu use hota hai?</h4><p>{e[1]}</p>
+          <h4>Example</h4><p>{e[2]}</p>
+          {e[3] && <pre className="code">{e[3]}</pre>}
+        </>) : <p>Is topic ki detail neeche chapter me hai.</p>}
+      </div>
+    </div>
+  );
+}
+
 // Sirf DSA padhne ke liye alag page: chapters, practice problems, progress.
 export default function DsaPage({ done, onToggle, onHome }) {
   const [cur, setCur] = useState(() => Math.min(Math.max(parseInt(localStorage.getItem(CUR), 10) || 0, 0), g.chapters.length - 1));
   const [menu, setMenu] = useState(false);
   const [mock, setMock] = useState(false);
+  const [term, setTerm] = useState(null);
   const [solved, setSolved] = useState(loadSolved);
   const flip = (k) => setSolved((o) => { const n = { ...o }; if (n[k]) delete n[k]; else n[k] = 1; try { localStorage.setItem(SOLVED, JSON.stringify(n)); } catch { /* ignore */ } return n; });
   const solvedTotal = Object.keys(solved).length;
@@ -68,6 +114,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
           ))}
         </nav>
 
+        {term && <TermPopup term={term} onClose={() => setTerm(null)} />}
         <article className="dsa-main" key={cur}>
           <p className="dsa-kicker">Chapter {cur + 1} of {total}</p>
           <h2>{ch.title.replace(/^\d+\.\s*/, '')}</h2>
@@ -79,7 +126,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
           >
             {hasBookmark(saved, bid) ? '★ Saved' : '☆ Save chapter'}
           </button>
-          {ch.topics && <div className="dsa-topics"><b>Covers:</b> {ch.topics.map((t) => <span key={t}>{t}</span>)}</div>}
+          {ch.topics && <div className="dsa-topics"><b>Covers:</b> {ch.topics.map((t) => <button type="button" key={t} className="dsa-chip" onClick={() => setTerm(t)}>{t}</button>)}</div>}
           {ch.def && <div className="defbox"><b>Interview definition</b><p><Inline text={ch.def} /></p></div>}
           <BookmarkSource.Provider value={{ src: { kind: 'dsa', idx: cur }, title: `DSA: ${ch.title}` }}>
             <Md lines={ch.lines} hl={{ ctx: `d|${cur}`, src: { kind: 'dsa', idx: cur } }} />

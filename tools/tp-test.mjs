@@ -1,0 +1,17 @@
+import { spawn } from 'node:child_process';
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--disable-gpu','--remote-debugging-port=9414','--user-data-dir='+process.argv[2]+'/prof114','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9414/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+await send('Emulation.setDeviceMetricsOverride',{width:390,height:800,deviceScaleFactor:1,mobile:true});
+await send('Page.navigate',{url:'http://localhost:4179/'});await sleep(1500);
+await ev("localStorage.setItem('dsa-page-cur-v1','11');location.reload()");await sleep(1800);await ev("[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='DSA').click()");await sleep(1500);
+console.log('chips',await ev("document.querySelectorAll('.dsa-chip').length"));
+await ev("[...document.querySelectorAll('.dsa-chip')].find(b=>b.textContent==='Trie').click()");await sleep(300);
+console.log(await ev("JSON.stringify({pop:!!document.querySelector('.tp-box'),ov:document.body.style.overflow,txt:document.querySelector('.tp-box')?.innerText.slice(0,120)})"));
+await ev('window.scrollTo(0,300)');const y0=await ev('window.scrollY');await send('Input.dispatchMouseEvent',{type:'mouseWheel',x:20,y:20,deltaX:0,deltaY:400});await sleep(300);const y1=await ev('window.scrollY');await send('Input.dispatchMouseEvent',{type:'mouseWheel',x:195,y:400,deltaX:0,deltaY:400});await sleep(300);const y2=await ev('window.scrollY');console.log('scrollY',y0,y1,y2);await ev("document.querySelector('.tp-x').click()");await sleep(200);
+console.log(await ev("JSON.stringify({pop:!!document.querySelector('.tp-box'),ov:document.body.style.overflow})"));
+chrome.kill();process.exit(0);
