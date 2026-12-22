@@ -1,0 +1,34 @@
+import { spawn } from 'node:child_process';
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--disable-gpu','--remote-debugging-port=9392','--user-data-dir='+process.argv[2]+'/prof92','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9392/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};const errs=[];ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result);if(m.method==='Runtime.exceptionThrown')errs.push((m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text).slice(0,200))};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+const go=async u=>{await send('Page.navigate',{url:u});await sleep(1800)};
+await send('Runtime.enable');
+await go('http://localhost:4179/');
+await ev(`document.querySelector('.lp-announce button').click()`);await sleep(1200);
+console.log('dsa', await ev(`document.querySelector('.dsa-prog').innerText.replace(/\\n/g,' ')`));
+await ev(`document.querySelector('.dsa-practice input').click()`);await sleep(200);
+await ev(`document.querySelector('.done-btn input').click()`);await sleep(300);
+console.log('after', await ev(`document.querySelector('.dsa-prog').innerText.replace(/\\n/g,' ')+' | srs '+localStorage.getItem('srs-v1').slice(0,90)`));
+await ev(`localStorage.setItem('srs-v1', JSON.stringify(JSON.parse(localStorage.getItem('srs-v1')).map(x=>({...x,due:1}))))`);
+await go('http://localhost:4179/');
+console.log('revise', await ev(`(document.querySelector('#revise')||{innerText:'NONE'}).innerText.replace(/\\n/g,' | ')`));
+await ev(`document.querySelector('.lp-rv-done').click()`);await sleep(300);
+console.log('after done', await ev(`(document.querySelector('#revise')?'still':'gone')+' '+JSON.parse(localStorage.getItem('srs-v1'))[0]?.stage`));
+// interview mock
+await ev(`[...document.querySelectorAll('.lp-announce button')].pop().click()`);await sleep(800);
+await ev(`[...document.querySelectorAll('.iv-chip')].find(b=>b.textContent.startsWith('Git')).click()`);await sleep(800);
+await ev(`[...document.querySelectorAll('.iv-all')].find(b=>b.textContent==='Mock test').click()`);await sleep(300);
+for(let k=0;k<10;k++){await ev(`document.querySelector('.mock-show').click()`);await sleep(60);await ev(`document.querySelector('${k%3===0?'.mock-no':'.mock-ok'}').click()`);await sleep(60);}
+console.log('result', await ev(`document.querySelector('.mock').innerText.slice(0,160).replace(/\\n/g,' | ')`));
+console.log('weak', await ev(`localStorage.getItem('interview-weak-v1')`));
+await ev(`document.querySelector('.mock .iv-all').click()`);await sleep(200);
+await ev(`document.querySelector('.dsa-back').click()`);await sleep(300);
+await ev(`document.querySelector('.iv-mylist').click()`);await sleep(1000);
+console.log('mylist', await ev(`document.querySelectorAll('.iv-list > li').length+' '+document.querySelector('.iv-qt').innerText.slice(0,60)`));
+console.log('errors', JSON.stringify(errs));
+chrome.kill();process.exit(0);

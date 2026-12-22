@@ -1,12 +1,71 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ALL, FIELDS, TECHS, loadQuestions } from '../data/interview/index.js';
+import MockTest from './MockTest.jsx';
+import { SAVED, WEAK, loadSet, saveSet, removeWeak } from '../lib/ivstore.js';
+import { unschedule } from '../lib/srs.js';
 
 const KEY = 'interview-last-v1';
 const all = [...FIELDS, ...TECHS, ALL];
 const nameOf = (id) => all.find((x) => x.id === id)?.name || id;
 const LEVELS = ['All', 'Basic', 'Intermediate', 'Advanced', 'Saved'];
-const SKEY = 'interview-saved-v1';
-const loadSaved = () => { try { return new Set(JSON.parse(localStorage.getItem(SKEY) || '[]')); } catch { return new Set(); } };
+const loadSaved = () => loadSet(SAVED);
+const OPEN = 'interview-open-v1';
+
+// Sab categories ke Saved + Need revision sawal ek jagah
+function MyList({ onBack }) {
+  const [rows, setRows] = useState(null);
+  const [tick, setTick] = useState(0);
+  const [open, setOpen] = useState(() => new Set());
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const weak = loadSet(WEAK); const saved = loadSet(SAVED);
+      const keys = [...new Set([...weak, ...saved])];
+      const cats = [...new Set(keys.map((k) => k.split(':')[0]))];
+      const data = {};
+      await Promise.all(cats.map(async (c) => { try { data[c] = await loadQuestions(c); } catch { data[c] = []; } }));
+      const out = keys.map((k) => { const [c, n] = k.split(':'); const x = data[c]?.[Number(n) - 1]; return x ? { k, c, n: Number(n), ...x, weak: weak.has(k), star: saved.has(k) } : null; }).filter(Boolean);
+      if (live) setRows(out);
+    })();
+    return () => { live = false; };
+  }, [tick]);
+  const drop = (r) => {
+    removeWeak(r.k); unschedule(`iv|${r.k}`);
+    const s = loadSet(SAVED); s.delete(r.k); saveSet(SAVED, s);
+    setTick((t) => t + 1);
+  };
+  return (
+    <div className="iv">
+      <header className="iv-head">
+        <button type="button" className="dsa-back" onClick={onBack}>← Categories</button>
+        <div><h1>My revision list</h1><p>Questions you saved with the star or marked "Need revision" in a mock test, from every category.</p></div>
+      </header>
+      {!rows && <p className="muted">Loading...</p>}
+      {rows && rows.length === 0 && <p className="muted">Nothing here yet. Save a question with the star, or take a mock test.</p>}
+      <ol className="iv-list">
+        {(rows || []).map((r) => {
+          const on = open.has(r.k);
+          return (
+            <li key={r.k} className={on ? 'open' : ''}>
+              <button type="button" className="iv-q" aria-expanded={on} onClick={() => setOpen((s) => { const t = new Set(s); if (t.has(r.k)) t.delete(r.k); else t.add(r.k); return t; })}>
+                <span className="iv-n">{r.n}</span>
+                <span className="iv-qt">{r.q}<small className="iv-cat"> · {nameOf(r.c)}{r.weak ? ' · needs revision' : ''}</small></span>
+                <span className="iv-ch" aria-hidden="true">{on ? '−' : '+'}</span>
+              </button>
+              {on && (
+                <div className="iv-a">
+                  <p><b>Hinglish explanation</b>{r.h}</p>
+                  <p className="iv-en"><b>Interview answer (English)</b>{r.a}</p>
+                  <button type="button" className="iv-save" onClick={() => drop(r)}>Remove from my list</button>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
 
 // Interview prep: category par tap -> 50 Q&A (basic se advanced), tap karke answer dekho.
 export default function InterviewPage({ onHome }) {
@@ -17,12 +76,15 @@ export default function InterviewPage({ onHome }) {
   const [lvl, setLvl] = useState('All');
   const [open, setOpen] = useState(() => new Set());
   const [term, setTerm] = useState('');
+  const [mock, setMock] = useState(false);
+  const [list, setList] = useState(() => { try { const v = localStorage.getItem(OPEN) === 'list'; localStorage.removeItem(OPEN); return v; } catch { return false; } });
+  const [counts, setCounts] = useState(() => loadSet(WEAK).size + loadSaved().size);
   const [saved, setSaved] = useState(loadSaved);
   const sid = (n) => `${active}:${n}`;
   const toggleSave = (n) => setSaved((s0) => {
     const t = new Set(s0); const k = sid(n);
     if (t.has(k)) t.delete(k); else t.add(k);
-    try { localStorage.setItem(SKEY, JSON.stringify([...t])); } catch { /* ignore */ }
+    saveSet(SAVED, t);
     return t;
   });
 
@@ -53,6 +115,9 @@ export default function InterviewPage({ onHome }) {
     </button>
   );
 
+  if (list) return <MyList onBack={() => { setList(false); setCounts(loadSet(WEAK).size + loadSaved().size); }} />;
+  if (active && mock) return <div className="iv"><MockTest cat={active} catName={nameOf(active)} qs={qs} onExit={() => setMock(false)} /></div>;
+
   if (!active) {
     return (
       <div className="iv">
@@ -63,6 +128,7 @@ export default function InterviewPage({ onHome }) {
             <p>Tap your tech field or language to open it. You get 50 questions, from basic to advanced, with a Hinglish explanation and a professional English answer.</p>
           </div>
         </header>
+        <button type="button" className="iv-mylist" onClick={() => setList(true)}>★ My revision list{counts ? ` (${counts})` : ''}</button>
         <h2 className="iv-h2">Tech fields</h2>
         <div className="iv-grid">{FIELDS.map((f) => <Chip key={f.id} item={f} />)}<Chip item={ALL} /></div>
         <h2 className="iv-h2">Languages &amp; technologies</h2>
@@ -87,6 +153,7 @@ export default function InterviewPage({ onHome }) {
             <button key={l} type="button" role="tab" aria-selected={lvl === l} className={lvl === l ? 'on' : ''} onClick={() => setLvl(l)}>{l}</button>
           ))}
         </div>
+        <button type="button" className="iv-all" onClick={() => setMock(true)}>Mock test</button>
         <button type="button" className="iv-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>
       </div>
       <input type="search" className="iv-search" placeholder="Search questions and answers" value={term} onChange={(e) => setTerm(e.target.value)} aria-label="Search questions" />

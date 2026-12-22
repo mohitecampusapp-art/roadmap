@@ -1,6 +1,6 @@
 // Poora progress + notes ek JSON file mein download karo aur wapas load karo (browser data saaf ho jaye to bhi safe).
 const FIXED = [
-  'history-v1', 'interview-saved-v1',
+  'history-v1', 'interview-saved-v1', 'interview-weak-v1', 'srs-v1', 'dsa-solved-v1',
   'lang-v1',
   'highlights-v1',
   'guides-progress-v1', 'reading-prefs-v1', 'activity-v1', 'last-read-v1', 'cards-v1', 'roadmap-active-tab',

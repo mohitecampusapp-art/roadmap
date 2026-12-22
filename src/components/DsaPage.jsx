@@ -4,17 +4,23 @@ import { dsaChapters } from '../data/dsa/index.js';
 import Md, { Inline } from '../lib/Md.jsx';
 import { logActivity } from '../lib/activity.js';
 import { pushHistory } from '../lib/history.js';
+import { schedule, unschedule } from '../lib/srs.js';
 import { BookmarkSource, dsaId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
 
 const g = { title: 'DSA', chapters: dsaChapters };
 const dpKey = (i) => `dsa2-${i}`;
 const CUR = DSA_CUR;
+const SOLVED = 'dsa-solved-v1';
+const loadSolved = () => { try { const v = JSON.parse(localStorage.getItem(SOLVED)); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
 const lc = (t) => `https://leetcode.com/problemset/?search=${encodeURIComponent(t)}`;
 
 // Sirf DSA padhne ke liye alag page: chapters, practice problems, progress.
 export default function DsaPage({ done, onToggle, onHome }) {
   const [cur, setCur] = useState(() => Math.min(Math.max(parseInt(localStorage.getItem(CUR), 10) || 0, 0), g.chapters.length - 1));
   const [menu, setMenu] = useState(false);
+  const [solved, setSolved] = useState(loadSolved);
+  const flip = (k) => setSolved((o) => { const n = { ...o }; if (n[k]) delete n[k]; else n[k] = 1; try { localStorage.setItem(SOLVED, JSON.stringify(n)); } catch { /* ignore */ } return n; });
+  const solvedTotal = Object.keys(solved).length;
   const saved = useBookmarks();
   const ch = g.chapters[cur];
   const total = g.chapters.length;
@@ -40,7 +46,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
           <p>The full DSA roadmap in 16 chapters: fundamentals, complexity, every core structure, sorting, graphs, advanced structures and patterns, each with worked examples.</p>
         </div>
         <div className="dsa-prog" aria-label={`${count} of ${total} chapters read`}>
-          <b>{count}/{total}</b> chapters
+          <b>{count}/{total}</b> chapters · <b>{solvedTotal}</b> problems solved
           <div className="dsa-bar"><i style={{ width: `${pct}%` }} /></div>
         </div>
       </header>
@@ -74,10 +80,11 @@ export default function DsaPage({ done, onToggle, onHome }) {
 
           {practice.length > 0 && (
             <section className="dsa-practice">
-              <h3>Practice problems</h3>
+              <h3>Practice problems <small className="muted">({practice.filter(([t]) => solved[`${cur}|${t}`]).length}/{practice.length} solved)</small></h3>
               <ul>
                 {practice.map(([t, d]) => (
-                  <li key={t}>
+                  <li key={t} className={solved[`${cur}|${t}`] ? 'dsa-solved' : ''}>
+                    <input type="checkbox" aria-label={`Solved: ${t}`} checked={!!solved[`${cur}|${t}`]} onChange={() => { flip(`${cur}|${t}`); if (!solved[`${cur}|${t}`]) logActivity(); }} />
                     <a href={lc(t)} target="_blank" rel="noopener noreferrer">{t}</a>
                     <span className={`dsa-d dsa-${d.toLowerCase()}`}>{d}</span>
                   </li>
@@ -88,7 +95,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
           )}
 
           <label className="cp done-btn">
-            <input type="checkbox" checked={!!done[dpKey(cur)]} onChange={(e) => { onToggle(dpKey(cur), e.target.checked); if (e.target.checked) logActivity(); }} />
+            <input type="checkbox" checked={!!done[dpKey(cur)]} onChange={(e) => { onToggle(dpKey(cur), e.target.checked); if (e.target.checked) { logActivity(); schedule({ id: `dsa|${cur}`, kind: 'dsa', idx: cur, title: ch.title, sub: 'DSA chapter' }); } else unschedule(`dsa|${cur}`); }} />
             <span>I read this chapter</span>
           </label>
           <div className="drawer-pager">

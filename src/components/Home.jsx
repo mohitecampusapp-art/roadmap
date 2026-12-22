@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSrs, dueItems, reviewed } from '../lib/srs.js';
+import { DSA_CUR } from '../lib/dsaCur.js';
 import { guideMeta as guides } from '../data/deep/meta.js';
 import { tracks } from '../data/trackLite.js';
 import { getActivity, useActivity } from '../lib/activity.js';
@@ -178,6 +180,29 @@ function Faq() {
   );
 }
 
+function ReviseToday({ onOpenDsa, onOpenInterview }) {
+  const all = useSrs();
+  const due = dueItems(all);
+  if (!due.length) return null;
+  const open = (x) => {
+    if (x.kind === 'dsa') { try { localStorage.setItem(DSA_CUR, String(x.idx)); } catch { /* ignore */ } onOpenDsa(); }
+    else { try { localStorage.setItem('interview-open-v1', 'list'); } catch { /* ignore */ } onOpenInterview(); }
+  };
+  return (
+    <section className="lp-sec lp-wrap lp-revise" id="revise" aria-label="Revise today">
+      <div className="lp-head"><h2>Revise today</h2><p>{due.length} item{due.length > 1 ? 's' : ''} due for a quick revision (1, 3 and 7 days after you studied them).</p></div>
+      <ul>
+        {due.slice(0, 6).map((x) => (
+          <li key={x.id}>
+            <button type="button" className="lp-rv-open" onClick={() => open(x)}><b>{x.title}</b><small>{x.sub}</small></button>
+            <button type="button" className="lp-rv-done" onClick={() => reviewed(x.id)}>Done</button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookmarks, bookmarkCount = 0 }) {
   const act = useActivity();
   const data = useMemo(() => {
@@ -267,6 +292,9 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
             <li><b>Free</b><span>Forever</span></li>
           </ul>
         </section>
+
+        {/* REVISE TODAY */}
+        <ReviseToday onOpenDsa={onOpenDsa} onOpenInterview={onOpenInterview} />
 
         {/* ROADMAPS */}
         <section className="lp-sec lp-wrap" id="roadmaps">
