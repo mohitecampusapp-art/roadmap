@@ -4,7 +4,9 @@ import { ALL, FIELDS, TECHS, loadQuestions } from '../data/interview/index.js';
 const KEY = 'interview-last-v1';
 const all = [...FIELDS, ...TECHS, ALL];
 const nameOf = (id) => all.find((x) => x.id === id)?.name || id;
-const LEVELS = ['All', 'Basic', 'Intermediate', 'Advanced'];
+const LEVELS = ['All', 'Basic', 'Intermediate', 'Advanced', 'Saved'];
+const SKEY = 'interview-saved-v1';
+const loadSaved = () => { try { return new Set(JSON.parse(localStorage.getItem(SKEY) || '[]')); } catch { return new Set(); } };
 
 // Interview prep: category par tap -> 50 Q&A (basic se advanced), tap karke answer dekho.
 export default function InterviewPage({ onHome }) {
@@ -14,6 +16,15 @@ export default function InterviewPage({ onHome }) {
   const [loading, setLoading] = useState(false);
   const [lvl, setLvl] = useState('All');
   const [open, setOpen] = useState(() => new Set());
+  const [term, setTerm] = useState('');
+  const [saved, setSaved] = useState(loadSaved);
+  const sid = (n) => `${active}:${n}`;
+  const toggleSave = (n) => setSaved((s0) => {
+    const t = new Set(s0); const k = sid(n);
+    if (t.has(k)) t.delete(k); else t.add(k);
+    try { localStorage.setItem(SKEY, JSON.stringify([...t])); } catch { /* ignore */ }
+    return t;
+  });
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [active]);
 
@@ -25,10 +36,12 @@ export default function InterviewPage({ onHome }) {
     setQs(data);
     setOpen(new Set());
     setLvl('All');
+    setTerm('');
     setActive(pick);
     setLoading(false);
   };
-  const shown = useMemo(() => qs.map((x, i) => ({ ...x, n: i + 1 })).filter((x) => lvl === 'All' || x.level === lvl), [qs, lvl]);
+  const shown = useMemo(() => qs.map((x, i) => ({ ...x, n: i + 1 })).filter((x) => (lvl === 'All' ? true : lvl === 'Saved' ? saved.has(`${active}:${x.n}`) : x.level === lvl))
+    .filter((x) => { const t = term.trim().toLowerCase(); return !t || (x.q + ' ' + x.h + ' ' + x.a).toLowerCase().includes(t); }), [qs, lvl, term, saved, active]);
   const toggle = (n) => setOpen((s) => { const t = new Set(s); if (t.has(n)) t.delete(n); else t.add(n); return t; });
   const allOpen = shown.length > 0 && shown.every((x) => open.has(x.n));
   const setAll = (v) => setOpen(v ? new Set(shown.map((x) => x.n)) : new Set());
@@ -76,6 +89,8 @@ export default function InterviewPage({ onHome }) {
         </div>
         <button type="button" className="iv-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>
       </div>
+      <input type="search" className="iv-search" placeholder="Search questions and answers" value={term} onChange={(e) => setTerm(e.target.value)} aria-label="Search questions" />
+      {shown.length === 0 && <p className="muted">{lvl === 'Saved' ? 'No saved questions yet. Tap the star on a question to save it.' : 'No questions match your search.'}</p>}
       <ol className="iv-list">
         {shown.map((x) => {
           const on = open.has(x.n);
@@ -91,6 +106,7 @@ export default function InterviewPage({ onHome }) {
                 <div className="iv-a">
                   <p><b>Hinglish explanation</b>{x.h}</p>
                   <p className="iv-en"><b>Interview answer (English)</b>{x.a}</p>
+                  <button type="button" className={`iv-save${saved.has(`${active}:${x.n}`) ? ' on' : ''}`} onClick={() => toggleSave(x.n)}>{saved.has(`${active}:${x.n}`) ? '★ Saved for revision' : '☆ Save for revision'}</button>
                 </div>
               )}
             </li>

@@ -18,6 +18,9 @@ export const TECHS = [
   { id: 'react', name: 'React' },
   { id: 'html', name: 'HTML' },
   { id: 'css', name: 'CSS' },
+  { id: 'git', name: 'Git' },
+  { id: 'docker', name: 'Docker' },
+  { id: 'node', name: 'Node.js' },
 ];
 export const ALL = { id: 'all', name: 'All fields (mixed)', desc: '50 questions picked across all 7 fields' };
 
@@ -27,6 +30,7 @@ const loaders = {
   python: () => import('./python.js'), java: () => import('./java.js'), javascript: () => import('./javascript.js'),
   c: () => import('./c.js'), cpp: () => import('./cpp.js'), sql: () => import('./sql.js'), react: () => import('./react.js'),
   html: () => import('./html.js'), css: () => import('./css.js'),
+  git: () => import('./git.js'), docker: () => import('./docker.js'), node: () => import('./node.js'),
 };
 
 export const level = (i) => (i < 17 ? 'Basic' : i < 34 ? 'Intermediate' : 'Advanced');

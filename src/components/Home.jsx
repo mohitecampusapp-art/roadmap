@@ -323,50 +323,6 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
           </div>
         </section>
 
-        {/* READER */}
-        <section className="lp-sec lp-wrap lp-split lp-split-rev" id="reader">
-          <div>
-            <h2>Complex topics. Simple explanations.</h2>
-            <p className="lp-lead2">Understand difficult programming concepts in the language you are comfortable with. Try the sample reader: switch tabs and mark the topic as read.</p>
-            <ul className="lp-check">
-              <li><Icon.Check /> Notes in Hinglish with an English interview definition</li>
-              <li><Icon.Check /> Code with a copy button and clear output</li>
-              <li><Icon.Check /> Questions that reveal the answer when you tap</li>
-            </ul>
-          </div>
-          <ReaderPreview />
-        </section>
-
-        {/* FEATURES */}
-        <section className="lp-sec lp-alt">
-          <div className="lp-wrap">
-            <div className="lp-head"><h2>Everything you need to keep learning.</h2></div>
-            <div className="lp-feat-grid">
-              <Photo name="features" alt="A student learning on a smartphone" ratio="1 / 1">
-                <div className="lp-feat-fallback">
-                  <p className="lp-mini-label">Flashcard preview</p>
-                  <div className="lp-flash"><small>Docker basics</small><b>What is layer caching?</b><button type="button" className="lp-btn lp-btn-sm" tabIndex={-1}>Show answer</button></div>
-                  <div className="lp-streak"><b>{show.streak}</b> day streak</div>
-                </div>
-              </Photo>
-              <ul className="lp-feat-list">
-                {[
-                  [Icon.Route, 'Structured Roadmaps', 'Follow an organised path from beginner to advanced concepts.'],
-                  [Icon.Book, 'Hinglish Notes', 'Understand technical concepts through familiar language.'],
-                  [Icon.Chat, 'Interview Preparation', 'Practise important technical questions and answers.'],
-                  [Icon.Target, 'Daily Learning Goals', 'Build a consistent learning habit.'],
-                  [Icon.Cards, 'Interactive Flashcards', 'Revise important concepts quickly.'],
-                  [Icon.Wrench, 'Practical Projects', 'Apply your knowledge to real-world problems.'],
-                  [Icon.Chart, 'Progress Tracking', 'See your completed topics, levels and achievements.'],
-                  [Icon.Wifi, 'Offline-Friendly Learning', 'Continue studying when internet connectivity is limited.'],
-                ].map(([I, h, p]) => (
-                  <li key={h}><span className="ic"><I /></span><div><h3>{h}</h3><p>{p}</p></div></li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
         {/* STUDY TOOLS */}
         <section className="lp-sec lp-wrap" id="tools">
           <div className="lp-head">
@@ -407,7 +363,7 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
               </li>
             ))}
           </ul>
-          <p className="lp-center"><button type="button" className="lp-btn lp-btn-lg" onClick={() => onOpenGuides()}>Explore All {Object.keys(guides).length} Guides <Icon.Arrow /></button></p>
+          <p className="lp-center"><button type="button" className="lp-btn lp-btn-lg" onClick={() => onOpenGuides('sdemap')}>SDE: 70 Topics Map</button>{' '}<button type="button" className="lp-btn lp-btn-lg" onClick={() => onOpenGuides()}>Explore All {Object.keys(guides).length} Guides <Icon.Arrow /></button></p>
         </section>
 
         {/* PROGRESS (dark) */}
