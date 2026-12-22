@@ -9,7 +9,7 @@ export default function Phase({ trackId, phase, stat, state, actions, expandKey,
   const [open, setOpen] = useState(defaultOpen);
   const [shake, setShake] = useState(false);
   const { checks, notes } = state;
-  const isOpen = (open || forceOpen || !!query) && !stat.locked;
+  const isOpen = !!query || ((open || forceOpen) && !stat.locked);
   const pct = stat.tasks ? Math.round((stat.tasksDone / stat.tasks) * 100) : 0;
 
   // "Wahin se padho" dabane par ye phase khul jaye

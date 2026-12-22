@@ -1,0 +1,26 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const out=process.argv[2], W=+process.argv[3], theme=process.argv[4]||'light', H=900;
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--remote-debugging-port=9345',`--window-size=${W},${H}`,'--user-data-dir='+out+'/prof13','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9345/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+await send('Emulation.setDeviceMetricsOverride',{width:W,height:H,deviceScaleFactor:1,mobile:W<700});
+await send('Page.navigate',{url:'http://localhost:5173/'});await sleep(1500);
+await ev(`localStorage.clear();localStorage.setItem('reading-prefs-v1',JSON.stringify({theme:'${theme}',size:3,v:3}))`);
+await send('Page.navigate',{url:'http://localhost:5173/?r='+Math.random()});await sleep(2500);
+
+const r=[];
+await ev(`document.querySelector('.lp-menu').click()`);await sleep(200);r.push('menu open: '+await ev(`!!document.querySelector('.lp-nav.open')`));
+await ev(`[...document.querySelectorAll('.lp-nav a')].find(a=>/FAQ/.test(a.textContent)).click()`);await sleep(2500);r.push('faq scrolled: '+await ev(`Math.round(document.getElementById('faq').getBoundingClientRect().top)`));
+await ev(`document.querySelectorAll('.lp-faq-item button')[3].click()`);await sleep(400);r.push('faq4 open: '+await ev(`document.querySelectorAll('.lp-faq-item')[3].classList.contains('open')`));
+await ev(`window.scrollTo(0,0)`);
+await ev(`[...document.querySelectorAll('.lp-guides button')].find(b=>/Docker/.test(b.textContent)).click()`);await sleep(600);r.push('guide drawer: '+await ev(`document.querySelector('.drawer h3')?.textContent`));
+await ev(`document.querySelector('.drawer .x').click()`);await sleep(300);
+await ev(`[...document.querySelectorAll('.lp-tabs button')].find(b=>/Q&A/.test(b.textContent)).click()`);r.push('reader tab ok');
+await ev(`document.querySelector('.lp-card[data-t=devops] .lp-link').click()`);await sleep(800);r.push('track: '+await ev(`location.hash+' '+document.querySelector('.hero h1')?.textContent`));
+await ev(`document.querySelector('.brand-link').click()`);await sleep(500);r.push('home again: '+await ev(`!!document.querySelector('.lp')`)); r.push('returning btn: '+await ev(`document.querySelector('.lp-hero .lp-btn-primary').textContent`));
+console.log(r.join('\n'));chrome.kill();process.exit(0);

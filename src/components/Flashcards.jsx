@@ -109,7 +109,7 @@ export default function Flashcards({ track, onClose }) {
               <option key={ph.n} value={String(ph.n)}>Phase {ph.n}: {ph.title}</option>
             ))}
           </select>
-          <span className="muted">I know this: {knownInPool}/{pool.length}</span>
+          <span className="muted">Known: {knownInPool}/{pool.length}</span>
         </div>
         <div className="bar big"><i style={{ width: `${pool.length ? (knownInPool / pool.length) * 100 : 0}%` }} /></div>
 

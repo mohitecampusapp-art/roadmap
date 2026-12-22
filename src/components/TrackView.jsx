@@ -9,7 +9,7 @@ import ReadingControls from './ReadingControls.jsx';
 import Toast from './Toast.jsx';
 
 const hay = (t) =>
-  [t.t, t.d, t.x, t.c, ...(t.k || []), ...(t.n || []), ...(t.f || []), ...(t.q || []), ...(t.q2 || [])]
+  [t.t, t.d, t.def, t.x, t.c, ...(t.k || []), ...(t.n || []), ...(t.f || []), ...(t.q || []), ...(t.q2 || [])]
     .join(' ')
     .toLowerCase();
 
@@ -227,12 +227,24 @@ export default function TrackView({ track }) {
         ))}
       </main>
 
+      {q && !track.phases.some((ph) => ph.tasks.some((_, i) => matches(ph.n, i))) && (
+        <p className="muted" style={{ textAlign: 'center', padding: '24px 0' }}>No topics match "{query}".</p>
+      )}
+
       <footer className="foot">{track.footer}</footer>
       <nav className="bottomnav" aria-label="Quick nav">
-        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>⬆<span>Top</span></button>
-        <button type="button" onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.querySelector('.toolbar input[type=search]')?.focus(), 300); }}>⌕<span>Search</span></button>
-        <button type="button" onClick={() => setCardsOpen(true)}>▣<span>Cards</span></button>
-        <button type="button" onClick={() => document.querySelector('.daily .resume')?.click()}>▶<span>Resume</span></button>
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg><span>Top</span>
+        </button>
+        <button type="button" onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.querySelector('.toolbar input[type=search]')?.focus(), 300); }}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg><span>Search</span>
+        </button>
+        <button type="button" onClick={() => setCardsOpen(true)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h13a1 1 0 0 1 1 1v11" /></svg><span>Cards</span>
+        </button>
+        <button type="button" className="bn-main" onClick={() => document.querySelector('.daily .resume')?.click()}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg><span>Resume</span>
+        </button>
       </nav>
 
       {cardsOpen && <Flashcards track={track} onClose={() => setCardsOpen(false)} />}

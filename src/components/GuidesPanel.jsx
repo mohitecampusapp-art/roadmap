@@ -3,6 +3,7 @@ import { guides, topicGuides } from '../data/deep/index.js';
 import { logActivity, setLastRead, useActivity } from '../lib/activity.js';
 import Md, { Inline } from '../lib/Md.jsx';
 import { chapterDefs } from '../data/deep/defs.js';
+import GuideIcon from './GuideIcon.jsx';
 import ReadingControls from './ReadingControls.jsx';
 
 export const dpKey = (id, i) => `dp-${id}-${i}`;
@@ -52,6 +53,7 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
     return (
       <button type="button" className="gcard" onClick={() => open(id)}>
         <div className="gcard-top">
+          <GuideIcon id={id} size={30} />
           <b>{g.title}</b>
           <span>{n}/{g.chapters.length}</span>
         </div>
@@ -73,7 +75,7 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId 
             {g ? (
               <button type="button" className="backlink" onClick={() => setOpenId(null)}>← All guides</button>
             ) : null}
-            <h3>{g ? `🎓 ${g.title}` : '📚 Guides: A to Z'}</h3>
+            <h3 className="drawer-title">{g ? <><GuideIcon id={openId} size={26} /> {g.title}</> : 'Guides: A to Z'}</h3>
             <div className="muted">{g ? g.intro : `${all.length} guides. Pick a chapter, read it, tick it.`}</div>
           </div>
           <button type="button" className="x" onClick={onClose} aria-label="Close">✕</button>
