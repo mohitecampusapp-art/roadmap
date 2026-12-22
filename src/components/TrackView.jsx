@@ -99,15 +99,19 @@ export default function TrackView({ track, startJump }) {
   return (
     <>
       <div className="scroll-progress" ref={progressRef} />
-      <header className="hero">
-        <h1>{track.title}</h1>
-        <p className="sub">{track.subtitle}</p>
-        <div className="stats">
-          <span>{track.phases.length} phases</span>
-          <span>{stats.totalTasks} topics</span>
-          <span>{track.duration}</span>
-          <span>{stats.percent}% done</span>
+      <header className="hero dsa-head t-hero">
+        <div className="dsa-hero">
+          <span className="dsa-eyebrow">ROADMAP</span>
+          <h1>{track.title}</h1>
+          <p className="sub">{track.subtitle}</p>
         </div>
+        <ul className="dsa-stats t-stats">
+          <li><b>{stats.percent}<small>%</small></b><span>Done</span></li>
+          <li><b>{track.phases.length}</b><span>Phases</span></li>
+          <li><b>{stats.totalTasks}</b><span>Topics</span></li>
+          <li><b>{track.duration}</b><span>Duration</span></li>
+        </ul>
+        <div className="dsa-bar" aria-hidden="true"><i style={{ width: `${stats.percent}%` }} /></div>
         {track.levelsStrip && (
           <div className="levels-strip">
             {track.levelsStrip.map((l, i) => (

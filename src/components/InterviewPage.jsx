@@ -36,9 +36,14 @@ function MyList({ onBack }) {
   };
   return (
     <div className="iv">
-      <header className="iv-head">
+      <header className="dsa-head iv-hero">
         <button type="button" className="dsa-back" onClick={onBack}>← Categories</button>
-        <div><h1>My revision list</h1><p>Questions you saved with the star or marked "Need revision" in a mock test, from every category.</p></div>
+        <div className="dsa-hero">
+          <span className="dsa-eyebrow">REVISION</span>
+          <h1>My revision list</h1>
+          <p>Questions you saved with the star or marked "Need revision" in a mock test, from every category.</p>
+        </div>
+        <ul className="dsa-stats iv-stats2"><li><b>{rows ? rows.length : '-'}</b><span>Questions</span></li><li><b>{rows ? rows.filter((r) => r.weak).length : '-'}</b><span>Need revision</span></li></ul>
       </header>
       {!rows && <p className="muted">Loading...</p>}
       {rows && rows.length === 0 && <p className="muted">Nothing here yet. Save a question with the star, or take a mock test.</p>}
@@ -122,15 +127,23 @@ export default function InterviewPage({ onHome }) {
   if (!active) {
     return (
       <div className="iv">
-        <header className="iv-head">
+        <header className="dsa-head iv-hero">
           <button type="button" className="dsa-back" onClick={onHome}>← Home</button>
-          <div>
+          <div className="dsa-hero">
+            <span className="dsa-eyebrow">INTERVIEW PREP</span>
             <h1>Interview preparation</h1>
-            <p>Tap your tech field or language to open it. You get 50 questions, from basic to advanced, with a Hinglish explanation and a professional English answer.</p>
+            <p>Pick a tech field or language. Get 50 questions, basic to advanced, with a Hinglish explanation and a professional English answer.</p>
+          </div>
+          <ul className="dsa-stats">
+            <li><b>{FIELDS.length + TECHS.length}</b><span>Categories</span></li>
+            <li><b>50</b><span>Questions each</span></li>
+            <li><b>{counts}</b><span>In my list</span></li>
+          </ul>
+          <div className="iv-hbtns">
+            <button type="button" className={`dsa-mockbtn${mockMode ? ' on' : ''}`} onClick={() => setMockMode(!mockMode)}>{mockMode ? '✓ Now choose a category (tap to cancel)' : '⏱ Take a mock test'}</button>
+            <button type="button" className="iv-ghost" onClick={() => setList(true)}>★ My revision list</button>
           </div>
         </header>
-        <button type="button" className={`iv-mock${mockMode ? ' on' : ''}`} onClick={() => setMockMode(!mockMode)}>{mockMode ? '✓ Mock test: now choose a category below (tap to cancel)' : '⏱ Take a mock test (10 random questions)'}</button>
-        <button type="button" className="iv-mylist" onClick={() => setList(true)}>★ My revision list{counts ? ` (${counts})` : ''}</button>
         <h2 className="iv-h2">Tech fields</h2>
         <div className="iv-grid">{FIELDS.map((f) => <Chip key={f.id} item={f} />)}<Chip item={ALL} /></div>
         <h2 className="iv-h2">Languages &amp; technologies</h2>
@@ -142,12 +155,19 @@ export default function InterviewPage({ onHome }) {
 
   return (
     <div className="iv">
-      <header className="iv-head">
+      <header className="dsa-head iv-hero">
         <button type="button" className="dsa-back" onClick={() => setActive(null)}>← Categories</button>
-        <div>
-          <h1>{nameOf(active)} interview questions</h1>
+        <div className="dsa-hero">
+          <span className="dsa-eyebrow">INTERVIEW QUESTIONS</span>
+          <h1>{nameOf(active)}</h1>
           <p>50 questions, basic to advanced. Tap a question to reveal the answer.</p>
         </div>
+        <ul className="dsa-stats">
+          <li><b>{qs.length}</b><span>Questions</span></li>
+          <li><b>{[...saved].filter((k) => k.startsWith(active + ':')).length}</b><span>Saved</span></li>
+          <li><b>{open.size}</b><span>Opened</span></li>
+        </ul>
+        <button type="button" className="dsa-mockbtn" onClick={() => setMock(true)}>⏱ Take a mock test</button>
       </header>
       <div className="iv-bar">
         <div className="iv-lv" role="tablist" aria-label="Level">
@@ -155,7 +175,6 @@ export default function InterviewPage({ onHome }) {
             <button key={l} type="button" role="tab" aria-selected={lvl === l} className={lvl === l ? 'on' : ''} onClick={() => setLvl(l)}>{l}</button>
           ))}
         </div>
-        <button type="button" className="iv-all" onClick={() => setMock(true)}>Mock test</button>
         <button type="button" className="iv-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>
       </div>
       <input type="search" className="iv-search" placeholder="Search questions and answers" value={term} onChange={(e) => setTerm(e.target.value)} aria-label="Search questions" />

@@ -80,21 +80,42 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
   };
 
   const g = openId ? guides[openId] : null;
+  const gDone = g ? doneCount(openId, done) : 0;
+  const gPct = g ? Math.round((gDone / g.chapters.length) * 100) : 0;
+  const totalCh = all.reduce((n, id) => n + guides[id].chapters.length, 0);
+  const totalDone = all.reduce((n, id) => n + doneCount(id, done), 0);
   const ch = g?.chapters[cur];
 
   return (
     <div className="drawer-wrap">
       <div className="drawer-back" onClick={onClose} />
       <aside className="drawer" role="dialog" aria-label="Guides">
-        <div className="drawer-head">
-          <div>
-            {g ? (
-              <button type="button" className="backlink" onClick={() => { setTrail([]); setOpenId(null); }}>← All guides</button>
-            ) : null}
-            <h3 className="drawer-title">{g ? <><GuideIcon id={openId} size={26} /> {g.title}</> : 'Guides: A to Z'}</h3>
-            <div className="muted">{g ? g.intro : `${all.length} guides. Pick a chapter, read it, tick it.`}</div>
-          </div>
+        <div className="drawer-head dsa-head g-hero">
           <button type="button" className="x" onClick={onClose} aria-label="Close">✕</button>
+          {g ? (
+            <button type="button" className="dsa-back" onClick={() => { setTrail([]); setOpenId(null); }}>← All guides</button>
+          ) : null}
+          <div className="dsa-hero">
+            <span className="dsa-eyebrow">{g ? 'GUIDE' : 'GUIDES A TO Z'}</span>
+            <h3 className="drawer-title">{g ? <><GuideIcon id={openId} size={26} /> {g.title}</> : 'Guides: A to Z'}</h3>
+            <p>{g ? g.intro : 'Pick a chapter, read it and tick it. Chapter-by-chapter notes in simple Hinglish.'}</p>
+          </div>
+          <ul className="dsa-stats">
+            {g ? (
+              <>
+                <li><b>{gDone}<small>/{g.chapters.length}</small></b><span>Chapters done</span></li>
+                <li><b>{gPct}<small>%</small></b><span>Complete</span></li>
+                <li><b>{cur + 1}<small>/{g.chapters.length}</small></b><span>Current</span></li>
+              </>
+            ) : (
+              <>
+                <li><b>{all.length}</b><span>Guides</span></li>
+                <li><b>{totalCh}</b><span>Chapters</span></li>
+                <li><b>{totalDone}</b><span>Chapters done</span></li>
+              </>
+            )}
+          </ul>
+          <div className="dsa-bar" aria-hidden="true"><i style={{ width: `${g ? gPct : totalCh ? Math.round((totalDone / totalCh) * 100) : 0}%` }} /></div>
         </div>
 
         <ReadingControls />
@@ -124,10 +145,6 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
 
         {g && (
           <>
-            <div className="bar big">
-              <i style={{ width: `${(doneCount(openId, done) / g.chapters.length) * 100}%` }} />
-            </div>
-            <div className="muted drawer-count">{doneCount(openId, done)}/{g.chapters.length} chapters complete</div>
             <div className="drawer-body">
               <nav className="drawer-nav">
                 {g.chapters.map((c, i) => (

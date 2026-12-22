@@ -4,6 +4,7 @@ import { dsaChapters } from '../data/dsa/index.js';
 import Md, { Inline } from '../lib/Md.jsx';
 import { logActivity } from '../lib/activity.js';
 import { pushHistory } from '../lib/history.js';
+import DsaMock from './DsaMock.jsx';
 import { schedule, unschedule } from '../lib/srs.js';
 import { BookmarkSource, dsaId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
 
@@ -18,6 +19,7 @@ const lc = (t) => `https://leetcode.com/problemset/?search=${encodeURIComponent(
 export default function DsaPage({ done, onToggle, onHome }) {
   const [cur, setCur] = useState(() => Math.min(Math.max(parseInt(localStorage.getItem(CUR), 10) || 0, 0), g.chapters.length - 1));
   const [menu, setMenu] = useState(false);
+  const [mock, setMock] = useState(false);
   const [solved, setSolved] = useState(loadSolved);
   const flip = (k) => setSolved((o) => { const n = { ...o }; if (n[k]) delete n[k]; else n[k] = 1; try { localStorage.setItem(SOLVED, JSON.stringify(n)); } catch { /* ignore */ } return n; });
   const solvedTotal = Object.keys(solved).length;
@@ -37,18 +39,23 @@ export default function DsaPage({ done, onToggle, onHome }) {
   const bid = dsaId(cur);
   const practice = ch.practice || [];
 
+  if (mock) return <div className="dsa"><DsaMock onExit={() => setMock(false)} /></div>;
   return (
     <div className="dsa">
       <header className="dsa-head">
         <button type="button" className="dsa-back" onClick={onHome}>← Home</button>
-        <div>
+        <div className="dsa-hero">
+          <span className="dsa-eyebrow">DSA ROADMAP</span>
           <h1>Data Structures &amp; Algorithms</h1>
-          <p>The full DSA roadmap in 16 chapters: fundamentals, complexity, every core structure, sorting, graphs, advanced structures and patterns, each with worked examples.</p>
+          <p>16 chapters from fundamentals to advanced patterns, each with worked examples and practice problems.</p>
         </div>
-        <div className="dsa-prog" aria-label={`${count} of ${total} chapters read`}>
-          <b>{count}/{total}</b> chapters · <b>{solvedTotal}</b> problems solved
-          <div className="dsa-bar"><i style={{ width: `${pct}%` }} /></div>
-        </div>
+        <ul className="dsa-stats" aria-label="Your DSA progress">
+          <li><b>{count}<small>/{total}</small></b><span>Chapters read</span></li>
+          <li><b>{solvedTotal}</b><span>Problems solved</span></li>
+          <li><b>{pct}<small>%</small></b><span>Complete</span></li>
+        </ul>
+        <div className="dsa-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+        <button type="button" className="dsa-mockbtn" onClick={() => setMock(true)}>⏱ Take a mock round</button>
       </header>
 
       <div className="dsa-body">
