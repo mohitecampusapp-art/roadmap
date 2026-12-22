@@ -3,6 +3,7 @@ const BookmarksPanel = lazy(() => import('./components/BookmarksPanel.jsx'));
 import HighlightBar from './components/HighlightBar.jsx';
 const GuidesPanel = lazy(() => import('./components/GuidesPanel.jsx'));
 import { DSA_CUR } from './lib/dsaCur.js';
+const InterviewPage = lazy(() => import('./components/InterviewPage.jsx'));
 const DsaPage = lazy(() => import('./components/DsaPage.jsx'));
 import Home from './components/Home.jsx';
 const TrackRoute = lazy(() => import('./components/TrackRoute.jsx'));
@@ -21,7 +22,8 @@ export default function App() {
   const [id, setId] = useState(initialId);
   const isHome = id === 'home';
   const isDsa = id === 'dsa';
-  const track = getTrack(isHome || isDsa ? tracks[0].id : id);
+  const isIv = id === 'interview';
+  const track = getTrack(isHome || isDsa || isIv ? tracks[0].id : id);
   const navRef = useRef(null);
   const [guideDone, toggleGuide] = useGuideProgress();
   const [guidesOpen, setGuidesOpen] = useState(false);
@@ -48,10 +50,10 @@ export default function App() {
   };
 
   useEffect(() => {
-    document.documentElement.dataset.track = isHome || isDsa ? 'fde' : id;
-    document.title = isDsa ? 'DSA | Roadmaps' : isHome ? 'Roadmaps: learn tech skills step by step' : `${track.title} | Roadmaps`;
+    document.documentElement.dataset.track = isHome || isDsa || isIv ? 'fde' : id;
+    document.title = isIv ? 'Interview prep | Roadmaps' : isDsa ? 'DSA | Roadmaps' : isHome ? 'Roadmaps: learn tech skills step by step' : `${track.title} | Roadmaps`;
     window.history.replaceState(null, '', isHome ? window.location.pathname + window.location.search : `#${id}`);
-    if (!isHome && !isDsa) {
+    if (!isHome && !isDsa && !isIv) {
       try {
         localStorage.setItem(TAB_KEY, id);
       } catch {
@@ -65,7 +67,7 @@ export default function App() {
   useEffect(() => {
     const onHash = () => {
       const h = window.location.hash.replace('#', '');
-      if (h === 'dsa' || tracks.some((t) => t.id === h)) setId(h);
+      if (h === 'dsa' || h === 'interview' || tracks.some((t) => t.id === h)) setId(h);
       else if (!h) setId('home');
     };
     window.addEventListener('hashchange', onHash);
@@ -74,7 +76,7 @@ export default function App() {
 
   return (
     <Suspense fallback={<div className="muted" style={{ padding: 24 }}>Loading...</div>}>
-      {!isHome && !isDsa && (
+      {!isHome && !isDsa && !isIv && (
       <header className="brand">
         <a href="./" className="brand-link" onClick={(e) => { e.preventDefault(); setId('home'); }}>
         <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="Roadmaps" />
@@ -85,10 +87,12 @@ export default function App() {
         </a>
       </header>
       )}
-      {isDsa ? (
+      {isIv ? (
+        <InterviewPage onHome={() => setId('home')} />
+      ) : isDsa ? (
         <DsaPage done={guideDone} onToggle={toggleGuide} onHome={() => setId('home')} />
       ) : isHome ? (
-        <Home onOpenBookmarks={() => setBmOpen(true)} bookmarkCount={bookmarks.length} onOpenTrack={setId} onOpenDsa={() => setId('dsa')} onOpenGuides={(gid) => { setGuideStart(typeof gid === 'string' ? gid : null); setGuidesOpen(true); }} />
+        <Home onOpenBookmarks={() => setBmOpen(true)} bookmarkCount={bookmarks.length} onOpenTrack={setId} onOpenDsa={() => setId('dsa')} onOpenInterview={() => setId('interview')} onOpenGuides={(gid) => { setGuideStart(typeof gid === 'string' ? gid : null); setGuidesOpen(true); }} />
       ) : (
         <>
       <div className="tabs">

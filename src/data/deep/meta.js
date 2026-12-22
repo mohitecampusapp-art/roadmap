@@ -103,5 +103,49 @@ export const guideMeta = {
   "terraform": {
     "title": "Terraform & IaC (A to Z)",
     "chapters": 10
+  },
+  "sdemap": {
+    "title": "SDE Topics Map: 70 topics",
+    "chapters": 8
+  },
+  "cs": {
+    "title": "CS Core for SDE (A to Z)",
+    "chapters": 9
+  },
+  "algo": {
+    "title": "Algorithms Deep Dive (A to Z)",
+    "chapters": 4
+  },
+  "oscn": {
+    "title": "OS, Networks and Concurrency (A to Z)",
+    "chapters": 6
+  },
+  "db": {
+    "title": "Databases for SDE (A to Z)",
+    "chapters": 5
+  },
+  "web": {
+    "title": "Web, Backend and APIs for SDE (A to Z)",
+    "chapters": 6
+  },
+  "swe": {
+    "title": "Software Engineering Practices (A to Z)",
+    "chapters": 9
+  },
+  "arch": {
+    "title": "Architecture and Scalability (A to Z)",
+    "chapters": 5
+  },
+  "quality": {
+    "title": "Testing, Debugging and Quality (A to Z)",
+    "chapters": 4
+  },
+  "ops": {
+    "title": "Production: Logging, Deployment, Secure Coding (A to Z)",
+    "chapters": 3
+  },
+  "career": {
+    "title": "AI Tools, Projects and Career for SDE (A to Z)",
+    "chapters": 8
   }
 };

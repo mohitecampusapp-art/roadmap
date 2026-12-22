@@ -1,6 +1,27 @@
-import { Fragment, memo, useEffect, useRef, useState } from 'react';
+import { Fragment, createContext, memo, useContext, useEffect, useRef, useState } from 'react';
 import { applyAll, useHighlights } from './highlights.js';
 import { hasBookmark, snippetId, toggleBookmark, useBookmarks, useBookmarkSource } from './bookmarks.js';
+
+// Guides panel yahan open(guideId, chapterIdx) deta hai, taaki '@ ' links kaam karein
+export const GuideNav = createContext(null);
+
+function MapRow({ spec }) {
+  const nav = useContext(GuideNav);
+  const [label, ...targets] = spec.split('|');
+  return (
+    <div className="maprow">
+      <b>{label}</b>
+      <span>
+        {targets.map((t) => {
+          const [id, idx, ...rest] = t.split(':');
+          return (
+            <button key={t} type="button" disabled={!nav} onClick={() => nav && nav(id, Number(idx))}>{rest.join(':')} <i aria-hidden="true">↗</i></button>
+          );
+        })}
+      </span>
+    </div>
+  );
+}
 
 function CodeBlock({ text }) {
   const [ok, setOk] = useState(false);
@@ -91,6 +112,10 @@ function MdBase({ lines, hl }) {
           <Inline text={ln.slice(2)} />
         </div>,
       );
+    } else if (ln.startsWith('@ ')) {
+      out.push(<MapRow key={idx} spec={ln.slice(2)} />);
+    } else if (ln.startsWith('~ ')) {
+      out.push(<pre className="code diagram" key={idx}>{ln.slice(2).split('\\n').join('\n')}</pre>);
     } else if (ln.startsWith('=> ')) out.push(<pre className="code out" key={idx}>{ln.slice(3)}</pre>);
     else if (ln.startsWith('$ ')) out.push(<CodeBlock key={idx} text={ln.slice(2).split("\\n").join("\n")} />);
     else if (ln.trim()) {

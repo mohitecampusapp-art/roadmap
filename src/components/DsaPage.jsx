@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { DSA_CUR } from '../lib/dsaCur.js';
 import { dsaChapters } from '../data/dsa/index.js';
 import Md, { Inline } from '../lib/Md.jsx';
-import ReadTools from './ReadTools.jsx';
 import { logActivity } from '../lib/activity.js';
 import { pushHistory } from '../lib/history.js';
 import { BookmarkSource, dsaId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
@@ -67,7 +66,6 @@ export default function DsaPage({ done, onToggle, onHome }) {
           >
             {hasBookmark(saved, bid) ? '★ Saved' : '☆ Save chapter'}
           </button>
-          <ReadTools lines={ch.lines} def={ch.def} />
           {ch.topics && <div className="dsa-topics"><b>Covers:</b> {ch.topics.map((t) => <span key={t}>{t}</span>)}</div>}
           {ch.def && <div className="defbox"><b>Interview definition</b><p><Inline text={ch.def} /></p></div>}
           <BookmarkSource.Provider value={{ src: { kind: 'dsa', idx: cur }, title: `DSA: ${ch.title}` }}>

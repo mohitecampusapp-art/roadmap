@@ -6,7 +6,6 @@ import { computeStats, taskKey } from '../lib/game.js';
 import { toggleTheme, usePrefs } from '../lib/prefs.js';
 import { FAQS, GUIDE_ICONS, TRACK_INFO, photos, TECH_GUIDE } from './landing/data.js';
 import { Icon } from './landing/icons.jsx';
-import PlanWizard from './landing/PlanWizard.jsx';
 import './landing/landing.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -41,7 +40,7 @@ function Logo({ onClick }) {
   );
 }
 
-function Header({ onStart, onBookmarks, bookmarkCount }) {
+function Header({ onStart, onInterview, onBookmarks, bookmarkCount }) {
   const [open, setOpen] = useState(false);
   const p = usePrefs();
   const links = [['Home', 'top'], ['Roadmaps', 'roadmaps'], ['Guides', 'guides'], ['How It Works', 'how'], ['FAQs', 'faq']];
@@ -60,6 +59,7 @@ function Header({ onStart, onBookmarks, bookmarkCount }) {
           {links.map(([l, id]) => (
             <a key={id} href={`#${id}`} onClick={nav(id)}>{l}</a>
           ))}
+          <a href="#interview" className="lp-nav-iv" onClick={(e) => { e.preventDefault(); setOpen(false); onInterview(); }}>Interview</a>
         </nav>
         <div className="lp-actions">
           <button type="button" className="lp-icon-btn" onClick={toggleTheme} aria-label={p.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
@@ -69,6 +69,7 @@ function Header({ onStart, onBookmarks, bookmarkCount }) {
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
             {bookmarkCount > 0 && <span>{bookmarkCount}</span>}
           </button>
+          <button type="button" className="lp-btn lp-hide-sm" onClick={onInterview}>Interview</button>
           <button type="button" className="lp-btn lp-btn-primary lp-hide-sm" onClick={onStart}>Start Learning</button>
           <button type="button" className="lp-icon-btn lp-menu" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">
             {open ? <Icon.Close /> : <Icon.Menu />}
@@ -177,7 +178,7 @@ function Faq() {
   );
 }
 
-export default function Home({ onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookmarks, bookmarkCount = 0 }) {
+export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookmarks, bookmarkCount = 0 }) {
   const act = useActivity();
   const data = useMemo(() => {
     let topics = 0;
@@ -218,10 +219,11 @@ export default function Home({ onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookm
   return (
     <div className="lp" id="top">
       <div className="lp-announce" role="region" aria-label="Announcement">
-        <span>New: a dedicated DSA page, from Big-O to dynamic programming.</span>
-        <button type="button" onClick={onOpenDsa}>Start DSA <Icon.Arrow /></button>
+        <span>New: DSA course page and 800 interview Q&As.</span>
+        <button type="button" onClick={onOpenDsa}>DSA <Icon.Arrow /></button>
+        <button type="button" onClick={onOpenInterview}>Interview <Icon.Arrow /></button>
       </div>
-      <Header onStart={start} onBookmarks={onOpenBookmarks} bookmarkCount={bookmarkCount} />
+      <Header onInterview={onOpenInterview} onStart={start} onBookmarks={onOpenBookmarks} bookmarkCount={bookmarkCount} />
       <main>
         {/* HERO */}
         <section className="lp-hero lp-wrap">
@@ -262,7 +264,7 @@ export default function Home({ onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookm
           <ul className="lp-wrap">
             <li><b>{tracks.length}</b><span>Career Roadmaps</span></li>
             <li><b>{Object.keys(guides).length}</b><span>Detailed Guides</span></li>
-            <li><b>Hinglish</b><span>Learning</span></li>
+            <li><b>800</b><span>Interview Q&amp;As</span></li>
             <li><b>Free</b><span>Forever</span></li>
           </ul>
         </section>
@@ -298,7 +300,6 @@ export default function Home({ onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookm
           </div>
         </section>
 
-        <PlanWizard onOpenTrack={onOpenTrack} />
 
         {/* HOW IT WORKS */}
         <section className="lp-sec lp-alt" id="how">

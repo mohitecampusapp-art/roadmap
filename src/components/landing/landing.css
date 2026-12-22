@@ -247,3 +247,13 @@ html { scroll-behavior: smooth; }
 .lp-announce { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 16px; background: var(--green); color: #fff; font-size: .85rem; text-align: center; }
 .lp-announce button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: .82rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: #fff; color: #0b3d2c; cursor: pointer; }
 .lp-announce button:hover { background: rgba(255,255,255,.88); }
+.lp-nav-iv { font-weight: 700; color: var(--green) !important; }
+
+.lp-practice { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .lp-practice { grid-template-columns: repeat(3, 1fr); } }
+.lp-practice article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.lp-practice article:hover { border-color: var(--green); }
+.lp-practice .ic { color: var(--green); }
+.lp-practice h3 { font-size: 1.15rem; }
+.lp-practice p { color: var(--text2); font-size: .95rem; }
+.lp-practice .lp-link { margin-top: auto; align-self: flex-start; padding-top: 6px; }

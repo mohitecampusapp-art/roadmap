@@ -28,6 +28,8 @@ export const GUIDE_ICONS = [
 ];
 
 export const FAQS = [
+  ['What are the interview questions?', 'Open Interview from the header. Pick a field (FDE, SDE, Data Scientist, AI/ML, QA, Data Analyst, DevOps) or a language (Python, Java, JavaScript, C, C++, SQL, React, HTML, CSS). You get 50 questions from basic to advanced, with a Hinglish explanation and an English interview answer.'],
+  ['Is there a separate DSA course?', 'Yes. The DSA page has 16 chapters that follow the full DSA roadmap, with code examples and practice problems. Open it from the announcement bar at the top.'],
   ['Is Roadmaps completely free?', 'Yes. Every roadmap, guide, flashcard and note is free to use. There is no payment and no paid tier.'],
   ['Do I need to create an account?', 'No. There is no login or sign-up. Open the site and start learning.'],
   ['Can beginners use these roadmaps?', 'Yes. Each roadmap starts from the basics and moves forward one phase and one topic at a time. Some roadmaps, such as AI/ML, take longer because they cover more ground.'],

@@ -1,0 +1,17 @@
+import { spawn } from 'node:child_process';
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new','--disable-gpu','--remote-debugging-port=9383','--window-size=500,900','--user-data-dir='+process.argv[2]+'/prof83','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(2500);
+const tabs=await (await fetch('http://localhost:9383/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id])pend[m.id](m.result)};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async x=>(await send('Runtime.evaluate',{expression:x,awaitPromise:true})).result.value;
+await send('Page.navigate',{url:'http://localhost:5190/'});await sleep(2000);
+const errs=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errs.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||'').slice(0,600))});
+await send('Runtime.enable');
+await send('Page.navigate',{url:'http://localhost:5190/'});await sleep(2000);
+await ev(`document.querySelector('.lp-link, .lp-btn-lg').scrollIntoView()`);
+await ev(`[...document.querySelectorAll('button')].find(b=>/Browse Guides/.test(b.textContent)).click()`);await sleep(1200);
+console.log('drawer', await ev(`!!document.querySelector('.drawer')+' cards '+document.querySelectorAll('.gcard').length+' | '+document.body.innerText.slice(0,150).replace(/\\n/g,' ')`));
+console.log('errs', JSON.stringify(errs));
+chrome.kill();process.exit(0);

@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import ReadTools from './ReadTools.jsx';
 import { pushHistory } from '../lib/history.js';
 import { useLang } from '../lib/readtools.js';
 import { guides, topicGuides } from '../data/deep/index.js';
 import { logActivity, setLastRead, useActivity } from '../lib/activity.js';
-import Md, { Inline } from '../lib/Md.jsx';
+import Md, { GuideNav, Inline } from '../lib/Md.jsx';
 import { chapterDefs } from '../data/deep/defs.js';
 import { BookmarkSource, chapterId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
 import GuideIcon from './GuideIcon.jsx';
@@ -18,6 +17,7 @@ const doneCount = (id, done) => guides[id].chapters.filter((_, i) => done[dpKey(
 export default function GuidesPanel({ trackId, done, onToggle, onClose, startId, startChapter }) {
   const saved = useBookmarks();
   const lang = useLang();
+  const [trail, setTrail] = useState([]); // map se jump karne par wapas jaane ke liye
   const [openId, setOpenId] = useState(startId || null);
   const [cur, setCur] = useState(startId && Number.isInteger(startChapter) ? startChapter : 0);
   const [q, setQ] = useState('');
@@ -54,11 +54,20 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
     setCur(Math.min(chapter ?? saved, guides[id].chapters.length - 1));
   };
 
+  const jump = (id, i) => { setTrail((t) => [...t, { id: openId, cur }]); open(id, i); };
+  const back = () => {
+    const last = trail[trail.length - 1];
+    if (!last) return;
+    setTrail((t) => t.slice(0, -1));
+    setOpenId(last.id);
+    setCur(last.cur);
+  };
+
   const Card = ({ id }) => {
     const g = guides[id];
     const n = doneCount(id, done);
     return (
-      <button type="button" className="gcard" onClick={() => open(id)}>
+      <button type="button" className="gcard" onClick={() => { setTrail([]); open(id); }}>
         <div className="gcard-top">
           <GuideIcon id={id} size={30} />
           <b>{g.title}</b>
@@ -80,7 +89,7 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
         <div className="drawer-head">
           <div>
             {g ? (
-              <button type="button" className="backlink" onClick={() => setOpenId(null)}>← All guides</button>
+              <button type="button" className="backlink" onClick={() => { setTrail([]); setOpenId(null); }}>← All guides</button>
             ) : null}
             <h3 className="drawer-title">{g ? <><GuideIcon id={openId} size={26} /> {g.title}</> : 'Guides: A to Z'}</h3>
             <div className="muted">{g ? g.intro : `${all.length} guides. Pick a chapter, read it, tick it.`}</div>
@@ -128,6 +137,11 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
                 ))}
               </nav>
               <article className="drawer-chapter" key={`${openId}-${cur}`}>
+                {trail.length > 0 && guides[trail[trail.length - 1].id] && (
+                  <button type="button" className="backjump" onClick={back}>
+                    ← Back to {guides[trail[trail.length - 1].id].chapters[trail[trail.length - 1].cur]?.title}
+                  </button>
+                )}
                 <h4>{ch.title}</h4>
                 <button
                   type="button"
@@ -137,11 +151,12 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
                 >
                   {hasBookmark(saved, chapterId(openId, cur)) ? '★ Saved' : '☆ Save chapter'}
                 </button>
-                <ReadTools lines={ch.lines} def={chapterDefs[openId]?.[cur]} />
-                {chapterDefs[openId]?.[cur] && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={chapterDefs[openId][cur]} /></p></div>}
+                {(ch.def || chapterDefs[openId]?.[cur]) && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={ch.def || chapterDefs[openId][cur]} /></p></div>}
+                <GuideNav.Provider value={jump}>
                 <BookmarkSource.Provider value={{ src: { kind: 'chapter', guide: openId, idx: cur }, title: `${g.title}: ${ch.title}` }}>
                   <Md lines={ch.lines} hl={{ ctx: `c|${openId}|${cur}`, src: { kind: 'chapter', guide: openId, idx: cur } }} />
                 </BookmarkSource.Provider>
+                </GuideNav.Provider>
                 <label className="cp done-btn">
                   <input type="checkbox" checked={!!done[dpKey(openId, cur)]} onChange={(e) => { onToggle(dpKey(openId, cur), e.target.checked); if (e.target.checked) logActivity(); }} />
                   <span>I read this chapter</span>

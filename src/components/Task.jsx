@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import ReadTools from './ReadTools.jsx';
 import { readMinutes, useLang } from '../lib/readtools.js';
 import { pushHistory } from '../lib/history.js';
 import Md, { Inline } from '../lib/Md.jsx';
@@ -125,8 +124,8 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   };
 
   const body = (id) => {
-    if (id === 'n') return (<><ReadTools lines={task.n} def={task.def} />{task.def && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={task.def} /></p></div>}<Md lines={task.n} hl={{ ctx: `t|${trackId}|${noteKey}|n`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'n' } }} /></>);
-    if (id === 'f') return <><ReadTools lines={task.f} /><Md lines={task.f} hl={{ ctx: `t|${trackId}|${noteKey}|f`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'f' } }} /></>;
+    if (id === 'n') return (<>{task.def && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={task.def} /></p></div>}<Md lines={task.n} hl={{ ctx: `t|${trackId}|${noteKey}|n`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'n' } }} /></>);
+    if (id === 'f') return <><Md lines={task.f} hl={{ ctx: `t|${trackId}|${noteKey}|f`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'f' } }} /></>;
     if (id === 'r') return <Revision task={task} phaseN={phaseN} idx={idx} checks={checks} onCheckpoint={onCheckpoint} />;
     return (
       <textarea
