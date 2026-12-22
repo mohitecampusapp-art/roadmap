@@ -517,3 +517,15 @@ html body .pills .pill.save{margin-left:0}
 .dsa-practice li{display:flex;align-items:center;gap:10px}
 .dsa-practice li input{width:20px;height:20px;flex:none}
 .dsa-practice li.dsa-solved a{text-decoration:line-through;opacity:.65}
+
+.iv-mock{display:block;width:100%;margin:0 0 8px;padding:12px 16px;min-height:48px;border-radius:12px;border:0;background:var(--green,#0a7a55);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.iv-mock.on{background:#c2410c}
+
+.mock-opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.mock-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line,#d9e2dc);background:var(--card,#fff);color:inherit;font:inherit;line-height:1.45;cursor:pointer}
+.mock-opt:disabled{cursor:default;opacity:1}
+.mock-l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(128,128,128,.2)}
+.mock-opt.right{border-color:#15803d;background:#dcfce7;color:#14532d}
+.mock-opt.wrong{border-color:#b91c1c;background:#fee2e2;color:#7f1d1d}
+.mock-opt.right .mock-l{background:#15803d;color:#fff}.mock-opt.wrong .mock-l{background:#b91c1c;color:#fff}
+.mock-fb{font-weight:700;margin:14px 0 6px}.mock-fb.ok{color:#15803d}.mock-fb.bad{color:#b91c1c}

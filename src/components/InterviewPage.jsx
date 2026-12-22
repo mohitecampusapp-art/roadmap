@@ -77,6 +77,7 @@ export default function InterviewPage({ onHome }) {
   const [open, setOpen] = useState(() => new Set());
   const [term, setTerm] = useState('');
   const [mock, setMock] = useState(false);
+  const [mockMode, setMockMode] = useState(false);
   const [list, setList] = useState(() => { try { const v = localStorage.getItem(OPEN) === 'list'; localStorage.removeItem(OPEN); return v; } catch { return false; } });
   const [counts, setCounts] = useState(() => loadSet(WEAK).size + loadSaved().size);
   const [saved, setSaved] = useState(loadSaved);
@@ -109,7 +110,7 @@ export default function InterviewPage({ onHome }) {
   const setAll = (v) => setOpen(v ? new Set(shown.map((x) => x.n)) : new Set());
 
   const Chip = ({ item }) => (
-    <button type="button" className={`iv-chip${pick === item.id ? ' on' : ''}`} disabled={loading} onClick={() => enter(item.id)}>
+    <button type="button" className={`iv-chip${pick === item.id ? ' on' : ''}`} disabled={loading} onClick={async () => { await enter(item.id); if (mockMode) setMock(true); }}>
       <b>{item.name}</b>
       {item.desc && <small>{item.desc}</small>}
     </button>
@@ -128,6 +129,7 @@ export default function InterviewPage({ onHome }) {
             <p>Tap your tech field or language to open it. You get 50 questions, from basic to advanced, with a Hinglish explanation and a professional English answer.</p>
           </div>
         </header>
+        <button type="button" className={`iv-mock${mockMode ? ' on' : ''}`} onClick={() => setMockMode(!mockMode)}>{mockMode ? '✓ Mock test: now choose a category below (tap to cancel)' : '⏱ Take a mock test (10 random questions)'}</button>
         <button type="button" className="iv-mylist" onClick={() => setList(true)}>★ My revision list{counts ? ` (${counts})` : ''}</button>
         <h2 className="iv-h2">Tech fields</h2>
         <div className="iv-grid">{FIELDS.map((f) => <Chip key={f.id} item={f} />)}<Chip item={ALL} /></div>
