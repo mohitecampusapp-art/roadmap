@@ -219,9 +219,8 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
   return (
     <div className="lp" id="top">
       <div className="lp-announce" role="region" aria-label="Announcement">
-        <span>New: DSA course page and 800 interview Q&As.</span>
-        <button type="button" onClick={onOpenDsa}>DSA <Icon.Arrow /></button>
-        <button type="button" onClick={onOpenInterview}>Interview <Icon.Arrow /></button>
+        <button type="button" onClick={onOpenDsa}>DSA</button>
+        <button type="button" onClick={onOpenInterview}>Interview</button>
       </div>
       <Header onInterview={onOpenInterview} onStart={start} onBookmarks={onOpenBookmarks} bookmarkCount={bookmarkCount} />
       <main>
