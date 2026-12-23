@@ -5,6 +5,7 @@ import Md, { Inline } from '../lib/Md.jsx';
 import { logActivity } from '../lib/activity.js';
 import { pushHistory } from '../lib/history.js';
 import DsaMock from './DsaMock.jsx';
+import DsaCourse from './DsaCourse.jsx';
 import { TERMS } from '../data/dsa/terms.js';
 import { schedule, unschedule } from '../lib/srs.js';
 import { BookmarkSource, dsaId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
@@ -65,6 +66,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
   const [cur, setCur] = useState(() => Math.min(Math.max(parseInt(localStorage.getItem(CUR), 10) || 0, 0), g.chapters.length - 1));
   const [menu, setMenu] = useState(false);
   const [mock, setMock] = useState(false);
+  const [course, setCourse] = useState(false);
   const [term, setTerm] = useState(null);
   const [solved, setSolved] = useState(loadSolved);
   const flip = (k) => setSolved((o) => { const n = { ...o }; if (n[k]) delete n[k]; else n[k] = 1; try { localStorage.setItem(SOLVED, JSON.stringify(n)); } catch { /* ignore */ } return n; });
@@ -85,6 +87,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
   const bid = dsaId(cur);
   const practice = ch.practice || [];
 
+  if (course) return <div className="dsa"><DsaCourse onExit={() => setCourse(false)} /></div>;
   if (mock) return <div className="dsa"><DsaMock onExit={() => setMock(false)} /></div>;
   return (
     <div className="dsa">
@@ -101,6 +104,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
           <li><b>{pct}<small>%</small></b><span>Complete</span></li>
         </ul>
         <div className="dsa-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+        <button type="button" className="dsa-mockbtn" onClick={() => setCourse(true)}>🎓 Start the DSA course</button>
         <button type="button" className="dsa-mockbtn" onClick={() => setMock(true)}>⏱ Take a mock round</button>
       </header>
 
