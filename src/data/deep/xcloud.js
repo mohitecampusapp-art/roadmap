@@ -13,7 +13,7 @@ export default {
     ],
     '2.': [
       '## Region, AZ aur latency/availability ke faisle',
-      g({ title: 'Region aur Availability Zones', n: [['u', 'Users', 20, 80, 'client'], ['lb', 'Load|Balancer', 160, 80, 'lb'], ['a', 'AZ-a|app + DB primary', 330, 20, 'svc', 150, 50], ['b', 'AZ-b|app + DB standby', 330, 140, 'svc', 150, 50]], e: [['u', 'lb', '', {}], ['lb', 'a', '', {}], ['lb', 'b', '', {}], ['a', 'b', 'sync replication', { b: 1, d: 1 }]], note: 'Ek region ke andar kai AZs (alag power/network). Ek AZ gira to doosra serve karta hai.' }),
+      g({"title":"Region aur Availability Zones","n":[["u","Users",0,1,"client"],["lb","Load|Balancer",1,1,"lb"],["a","AZ-a|app + DB primary",2,0,"svc"],["b","AZ-b|app + DB standby",2,2,"svc"]],"e":[["u","lb","",""],["lb","a","",""],["lb","b","",""],["a","b","sync replication","bd"]],"note":"Ek region ke andar kai AZs (alag power/network). Ek AZ gira to doosra serve karta hai."}),
       '- **Region** = geography ka cluster (ap-south-1 Mumbai). **AZ** = region ke andar alag data centers (kam latency, alag failure domain). **Edge/CDN POP** = users ke paas cache.',
       '- **Region chunne ke factors:** user se latency, **data residency/compliance** (India ka data India me), service availability, **price** (regions me alag), disaster recovery pair.',
       '- **Availability:** single AZ = AZ gira to down. **Multi-AZ** (standard production) = HA. **Multi-region** = DR/global latency, par mehnga aur complex (data replication, failover).',
@@ -81,7 +81,7 @@ Connection: pooling (RDS Proxy/pgbouncer), serverless se connection storm bachao
     ],
     '7.': [
       '## VPC ka design: subnets, routing, security',
-      g({ title: 'Standard 3-tier VPC', n: [['i', 'Internet', 20, 80, 'ext'], ['igw', 'Internet|Gateway', 150, 80, 'lb'], ['alb', 'ALB|public subnet', 300, 20, 'lb'], ['app', 'App servers|private subnet', 300, 120, 'svc'], ['db', 'Database|private (isolated)', 480, 120, 'db'], ['nat', 'NAT GW|public', 480, 20, 'lb']], e: [['i', 'igw', '', { b: 1 }], ['igw', 'alb', '', {}], ['alb', 'app', '', {}], ['app', 'db', '', {}], ['app', 'nat', 'outbound', { d: 1 }]], note: 'Sirf ALB public; app aur DB private. Outbound internet NAT se.' }),
+      g({"title":"Standard 3-tier VPC","n":[["i","Internet",0,1,"ext"],["igw","Internet|Gateway",1,1,"lb"],["alb","ALB|public subnet",2,0,"lb"],["app","App servers|private subnet",2,2,"svc"],["db","Database|private (isolated)",3,2,"db"],["nat","NAT GW|public",3,0,"lb"]],"e":[["i","igw","","b"],["igw","alb","",""],["alb","app","",""],["app","db","",""],["app","nat","outbound","d"]],"note":"Sirf ALB public; app aur DB private. Outbound internet NAT se."}),
       '- **VPC** = tumhara private network (CIDR, jaise `10.0.0.0/16`). **Subnet** = VPC ka hissa ek AZ me. **Public subnet** = route table me Internet Gateway; **private** = nahi (outbound ke liye NAT Gateway). **Route table** traffic ka raasta.',
       '- **Security Group** (instance level, **stateful**, sirf allow rules) vs **NACL** (subnet level, **stateless**, allow+deny). SG chaining: DB ka SG sirf app ke SG se 5432 allow kare.',
       c(`ALB SG   : in 443 from 0.0.0.0/0
@@ -154,7 +154,7 @@ IaC          CloudFormation | Deployment Manager  | ARM/Bicep   (sab jagah Terra
         '- Requirement: 50K users/day, 99.9%, payment data. **Design:** Route 53 -> CloudFront -> ALB (public, 2 AZ) -> ECS Fargate (private, autoscale 2-10) -> RDS PostgreSQL Multi-AZ (private) + ElastiCache Redis. S3 uploads (presigned). Secrets Manager. WAF on ALB/CloudFront.',
         '- **Kyun:** multi-AZ = AZ failure survive; private subnets = DB internet se door; CDN + cache = latency/cost; WAF = common attacks. **Cost levers:** Savings Plan, NAT per AZ ki jagah VPC endpoints, log retention.',
         '## Design 2: Event-driven image pipeline',
-        g({ title: 'Image processing pipeline', n: [['u', 'User|browser', 20, 80, 'client'], ['s3', 'S3 uploads', 160, 80, 'db'], ['q', 'SQS|queue + DLQ', 300, 80, 'queue'], ['w', 'Workers|(Lambda/Fargate)', 450, 80, 'svc'], ['o', 'S3 thumbs|+ DynamoDB meta', 620, 80, 'db']], e: [['u', 's3', 'presigned PUT', {}], ['s3', 'q', 'event', {}], ['q', 'w', 'poll', {}], ['w', 'o', 'save', {}]], note: 'Queue spikes ko smooth karti hai; DLQ failed jobs rakhti hai; workers independent scale.' }),
+        g({"title":"Image processing pipeline","n":[["u","User|browser",0,0,"client"],["s3","S3 uploads",1,0,"db"],["q","SQS|queue + DLQ",2,0,"queue"],["w","Workers|(Lambda/Fargate)",3,0,"svc"],["o","S3 thumbs|+ DynamoDB meta",4,0,"db"]],"e":[["u","s3","presigned PUT",""],["s3","q","event",""],["q","w","poll",""],["w","o","save",""]],"note":"Queue spikes ko smooth karti hai; DLQ failed jobs rakhti hai; workers independent scale."}),
         '- **Kyun:** upload server par nahi (presigned), queue se decouple + retry, workers idempotent (same image dobara aaye to safe), DLQ + alarm. Scale = queue depth.',
         '## Design 3: Static site + serverless API (sabse sasta)',
         '- S3 + CloudFront (React build), API Gateway + Lambda, DynamoDB, Cognito (auth), Route 53, ACM. Kam traffic par mahine ka bill ~ chhota; scale automatic; ops lagbhag zero. **Trade-off:** cold start, vendor lock-in, relational queries mushkil.',

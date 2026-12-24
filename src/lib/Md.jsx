@@ -1,4 +1,5 @@
 import { Fragment, createContext, memo, useContext, useEffect, useRef, useState } from 'react';
+import SECDEFS from '../data/secdefs/index.js';
 import Diagram from './Diagram.jsx';
 import { applyAll, useHighlights } from './highlights.js';
 import { hasBookmark, snippetId, toggleBookmark, useBookmarks, useBookmarkSource } from './bookmarks.js';
@@ -38,15 +39,15 @@ function CodeBlock({ text }) {
   };
   return (
     <div className="codewrap">
-      <pre className="code">{text}</pre>
-      <span className="codebtns">
+      <div className="codebar"><span className="codelabel">code</span><span className="codebtns">
         {source && (
           <button type="button" className={`copybtn${isSaved ? ' on' : ''}`} aria-pressed={isSaved} onClick={() => toggleBookmark({ id: sid, type: 'snippet', title: text.split('\n')[0].slice(0, 60), sub: source.title, src: source.src, code: text })}>
             {isSaved ? 'Saved' : 'Save'}
           </button>
         )}
         <button type="button" className="copybtn" onClick={copy}>{ok ? 'Copied' : 'Copy'}</button>
-      </span>
+      </span></div>
+      <pre className="code">{text}</pre>
     </div>
   );
 }
@@ -106,7 +107,17 @@ function MdBase({ lines, hl }) {
       return;
     }
     flush();
-    if (ln.startsWith('## ')) out.push(<h5 key={idx}>{ln.slice(3)}</h5>);
+    if (ln.startsWith('## ')) {
+      out.push(<h5 key={idx}>{ln.slice(3)}</h5>);
+      const sd = SECDEFS[ln.slice(3).trim()];
+      if (sd) {
+        let prose = false;
+        for (let j = idx + 1; j < lines.length && !lines[j].startsWith('## '); j += 1) {
+          if (lines[j].trim() && !/^(\$ |=> |~ |% |> )/.test(lines[j])) { prose = true; break; }
+        }
+        if (!prose) out.push(<p className="secdef" key={`sd${idx}`}><b>Short definition:</b> <Inline text={sd} /></p>);
+      }
+    }
     else if (ln.startsWith('> ')) {
       out.push(
         <div className="tip" key={idx}>

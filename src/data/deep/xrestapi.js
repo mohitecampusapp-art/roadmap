@@ -5,7 +5,7 @@ export default {
   more: {
     '1.': [
       '## Ek request ke andar kya hota hai',
-      g({ title: 'Ek API request ka safar', n: [['c', 'Client|(browser/app)', 20, 90, 'client'], ['dns', 'DNS', 190, 20, 'ext'], ['lb', 'Load|Balancer', 190, 90, 'lb'], ['api', 'API|server', 360, 90, 'svc'], ['db', 'Database', 530, 90, 'db']], e: [['c', 'dns', '1 naam -> IP', {}], ['c', 'lb', '2 HTTPS request', {}], ['lb', 'api', '3 forward', {}], ['api', 'db', '4 query', {}], ['db', 'api', '5 rows', { d: 1 }], ['api', 'c', '6 JSON response', { d: 1, c: 1 }]], note: 'DNS lookup, TCP+TLS handshake, request, processing, response: har step latency jodta hai.' }),
+      g({"title":"Ek API request ka safar","n":[["c","Client|(browser/app)",0,1,"client"],["dns","DNS",1,0,"ext"],["lb","Load|Balancer",1,1,"lb"],["api","API|server",2,1,"svc"],["db","Database",3,1,"db"]],"e":[["c","dns","1 naam -> IP",""],["c","lb","2 HTTPS request",""],["lb","api","3 forward",""],["api","db","4 query",""],["db","api","5 rows","d"],["api","c","6 JSON response","dc"]],"note":"DNS lookup, TCP+TLS handshake, request, processing, response: har step latency jodta hai."}),
       '- **Request** = method + URL + headers + (optional) body. **Response** = status code + headers + body. HTTP **stateless** hai: har request me server ko poori jaankari (token) chahiye.',
       c(`POST /api/v1/orders HTTP/1.1
 Host: shop.example.com

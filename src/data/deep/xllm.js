@@ -6,7 +6,7 @@ export default {
     '1.': [
       '## LLM asal me kya karta hai: next-token prediction',
       'LLM ek bada neural network (Transformer) hai jo text ke tokens dekh kar **agla token** predict karna seekhta hai, internet-scale text par. Jawab banane ke liye wo ek-ek token generate karta hai (autoregressive), har naya token pichhle sab ko dekh kar.',
-      g({ title: 'LLM kaise banta hai', n: [['d', 'Pretraining|(trillions of tokens)', 20, 80, 'db'], ['b', 'Base model|text complete karta', 200, 80, 'svc'], ['s', 'SFT|instruction examples', 370, 80, 'svc'], ['r', 'RLHF / preference|tuning', 540, 80, 'svc'], ['a', 'Assistant|helpful, safe', 720, 80, 'hl']], e: [['d', 'b', '', {}], ['b', 's', '', {}], ['s', 'r', '', {}], ['r', 'a', '', {}]], note: 'Pretraining se knowledge/language, baad ke stages se instruction-following aur safety.' }),
+      g({"title":"LLM kaise banta hai","n":[["d","Pretraining|(trillions of tokens)",0,0,"db"],["b","Base model|text complete karta",1,0,"svc"],["s","SFT|instruction examples",2,0,"svc"],["r","RLHF / preference|tuning",3,0,"svc"],["a","Assistant|helpful, safe",4,0,"hl"]],"e":[["d","b","",""],["b","s","",""],["s","r","",""],["r","a","",""]],"note":"Pretraining se knowledge/language, baad ke stages se instruction-following aur safety."}),
       '- **Kya achha:** likhna, summarize, translate, code, extract, classify, reasoning (kai tasks me). **Kya kamzor:** exact facts (hallucination), taza jaankari (knowledge cutoff), lambi arithmetic, apne aap ko verify karna, har baar same output (probabilistic).',
       '- **Hallucination:** model confident par galat/banaya hua jawab deta hai kyunki wo "sahi lagne wala text" banata hai, truth database nahi. Fix: grounding (RAG), tools, citations, verification, "pata nahi" ki permission.',
       '- **Model prakaar:** base vs instruct/chat, small (fast/sasta) vs large (smart/mehnga), reasoning models (jawab se pehle soch-vichar tokens), multimodal (image/audio), open-weight (Llama, Mistral) vs API models.',
@@ -107,7 +107,7 @@ def classify(text, tries=2):
             text += f"\\n\\nPichhla output invalid tha: {e}. Sirf valid JSON do."
     raise RuntimeError("invalid output")`),
       '- **Tool use / function calling:** tum tools ke naam + JSON schema batate ho; model decide karta hai kab kaun sa tool kis arguments se bulana hai; **tum** tool chalate ho aur result wapas bhejte ho; model final jawab banata hai.',
-      g({ title: 'Tool-use loop', t: 'seq', a: ['User', 'App', 'LLM', 'Tool/API'], m: [['User', 'App', 'Bangalore ka mausam?'], ['App', 'LLM', 'prompt + tools list'], ['LLM', 'App', 'tool_call: get_weather(city=Bangalore)', 'r'], ['App', 'Tool/API', 'HTTP request'], ['Tool/API', 'App', '{temp: 24, rain: false}', 'r'], ['App', 'LLM', 'tool_result bhejo'], ['LLM', 'App', 'Bangalore me 24C, baarish nahi', 'r'], ['App', 'User', 'jawab']] }),
+      g({"title":"Tool-use loop","t":"seq","a":["User","App","LLM","Tool/API"],"m":[[0,1,"Bangalore ka mausam?"],[1,2,"prompt + tools list"],[2,1,"tool_call: get_weather(city=Bangalore)","r"],[1,3,"HTTP request"],[3,1,"{temp: 24, rain: false}","r"],[1,2,"tool_result bhejo"],[2,1,"Bangalore me 24C, baarish nahi","r"],[1,0,"jawab"]]}),
       c(`tools = [{
   "name": "get_weather",
   "description": "Kisi shehar ka abhi ka mausam",
@@ -200,7 +200,7 @@ print("accuracy", run_eval(v1_prompt), "->", run_eval(v2_prompt))`),
         '## Requirement',
         'Company ka support assistant: customer sawaal puche (refund policy, order status), assistant policy docs se jawab de, order status tool se nikale, galat/unsafe par human ko escalate kare.',
         '## Architecture',
-        g({ title: 'Support assistant', n: [['u', 'Customer', 20, 90, 'client'], ['gw', 'API gateway|auth, rate limit', 170, 90, 'lb'], ['o', 'Orchestrator|(prompt + loop)', 340, 90, 'svc'], ['llm', 'LLM', 520, 20, 'ext'], ['r', 'Retriever|policy docs', 520, 90, 'db'], ['t', 'Order API|(tool, read-only)', 520, 160, 'svc'], ['h', 'Human|escalation', 340, 170, 'hl']], e: [['u', 'gw', '', {}], ['gw', 'o', '', {}], ['o', 'llm', '', { b: 1 }], ['o', 'r', 'top-k', { b: 1 }], ['o', 't', 'tool call', { b: 1 }], ['o', 'h', 'low confidence', { d: 1 }]], note: 'Har call traced; PII mask; output schema validated.' }),
+        g({"title":"Support assistant","n":[["u","Customer",0,1,"client"],["gw","API gateway|auth, rate limit",1,1,"lb"],["o","Orchestrator|(prompt + loop)",2,1,"svc"],["llm","LLM",3,0,"ext"],["r","Retriever|policy docs",3,1,"db"],["t","Order API|(tool, read-only)",3,2,"svc"],["h","Human|escalation",2,2,"hl"]],"e":[["u","gw","",""],["gw","o","",""],["o","llm","","b"],["o","r","top-k","b"],["o","t","tool call","b"],["o","h","low confidence","d"]],"note":"Har call traced; PII mask; output schema validated."}),
         '## Step-by-step',
         '- **1. Success metric:** resolution rate, correct-answer rate (eval), escalation rate, CSAT, cost per ticket, p95 latency.',
         '- **2. Eval set pehle:** 100 real tickets (easy/hard/adversarial/out-of-scope) + expected answer ya rubric. Baseline (bina AI) vs v1.',

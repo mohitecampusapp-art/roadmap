@@ -74,7 +74,7 @@ np.split(np.arange(6), 3)          # [array([0,1]), array([2,3]), array([4,5])]`
 A + np.array([1, 2, 3, 4])        # (3,4)+(4,)   => OK, har row me add
 A + np.array([[1], [2], [3]])     # (3,4)+(3,1)  => OK, har column me add
 A + np.array([1, 2, 3])           # (3,4)+(3,)   => ERROR (4 vs 3)`),
-      g({ title: 'Broadcasting: (3,1) + (1,4)', n: [['a', '(3,1)|[[1],[2],[3]]', 20, 70, 'client', 130, 56], ['b', '(1,4)|[10,20,30,40]', 20, 150, 'client', 130, 56], ['r', 'result (3,4)|har pair ka sum', 260, 110, 'hl', 140, 56]], e: [['a', 'r', 'column 4 baar copy', {}], ['b', 'r', 'row 3 baar copy', {}]], note: 'Copy actually banti nahi, sirf stride trick se; isliye memory bachti hai.' }),
+      g({"title":"Broadcasting: (3,1) + (1,4)","n":[["a","(3,1)|[[1],[2],[3]]",0,0,"client"],["b","(1,4)|[10,20,30,40]",0,2,"client"],["r","result (3,4)|har pair ka sum",1,1,"hl"]],"e":[["a","r","column 4 baar copy",""],["b","r","row 3 baar copy",""]],"note":"Copy actually banti nahi, sirf stride trick se; isliye memory bachti hai."}),
       c(`x = np.array([[1], [2], [3]])      # (3,1)
 y = np.array([10, 20, 30, 40])      # (4,)
 print(x + y)

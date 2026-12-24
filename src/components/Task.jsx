@@ -56,7 +56,15 @@ function Toc({ lines }) {
   if (heads.length < 2) return null;
   const go = (i, e) => {
     const els = e.currentTarget.closest(".panel").querySelectorAll("h5");
-    els[i]?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = els[i];
+    document.querySelectorAll(".sec-hit").forEach((x) => x.classList.remove("sec-hit"));
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      void el.offsetWidth; // animation dobara chalane ke liye
+      el.classList.add("sec-hit");
+      clearTimeout(window.__secHitT);
+      window.__secHitT = setTimeout(() => el.classList.remove("sec-hit"), 3200);
+    }
     setOpen(false);
   };
   return (
@@ -78,7 +86,8 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   const ref = useRef(null);
 
   // Panel kholne par yaad rakho ki kahan tak padha (Continue button ke liye)
-  const setPanel = (p) => {
+  const setPanel = (p0) => {
+    const p = p0 === 'f' ? 'n' : p0;
     setPanelRaw(p);
     if (trackId) setLastRead(trackId, { phase: phaseN, idx, panel: p });
     if (trackId && p) pushHistory({ key: `t|${trackId}|${phaseN}|${idx}`, title: task.t, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: p } });
@@ -92,11 +101,11 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   const isSaved = hasBookmark(saved, bid);
   const bsrc = { src: { kind: 'topic', track: trackId, p: phaseN, i: idx }, title: task.t };
   const readKey = (p) => `r${noteKey}-${p}`;
+  const isRead = (id) => (id === 'm' ? !!notes[noteKey] : !!checks[readKey(id)] || (id === 'n' && !!checks[readKey('f')]));
 
   // Kaun kaun se sections hain (order yahi rahega)
   const sections = [
-    task.n && { id: 'n', label: '📚 Notes', title: 'Full notes' },
-    task.f && { id: 'f', label: '📖 Chapter', title: 'Full chapter' },
+    (task.n || task.f) && { id: 'n', label: '📖 Chapter', title: 'Chapter' },
     { id: 'r', label: '🧠 Q&A + Checkpoints', title: 'Revision + Q&A + Checkpoints' },
     { id: 'm', label: '✍️ My notes', title: 'My notes' },
   ].filter(Boolean);
@@ -104,7 +113,7 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   // "Wahin se padho": is topic par scroll karo aur pichla section kholo
   useEffect(() => {
     if (!jump) return undefined;
-    const first = jump.panel || (task.n ? 'n' : 'r');
+    const first = jump.panel === 'f' ? 'n' : (jump.panel || (task.n || task.f ? 'n' : 'r'));
     setPanelRaw(first);
     const t = setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
     return () => clearTimeout(t);
@@ -114,6 +123,7 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   const show = (id) => forceOpen || panel === id;
   const markRead = (id, value) => {
     onToggle(readKey(id), value);
+    if (id === 'n') onToggle(readKey('f'), value);
     if (value) logActivity();
     // Padh liya to agla section khud khul jaye (padhte rehne ka flow)
     if (value) {
@@ -124,8 +134,7 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   };
 
   const body = (id) => {
-    if (id === 'n') return (<>{task.def && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={task.def} /></p></div>}<Md lines={task.n} hl={{ ctx: `t|${trackId}|${noteKey}|n`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'n' } }} /></>);
-    if (id === 'f') return <><Md lines={task.f} hl={{ ctx: `t|${trackId}|${noteKey}|f`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'f' } }} /></>;
+    if (id === 'n') return (<>{task.def && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={task.def} /></p></div>}{task.n && <Md lines={task.n} hl={{ ctx: `t|${trackId}|${noteKey}|n`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'n' } }} />}{task.f && <Md lines={task.f} hl={{ ctx: `t|${trackId}|${noteKey}|f`, src: { kind: 'topic', track: trackId, p: phaseN, i: idx, panel: 'f' } }} />}</>);
     if (id === 'r') return <Revision task={task} phaseN={phaseN} idx={idx} checks={checks} onCheckpoint={onCheckpoint} />;
     return (
       <textarea
@@ -149,7 +158,7 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
 
       <div className="pills" role="tablist">
         {sections.map((s) => {
-          const read = s.id === 'm' ? !!notes[noteKey] : !!checks[readKey(s.id)];
+          const read = isRead(s.id);
           return (
             <button
               key={s.id}
@@ -176,16 +185,16 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
 
       {sections.map((s) =>
         show(s.id) ? (
-          <section className="panel" key={s.id}>
-            <div className="panel-bar"><h4 className="panel-title">{s.title} <span className="panel-of">· {task.t}</span></h4>{(s.id === 'n' || s.id === 'f') && <Toc lines={s.id === 'n' ? task.n : task.f} />}</div>
+          <section className={`panel${s.id === 'n' ? ' book' : ''}`} key={s.id}>
+            <div className="panel-bar"><h4 className="panel-title">{s.title} <span className="panel-of">· {task.t}</span></h4>{s.id === 'n' && <Toc lines={[...(task.n || []), ...(task.f || [])]} />}</div>
             {body(s.id)}
             {s.id !== 'm' && (
               <button
                 type="button"
-                className={`readbtn${checks[readKey(s.id)] ? ' on' : ''}`}
-                onClick={() => markRead(s.id, !checks[readKey(s.id)])}
+                className={`readbtn${isRead(s.id) ? ' on' : ''}`}
+                onClick={() => markRead(s.id, !isRead(s.id))}
               >
-                {checks[readKey(s.id)] ? '✓ Marked as read (tap to undo)' : '✓ Mark as read'}
+                {isRead(s.id) ? '✓ Marked as read (tap to undo)' : '✓ Mark as read'}
               </button>
             )}
           </section>

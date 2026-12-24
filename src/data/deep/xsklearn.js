@@ -5,7 +5,7 @@ export default {
   more: {
     '1.': [
       '## ML workflow aur sklearn ki API ka design',
-      g({ title: 'ML project ka flow', n: [['p', 'Problem|+ metric', 20, 80, 'client'], ['d', 'Data|split first', 160, 80, 'db'], ['e', 'EDA +|features', 300, 80, 'svc'], ['m', 'Baseline|model', 440, 80, 'svc'], ['t', 'Tune +|validate (CV)', 580, 80, 'svc'], ['f', 'Final test|+ deploy', 720, 80, 'hl']], e: [['p', 'd', '', {}], ['d', 'e', '', {}], ['e', 'm', '', {}], ['m', 't', '', {}], ['t', 'f', '', {}]], note: 'Test set sirf aakhir me, ek baar.' }),
+      g({"title":"ML project ka flow","n":[["p","Problem|+ metric",0,0,"client"],["d","Data|split first",1,0,"db"],["e","EDA +|features",2,0,"svc"],["m","Baseline|model",3,0,"svc"],["t","Tune +|validate (CV)",4,0,"svc"],["f","Final test|+ deploy",5,0,"hl"]],"e":[["p","d","",""],["d","e","",""],["e","m","",""],["m","t","",""],["t","f","",""]],"note":"Test set sirf aakhir me, ek baar."}),
       '- **Supervised** (labels hain): regression (number) / classification (class). **Unsupervised:** clustering, dimensionality reduction. **Semi/Self-supervised, Reinforcement** alag.',
       '- **sklearn API (consistent):** `Estimator.fit(X, y)` seekho, `predict(X)` prediction, `transform(X)` (preprocessors), `score(X, y)`. `X` shape `(n_samples, n_features)`, `y` shape `(n_samples,)`.',
       c(`from sklearn.model_selection import train_test_split

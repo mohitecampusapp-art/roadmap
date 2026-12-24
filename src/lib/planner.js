@@ -2,7 +2,7 @@ import { taskKey } from './game.js';
 
 // Daily Study Planner: diye gaye time mein kaun se sections padhne hain, ye order se suggest karta hai.
 export const MINUTES = [30, 60, 90, 120, 180];
-const STEP = { n: ['Read the notes', 45], f: ['Read the full chapter', 60], r: ['Do the Q&A and checkpoints', 45] };
+const STEP = { n: ['Read the chapter', 75], r: ['Do the Q&A and checkpoints', 45] };
 const FLASH = 15;
 const KEY = 'daily-minutes-v1';
 
@@ -32,9 +32,9 @@ export function buildPlan(track, stats, checks, minutes) {
     for (let i = 0; i < ph.tasks.length; i += 1) {
       const t = ph.tasks[i];
       if (checks[taskKey(ph.n, i)]) continue;
-      for (const id of ['n', 'f', 'r']) {
-        if (id !== 'r' && !t[id]) continue;
-        if (checks[`r${ph.n}-${i}-${id}`]) continue;
+      for (const id of ['n', 'r']) {
+        if (id === 'n' && !t.n && !t.f) continue;
+        if (checks[`r${ph.n}-${i}-${id}`] || (id === 'n' && checks[`r${ph.n}-${i}-f`])) continue;
         const [label, mins] = STEP[id];
         // pehla step hamesha lo; baad wale tab jab kam se kam 60% time bacha ho
         if (steps.length && left() < mins * 0.6) break outer;

@@ -5,7 +5,7 @@ export default {
   more: {
     '1.': [
       '## Kubernetes ka architecture: kaun kya karta hai',
-      g({ title: 'Kubernetes cluster', n: [['u', 'kubectl|(tum)', 20, 100, 'client'], ['api', 'API server', 180, 100, 'svc'], ['etcd', 'etcd|(cluster state)', 340, 20, 'db'], ['sch', 'Scheduler', 340, 100, 'svc'], ['cm', 'Controller|manager', 340, 180, 'svc'], ['k', 'kubelet +|container runtime|(worker node)', 540, 100, 'hl', 150, 56]], e: [['u', 'api', 'YAML/REST', {}], ['api', 'etcd', 'read/write', { b: 1 }], ['api', 'sch', 'unscheduled pods', { b: 1 }], ['api', 'cm', 'watch', { b: 1 }], ['api', 'k', 'pod spec', {}]], note: 'Control plane = API server, etcd, scheduler, controllers. Worker node = kubelet, kube-proxy, runtime.' }),
+      g({"title":"Kubernetes cluster","n":[["u","kubectl|(tum)",0,1,"client"],["api","API server",1,1,"svc"],["etcd","etcd|(cluster state)",2,0,"db"],["sch","Scheduler",2,1,"svc"],["cm","Controller|manager",2,2,"svc"],["k","kubelet +|container runtime|(worker node)",3,1,"hl"]],"e":[["u","api","YAML/REST",""],["api","etcd","read/write","b"],["api","sch","unscheduled pods","b"],["api","cm","watch","b"],["api","k","pod spec",""]],"note":"Control plane = API server, etcd, scheduler, controllers. Worker node = kubelet, kube-proxy, runtime."}),
       '- **Declarative + reconciliation loop:** tum "desired state" likhte ho (3 replicas), controllers lagatar actual state dekhte aur usko desired ke barabar karte rehte hain. Pod mar gaya to naya ban jata hai: yehi **self-healing** hai.',
       '- **Control plane:** API server (sab kuch iske through, auth/validation), etcd (saara state, key-value, backup zaroori), scheduler (pod kis node par), controller manager (Deployment/ReplicaSet/Node controllers). **Node:** kubelet (pod chalata), kube-proxy (Service routing), container runtime (containerd).',
       '- **Kab chahiye:** kai services, auto scaling, rolling updates, self-healing. **Kab nahi:** ek chhota app (Docker Compose / PaaS / Cloud Run kaafi). K8s ka operational kharcha bada hai.',
@@ -261,7 +261,7 @@ kubectl run tmp --rm -it --image=curlimages/curl -- sh   # cluster ke andar se t
       def: 'Deploying a real app to Kubernetes means packaging config and secrets, running stateless services as Deployments behind Services and an Ingress with probes and resource limits, scaling with an HPA, and persisting data through a managed database or a StatefulSet.',
       lines: [
         '## Architecture',
-        g({ title: 'Shop app on Kubernetes', n: [['u', 'User', 20, 80, 'client'], ['i', 'Ingress|TLS', 150, 80, 'lb'], ['w', 'web|Deployment x2', 300, 20, 'svc'], ['a', 'api|Deployment x3|HPA', 300, 140, 'svc'], ['d', 'Postgres|(managed / StatefulSet)', 500, 140, 'db'], ['r', 'Redis', 500, 40, 'cache']], e: [['u', 'i', 'https', {}], ['i', 'w', '/', {}], ['i', 'a', '/api', {}], ['a', 'd', '', {}], ['a', 'r', 'cache', {}]], note: 'Config ConfigMap/Secret se, images registry se, deploy GitOps se.' }),
+        g({"title":"Shop app on Kubernetes","n":[["u","User",0,1,"client"],["i","Ingress|TLS",1,1,"lb"],["w","web|Deployment x2",2,0,"svc"],["a","api|Deployment x3|HPA",2,2,"svc"],["d","Postgres|(managed / StatefulSet)",3,2,"db"],["r","Redis",3,0,"cache"]],"e":[["u","i","https",""],["i","w","/",""],["i","a","/api",""],["a","d","",""],["a","r","cache",""]],"note":"Config ConfigMap/Secret se, images registry se, deploy GitOps se."}),
         '## Files (namespace: shop)',
         c(`k8s/
   namespace.yaml

@@ -9,7 +9,7 @@ export default {
       '- **4 objects (`.git/objects`):** blob (file content), tree (folder), commit, tag. Content-addressed storage: same content ek hi baar store.',
       '- **Branch = ek commit ka pointer** (41 byte ki file `.git/refs/heads/main`). Isliye branch banana/badalna sasta hai. **HEAD** = abhi kahan khade ho.',
       '- **3 areas:** Working directory (jo files dikhti hain) -> Staging/index (agle commit me kya jayega) -> Repository (committed history).',
-      g({ title: 'Git ke teen areas', n: [['w', 'Working|directory', 20, 70, 'client'], ['s', 'Staging|area (index)', 220, 70, 'svc'], ['r', 'Local|repository', 420, 70, 'db'], ['o', 'Remote|(GitHub)', 620, 70, 'ext']], e: [['w', 's', 'git add', {}], ['s', 'r', 'git commit', {}], ['r', 'o', 'git push', {}], ['o', 'r', 'git fetch', { d: 1, c: 1 }], ['r', 'w', 'git restore / checkout', { d: 1, c: 1 }]], note: 'pull = fetch + merge (ya rebase).' }),
+      g({"title":"Git ke teen areas","n":[["w","Working|directory",0,0,"client"],["s","Staging|area (index)",1,0,"svc"],["r","Local|repository",2,0,"db"],["o","Remote|(GitHub)",3,0,"ext"]],"e":[["w","s","git add",""],["s","r","git commit",""],["r","o","git push",""],["o","r","git fetch","dc"],["r","w","git restore / checkout","dc"]],"note":"pull = fetch + merge (ya rebase)."}),
       c(`git init demo && cd demo
 echo "hello" > a.txt
 git add a.txt
@@ -49,7 +49,7 @@ git push -u origin feature/login   # pehli push + upstream set`),
     ],
     '6.': [
       '## Merge vs Rebase: gehri baat aur conflict resolve',
-      g({ title: 'Merge vs rebase ke baad history', n: [['a', 'A', 20, 30, 'client', 60, 36], ['b', 'B', 120, 30, 'client', 60, 36], ['c', 'C (main)', 230, 30, 'svc', 90, 36], ['m', 'M merge', 380, 30, 'hl', 100, 36], ['d', "D' E'|(rebased)", 380, 120, 'w', 120, 40]], e: [['a', 'b', '', {}], ['b', 'c', '', {}], ['c', 'm', 'merge: do parents', {}], ['c', 'd', 'rebase: C ke upar replay', { d: 1 }]], note: 'Merge history jaisi hai waisi rakhta hai; rebase seedhi line banata hai par commits naye hash ke ho jate hain.' }),
+      g({"title":"Merge vs rebase ke baad history","n":[["a","A",0,0,"client"],["b","B",1,0,"client"],["c","C (main)",2,0,"svc"],["m","M merge",3,0,"hl"],["d","D' E'|(rebased)",3,1,"w"]],"e":[["a","b","",""],["b","c","",""],["c","m","merge: do parents",""],["c","d","rebase: C ke upar replay","d"]],"note":"Merge history jaisi hai waisi rakhta hai; rebase seedhi line banata hai par commits naye hash ke ho jate hain."}),
       '- **Fast-forward merge:** agar main aage nahi badha to bas pointer aage. `--no-ff` se merge commit zabardasti banta hai (feature ka group dikhe). **Squash merge:** poori branch ek commit me (clean main).',
       '- **Rebase ka golden rule:** jo commits **shared/pushed** hain unhe rebase mat karo (history badalti hai, dusron ka kaam toot-ta hai). Apni local/feature branch ko `main` ke upar rebase karna theek.',
       c(`git switch feature

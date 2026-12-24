@@ -98,23 +98,17 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
           <div className="dsa-hero">
             <span className="dsa-eyebrow">{g ? 'GUIDE' : 'GUIDES A TO Z'}</span>
             <h3 className="drawer-title">{g ? <><GuideIcon id={openId} size={26} /> {g.title}</> : 'Guides: A to Z'}</h3>
-            <p>{g ? g.intro : 'Pick a chapter, read it and tick it. Chapter-by-chapter notes in simple Hinglish.'}</p>
+            <p>{g ? `Chapter ${cur + 1} of ${g.chapters.length}` : 'Ek chapter chuno aur kitaab ki tarah padho.'}</p>
           </div>
+          {!g && (
           <ul className="dsa-stats">
-            {g ? (
-              <>
-                <li><b>{gDone}<small>/{g.chapters.length}</small></b><span>Chapters done</span></li>
-                <li><b>{gPct}<small>%</small></b><span>Complete</span></li>
-                <li><b>{cur + 1}<small>/{g.chapters.length}</small></b><span>Current</span></li>
-              </>
-            ) : (
-              <>
+            <>
                 <li><b>{all.length}</b><span>Guides</span></li>
                 <li><b>{totalCh}</b><span>Chapters</span></li>
                 <li><b>{totalDone}</b><span>Chapters done</span></li>
               </>
-            )}
           </ul>
+          )}
           <div className="dsa-bar" aria-hidden="true"><i style={{ width: `${g ? gPct : totalCh ? Math.round((totalDone / totalCh) * 100) : 0}%` }} /></div>
         </div>
 
@@ -159,7 +153,8 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
                     ← Back to {guides[trail[trail.length - 1].id].chapters[trail[trail.length - 1].cur]?.title}
                   </button>
                 )}
-                <h4>{ch.title}</h4>
+                <div className="chap-no">Chapter {cur + 1}</div>
+                <h4>{ch.title.replace(/^\d+\.\s*/, '')}</h4>
                 <button
                   type="button"
                   className={`savechap${hasBookmark(saved, chapterId(openId, cur)) ? ' on' : ''}`}

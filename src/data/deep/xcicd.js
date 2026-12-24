@@ -5,7 +5,7 @@ export default {
   more: {
     '1.': [
       '## Pipeline ka poora picture',
-      g({ title: 'CI/CD pipeline', n: [['c', 'Commit|/ PR', 20, 80, 'client'], ['b', 'Build|+ lint', 160, 80, 'svc'], ['t', 'Test|unit, integ', 300, 80, 'svc'], ['s', 'Scan|SAST, deps', 440, 80, 'svc'], ['p', 'Package|image/artifact', 580, 80, 'db'], ['d', 'Deploy|staging -> prod', 730, 80, 'hl']], e: [['c', 'b', '', {}], ['b', 't', '', {}], ['t', 's', '', {}], ['s', 'p', '', {}], ['p', 'd', '', {}]], note: 'Jo step fail ho wahi pipeline rok deta hai (fail fast).' }),
+      g({"title":"CI/CD pipeline","n":[["c","Commit|/ PR",0,0,"client"],["b","Build|+ lint",1,0,"svc"],["t","Test|unit, integ",2,0,"svc"],["s","Scan|SAST, deps",3,0,"svc"],["p","Package|image/artifact",4,0,"db"],["d","Deploy|staging -> prod",5,0,"hl"]],"e":[["c","b","",""],["b","t","",""],["t","s","",""],["s","p","",""],["p","d","",""]],"note":"Jo step fail ho wahi pipeline rok deta hai (fail fast)."}),
       '- **CI** = har change par automatic build + test (integration jaldi). **Continuous Delivery** = har pass build release-ready, deploy button dabane se. **Continuous Deployment** = pass hote hi khud production tak.',
       '- **DORA metrics** (team ki performance): deployment frequency, lead time for changes, change failure rate, time to restore (MTTR). Achhi CI/CD inhe sudharti hai.',
       '- **Principles:** "build once, deploy many" (ek artifact, har environment me wahi), pipeline as code (YAML git me), fast feedback (10 min se kam), sab kuch automated aur repeatable, secrets code me nahi, main hamesha deployable.',
@@ -139,7 +139,7 @@ Blue-Green   : naya poora stack (green) ready, traffic ek jhatke me switch, blue
 Canary       : 1% -> 5% -> 25% -> 100%, metrics dekhte hue   -> sabse safe, tooling chahiye
 Shadow       : real traffic ki copy naye ko, response ignore  -> risk-free testing
 Feature flag : code deploy alag, feature ON/OFF alag (release != deploy)`),
-      g({ title: 'Canary release', n: [['u', 'Users', 20, 80, 'client'], ['lb', 'Router|(LB/mesh)', 170, 80, 'lb'], ['a', 'v1 (95%)', 340, 30, 'svc'], ['b', 'v2 canary (5%)', 340, 130, 'hl'], ['m', 'Metrics|error, latency', 520, 130, 'ext']], e: [['u', 'lb', '', {}], ['lb', 'a', '95%', {}], ['lb', 'b', '5%', {}], ['b', 'm', '', { d: 1 }]], note: 'Metrics theek to weight badhao; kharab to turant 0% (auto rollback).' }),
+      g({"title":"Canary release","n":[["u","Users",0,1,"client"],["lb","Router|(LB/mesh)",1,1,"lb"],["a","v1 (95%)",2,0,"svc"],["b","v2 canary (5%)",2,2,"hl"],["m","Metrics|error, latency",3,2,"ext"]],"e":[["u","lb","",""],["lb","a","95%",""],["lb","b","5%",""],["b","m","","d"]],"note":"Metrics theek to weight badhao; kharab to turant 0% (auto rollback)."}),
       '- **DB migrations** deploy ko tod dete hain: backward-compatible rakho (**expand/contract**): pehle add, phir code, phir remove. Rollback ke liye purana code naye schema ke saath chalna chahiye.',
       '- **Rollback plan** pehle se: ek command/click, automatic trigger (error rate > X%). Test karke dekho, sirf likhna kaafi nahi.',
       '- Targets: VM (SSH + systemd), containers (ECS/Cloud Run/K8s), serverless (Lambda), static (S3+CDN/Vercel/Netlify), mobile (stores, staged rollout).',

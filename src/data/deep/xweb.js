@@ -36,7 +36,7 @@ const user = UserSchema.parse(await res.json());   // runtime validation, galat 
     ],
     '2.': [
       '## Backend ka architecture: layers aur request lifecycle',
-      g({ title: 'Layered backend', n: [['r', 'Router|(HTTP)', 20, 80, 'client'], ['m', 'Middleware|auth, log, CORS', 170, 80, 'lb'], ['h', 'Controller|handler', 340, 80, 'svc'], ['s', 'Service|business logic', 500, 80, 'svc'], ['d', 'Repository|DB access', 660, 80, 'db']], e: [['r', 'm', '', {}], ['m', 'h', '', {}], ['h', 's', '', {}], ['s', 'd', '', {}]], note: 'Har layer ka ek kaam: controller me HTTP, service me rules, repository me SQL.' }),
+      g({"title":"Layered backend","n":[["r","Router|(HTTP)",0,0,"client"],["m","Middleware|auth, log, CORS",1,0,"lb"],["h","Controller|handler",2,0,"svc"],["s","Service|business logic",3,0,"svc"],["d","Repository|DB access",4,0,"db"]],"e":[["r","m","",""],["m","h","",""],["h","s","",""],["s","d","",""]],"note":"Har layer ka ek kaam: controller me HTTP, service me rules, repository me SQL."}),
       '- **Controller** request parse/validate karke service ko deta hai aur response banata hai. **Service** me business rules (transaction yahin). **Repository** me sirf DB queries. Isse testing aur badlaav aasaan.',
       '- **Middleware:** request/response ke beech common kaam (logging, auth, CORS, compression, rate limit, error handler).',
       c(`// Node + Express: structure
@@ -109,7 +109,7 @@ const resolvers = { Post: { author: (post) => userLoader.load(post.authorId) } }
     ],
     '5.': [
       '## Kafka aur queues: kab, kaise, aur guarantees',
-      g({ title: 'Kafka topic, partitions, consumer group', n: [['p', 'Producer', 20, 90, 'client'], ['t', 'Topic: orders|P0  P1  P2', 200, 90, 'queue', 160, 70], ['c1', 'Consumer 1|(group A)', 420, 30, 'svc'], ['c2', 'Consumer 2|(group A)', 420, 130, 'svc'], ['c3', 'Analytics|(group B)', 600, 90, 'svc']], e: [['p', 't', 'key se partition', {}], ['t', 'c1', 'P0, P1', {}], ['t', 'c2', 'P2', {}], ['t', 'c3', 'sab, alag offset', { d: 1 }]], note: 'Ek group me ek partition ek hi consumer padhta hai; alag group ko poora stream milta hai.' }),
+      g({"title":"Kafka topic, partitions, consumer group","n":[["p","Producer",0,1,"client"],["t","Topic: orders|P0  P1  P2",1,1,"queue"],["c1","Consumer 1|(group A)",2,0,"svc"],["c2","Consumer 2|(group A)",2,2,"svc"],["c3","Analytics|(group B)",3,1,"svc"]],"e":[["p","t","key se partition",""],["t","c1","P0, P1",""],["t","c2","P2",""],["t","c3","sab, alag offset","d"]],"note":"Ek group me ek partition ek hi consumer padhta hai; alag group ko poora stream milta hai."}),
       '- **Queue (SQS/RabbitMQ):** message ek consumer ko, process hone par delete. **Log (Kafka):** message disk par rehta hai (retention), kai groups apni-apni **offset** se padh sakte hain, replay possible.',
       '- **Partition:** parallelism ki unit. Same **key** (jaise `user_id`) hamesha same partition me jata hai, isliye us key ke events ka **order** bachta hai (partition ke andar hi order guarantee).',
       '- **Delivery guarantees:** at-most-once (message kho sakta hai), **at-least-once** (duplicate ho sakta hai, sabse common), exactly-once (Kafka transactions, mehnga). Isliye consumer ko **idempotent** banao (event id se dedupe).',

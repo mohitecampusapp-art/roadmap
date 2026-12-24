@@ -6,7 +6,7 @@ export default {
     '1.': [
       '## Container vs VM aur Docker ke parts',
       '- **VM** poora guest OS (kernel samet) chalata hai hypervisor par: GBs, minutes me boot. **Container** host ke kernel ko share karta hai aur sirf process ko **isolate** karta hai: MBs, seconds me start. Isolation Linux ke 2 features se: **namespaces** (process ko apna PID/network/mount/user view) aur **cgroups** (CPU/memory limit).',
-      g({ title: 'Docker architecture', n: [['cli', 'docker CLI', 20, 70, 'client'], ['d', 'Docker daemon|(dockerd)', 200, 70, 'svc'], ['r', 'Registry|Docker Hub / ECR', 400, 20, 'ext'], ['i', 'Images|(layers)', 400, 120, 'db'], ['c', 'Containers|(running)', 580, 70, 'hl']], e: [['cli', 'd', 'REST API', {}], ['d', 'r', 'pull / push', { b: 1 }], ['d', 'i', 'build / store', {}], ['i', 'c', 'run', {}]], note: 'Image = read-only template, Container = uska chalta hua instance (upar ek writable layer).' }),
+      g({"title":"Docker architecture","n":[["cli","docker CLI",0,1,"client"],["d","Docker daemon|(dockerd)",1,1,"svc"],["r","Registry|Docker Hub / ECR",2,0,"ext"],["i","Images|(layers)",2,2,"db"],["c","Containers|(running)",3,1,"hl"]],"e":[["cli","d","REST API",""],["d","r","pull / push","b"],["d","i","build / store",""],["i","c","run",""]],"note":"Image = read-only template, Container = uska chalta hua instance (upar ek writable layer)."}),
       '- **Image** = layers ka read-only stack (har Dockerfile instruction ek layer). **Container** = image + writable layer + process. Container delete = writable layer ka data gaya (isliye volumes).',
       '- **Kyun use karein:** "mere machine par chalta hai" ki jagah same environment dev se prod tak; tez deploy; ek host par kai apps; CI me clean builds.',
       c(`docker version

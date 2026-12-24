@@ -92,7 +92,7 @@ export default function DsaCourse({ onExit }) {
     const m = MODULES[view.mi]; const ls = m.lessons[view.li];
     const nextL = view.li + 1 < m.lessons.length ? { mi: view.mi, li: view.li + 1 } : null;
     return (
-      <div className="dsa-course">
+      <div className="dsa-course book">
         <button type="button" className="dsa-back" onClick={home}>← Course</button>
         <p className="dsa-kicker">Module {view.mi + 1} · Lesson {view.li + 1}/{m.lessons.length} · {ls.mins} min</p>
         <h2>{ls.title}</h2>

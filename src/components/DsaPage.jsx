@@ -119,7 +119,7 @@ export default function DsaPage({ done, onToggle, onHome }) {
         </nav>
 
         {term && <TermPopup term={term} onClose={() => setTerm(null)} />}
-        <article className="dsa-main" key={cur}>
+        <article className="dsa-main book" key={cur}>
           <p className="dsa-kicker">Chapter {cur + 1} of {total}</p>
           <h2>{ch.title.replace(/^\d+\.\s*/, '')}</h2>
           <button
