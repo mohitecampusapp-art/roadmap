@@ -2,51 +2,51 @@
 export const guideMeta = {
   "python": {
     "title": "Python (A to Z)",
-    "chapters": 16
+    "chapters": 18
   },
   "numpy": {
     "title": "NumPy (A to Z)",
-    "chapters": 6
+    "chapters": 7
   },
   "tensors": {
     "title": "PyTorch & Tensors (A to Z)",
-    "chapters": 9
+    "chapters": 10
   },
   "sql": {
     "title": "SQL (A to Z)",
-    "chapters": 18
+    "chapters": 20
   },
   "javascript": {
     "title": "JavaScript (A to Z)",
-    "chapters": 15
+    "chapters": 17
   },
   "llm": {
     "title": "LLMs & Prompting (A to Z)",
-    "chapters": 11
+    "chapters": 12
   },
   "pandas": {
     "title": "pandas (A to Z)",
-    "chapters": 9
+    "chapters": 10
   },
   "git": {
     "title": "Git & GitHub (A to Z)",
-    "chapters": 14
+    "chapters": 15
   },
   "linux": {
     "title": "Linux & Shell (A to Z)",
-    "chapters": 10
+    "chapters": 11
   },
   "docker": {
     "title": "Docker (A to Z)",
-    "chapters": 10
+    "chapters": 11
   },
   "restapi": {
     "title": "REST API & HTTP (A to Z)",
-    "chapters": 10
+    "chapters": 11
   },
   "fastapi": {
     "title": "FastAPI (A to Z)",
-    "chapters": 11
+    "chapters": 12
   },
   "playwright": {
     "title": "Testing & Playwright (A to Z)",
@@ -54,11 +54,11 @@ export const guideMeta = {
   },
   "sklearn": {
     "title": "scikit-learn (A to Z)",
-    "chapters": 10
+    "chapters": 11
   },
   "statistics": {
     "title": "Statistics (A to Z)",
-    "chapters": 10
+    "chapters": 11
   },
   "htmlcss": {
     "title": "HTML + CSS (A to Z)",
@@ -66,11 +66,11 @@ export const guideMeta = {
   },
   "react": {
     "title": "React (A to Z)",
-    "chapters": 9
+    "chapters": 10
   },
   "rag": {
     "title": "RAG (A to Z)",
-    "chapters": 8
+    "chapters": 9
   },
   "dsa": {
     "title": "DSA (A to Z)",
@@ -78,7 +78,7 @@ export const guideMeta = {
   },
   "cloud": {
     "title": "Cloud Computing (A to Z)",
-    "chapters": 11
+    "chapters": 12
   },
   "systemdesign": {
     "title": "System Design (A to Z)",
@@ -86,7 +86,7 @@ export const guideMeta = {
   },
   "security": {
     "title": "Security Basics (A to Z)",
-    "chapters": 11
+    "chapters": 12
   },
   "excel": {
     "title": "Excel / Google Sheets (A to Z)",
@@ -94,15 +94,15 @@ export const guideMeta = {
   },
   "cicd": {
     "title": "CI/CD (A to Z)",
-    "chapters": 10
+    "chapters": 11
   },
   "kubernetes": {
     "title": "Kubernetes (A to Z)",
-    "chapters": 12
+    "chapters": 13
   },
   "terraform": {
     "title": "Terraform & IaC (A to Z)",
-    "chapters": 10
+    "chapters": 11
   },
   "sdemap": {
     "title": "SDE Topics Map: 70 topics",
@@ -126,15 +126,15 @@ export const guideMeta = {
   },
   "oscn": {
     "title": "OS, Networks and Concurrency (A to Z)",
-    "chapters": 6
+    "chapters": 8
   },
   "db": {
     "title": "Databases for SDE (A to Z)",
-    "chapters": 5
+    "chapters": 9
   },
   "web": {
     "title": "Web, Backend and APIs for SDE (A to Z)",
-    "chapters": 6
+    "chapters": 7
   },
   "swe": {
     "title": "Software Engineering Practices (A to Z)",
