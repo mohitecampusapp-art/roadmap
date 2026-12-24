@@ -37,6 +37,7 @@ export default {
     ] },
     { title: "3. Hashing (dict aur set)", lines: [
       "## Hash map",
+"^ img/hashtable.png | Hash function keys ko slots (hashes) se jodta hai; do keys ek hi slot par aayein to collision hota hai (laal) | Wikimedia Commons, Public domain",
       "- Definition: key se value O(1) average mein. Python `dict`, `set`, `Counter`.",
       "## Two Sum (O(n))",
       "$ seen = {}\\nfor i, x in enumerate(a):\\n    if target - x in seen: return [seen[target - x], i]\\n    seen[x] = i",

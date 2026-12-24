@@ -33,6 +33,7 @@ export default {
       "$ git clone --depth 1 URL        # sirf latest snapshot, tez",
       "$ git clone -b dev URL myfolder  # specific branch",
       "## Teen areas (sabse zaroori idea)",
+"^ img/git-ops.png | Git ke commands data ko Remote, Clone/Branches, Stage aur Working Files ke beech kaise le jaate hain | Wikimedia Commons, CC BY 3.0",
       "- **Working directory** (tumhari files) -> `git add` -> **Staging area/index** -> `git commit` -> **Repository** (history).",
       "## git status",
       "$ git status",

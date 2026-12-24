@@ -1,4 +1,4 @@
-import { c, d, o } from './h.js';
+import { c, d, g, o } from './h.js';
 
 export default {
   title: 'OS, Networks and Concurrency (A to Z)',
@@ -43,6 +43,7 @@ print("process id:", pid, "cpu cores:", os.cpu_count())`),
     { title: '2. Computer Networks', def: 'A computer network lets devices exchange data using layered protocols. The TCP/IP model has link, internet (IP), transport (TCP/UDP) and application layers.',
       lines: [
         '## Layers (OSI vs TCP/IP)',
+        g({"title":"OSI: 7 layers (upar se neeche)","n":[["l7","7 Application|= HTTP, DNS, SSH",0,0,"client"],["l6","6 Presentation|= encode/encrypt",0,1,"svc"],["l5","5 Session|= session sambhalna",0,2,"svc"],["l4","4 Transport|= TCP/UDP, ports",0,3,"hl"],["l3","3 Network|= IP, routing",0,4,"hl"],["l2","2 Data link|= MAC, Ethernet",0,5,"svc"],["l1","1 Physical|= cable, radio, bits",0,6,"db"]],"e":[["l7","l6","header",""],["l6","l5","",""],["l5","l4","segment",""],["l4","l3","packet",""],["l3","l2","frame",""],["l2","l1","bits",""]]}),
         d(`
  OSI (7)              TCP/IP (4)        Examples
  7 Application   \\
@@ -55,6 +56,7 @@ print("process id:", pid, "cpu cores:", os.cpu_count())`),
         '## IP address, subnet, ports',
         '- **IP** device ka address (IPv4 `192.168.1.5`, IPv6 lamba). **Subnet mask/CIDR** (`/24`) network batata hai. **Port** ek machine par service (80 HTTP, 443 HTTPS, 22 SSH, 5432 Postgres).',
         '## TCP vs UDP',
+        g({"t":"seq","title":"TCP 3-way handshake aur connection band karna","a":["Client","Server"],"m":[["#","1. Connection kholna"],[0,1,"SYN (seq=x)"],[1,0,"SYN+ACK (seq=y, ack=x+1)","r"],[0,1,"ACK (ack=y+1)"],["#","connection ESTABLISHED: ab data"],[0,1,"HTTP GET /"],[1,0,"200 OK + data","r"],["#","2. Band karna (4-way)"],[0,1,"FIN"],[1,0,"ACK","r"],[1,0,"FIN","r"],[0,1,"ACK (TIME_WAIT)"]]}),
         '- **TCP:** reliable, order, handshake, slow-ish (web, email). **UDP:** bina guarantee, tez (video call, gaming, DNS).',
         d(`
  TCP 3-way handshake

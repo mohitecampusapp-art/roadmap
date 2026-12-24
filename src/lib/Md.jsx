@@ -124,6 +124,14 @@ function MdBase({ lines, hl }) {
           <Inline text={ln.slice(2)} />
         </div>,
       );
+    } else if (ln.startsWith('^ ')) {
+      const [src, cap, credit] = ln.slice(2).split(' | ');
+      out.push(
+        <figure className="photo" key={idx}>
+          <img src={import.meta.env.BASE_URL + src} alt={cap || ''} loading="lazy" />
+          <figcaption>{cap}{credit ? <small> · {credit}</small> : null}</figcaption>
+        </figure>,
+      );
     } else if (ln.startsWith('@ ')) {
       out.push(<MapRow key={idx} spec={ln.slice(2)} />);
     } else if (ln.startsWith('% ')) {
