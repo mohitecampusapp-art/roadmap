@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { pushHistory } from '../lib/history.js';
 import { useLang } from '../lib/readtools.js';
 import { guides, topicGuides } from '../data/deep/index.js';
@@ -8,6 +8,8 @@ import { chapterDefs } from '../data/deep/defs.js';
 import { BookmarkSource, chapterId, hasBookmark, toggleBookmark, useBookmarks } from '../lib/bookmarks.js';
 import GuideIcon from './GuideIcon.jsx';
 import ReadingControls from './ReadingControls.jsx';
+import { getPos, savePos, setReader, useReader } from '../lib/reader.js';
+import { readMinutes } from '../lib/readtools.js';
 
 export const dpKey = (id, i) => `dp-${id}-${i}`;
 
@@ -86,19 +88,67 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
   const totalCh = all.reduce((n, id) => n + guides[id].chapters.length, 0);
   const totalDone = all.reduce((n, id) => n + doneCount(id, done), 0);
   const ch = g?.chapters[cur];
+  const rd = useReader();
+  const [sheet, setSheet] = useState(false);
+  const [navOpen, setNavOpen] = useState(() => typeof window === 'undefined' || window.innerWidth > 820);
+  const [hide, setHide] = useState(false);
+  const [prog, setProg] = useState(0);
+  const art = useRef(null);
+  const navRef = useRef(null);
+  const lastTop = useRef(0);
+  const posKey = openId ? `${openId}|${cur}` : '';
+
+  // chapter badalne par: pichli position par wapas, nahi to top
+  useEffect(() => {
+    if (!posKey) return undefined;
+    const el = art.current;
+    if (!el) return undefined;
+    const f = getPos(posKey);
+    const go = () => { el.scrollTop = f > 0.02 ? f * Math.max(0, el.scrollHeight - el.clientHeight) : 0; };
+    go();
+    const t = setTimeout(go, 350);
+    setHide(false); setProg(f);
+    return () => clearTimeout(t);
+  }, [posKey]);
+
+  // active chapter ko sidebar me scroll karke dikhao
+  useEffect(() => { navRef.current?.querySelector('button.on')?.scrollIntoView({ block: 'nearest' }); }, [cur, openId, navOpen]);
+
+  const onScroll = (e) => {
+    const el = e.currentTarget;
+    const max = el.scrollHeight - el.clientHeight;
+    const frac = max > 0 ? el.scrollTop / max : 0;
+    setProg(frac);
+    const dy = el.scrollTop - lastTop.current;
+    if (Math.abs(dy) > 10) { setHide(dy > 0 && el.scrollTop > 120); lastTop.current = el.scrollTop; }
+    if (posKey) { clearTimeout(onScroll.t); onScroll.t = setTimeout(() => savePos(posKey, frac), 400); }
+  };
+  const chapterGo = (i) => { setCur(i); if (window.innerWidth <= 820) setNavOpen(false); };
+  const nextCh = g && cur < g.chapters.length - 1 ? g.chapters[cur + 1] : null;
+  const prevCh = g && cur > 0 ? g.chapters[cur - 1] : null;
+  const strip = (t) => t.replace(/^\d+\.\s*/, '');
 
   return (
     <div className="drawer-wrap">
       <div className="drawer-back" onClick={onClose} />
-      <aside className={`drawer${g ? ' edu' : ''}`} role="dialog" aria-label="Guides">
+      <aside className={`drawer${g ? ' edu rd' : ''}${rd.focus ? ' focus' : ''}${navOpen ? ' nav-open' : ''}`} role="dialog" aria-label="Guides">
         {g && (
-          <div className="edu-top">
-            <button type="button" className="edu-back" onClick={() => { setTrail([]); setOpenId(null); }} aria-label="All guides">←</button>
-            <GuideIcon id={openId} size={22} />
-            <b className="edu-gt">{g.title}</b>
-            <span className="edu-pct">{gPct}%</span>
-            <button type="button" className="edu-x" onClick={onClose} aria-label="Close">✕</button>
-          </div>
+          <>
+            <div className="rd-progress" aria-hidden="true"><i style={{ transform: `scaleX(${prog})` }} /></div>
+            <header className={`rd-head${hide ? ' hide' : ''}`}>
+              <button type="button" className="rd-ib rd-menu" onClick={() => setNavOpen(!navOpen)} aria-label="Chapters" aria-expanded={navOpen}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+              </button>
+              <button type="button" className="rd-ib rd-back" onClick={() => { setTrail([]); setOpenId(null); }} aria-label="All guides">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+              </button>
+              <div className="rd-title"><span>{g.title}</span><b>{strip(ch.title)}</b></div>
+              <button type="button" className={`rd-ib${hasBookmark(saved, chapterId(openId, cur)) ? ' on' : ''}`} aria-label="Bookmark chapter" aria-pressed={hasBookmark(saved, chapterId(openId, cur))} onClick={() => toggleBookmark({ id: chapterId(openId, cur), type: 'chapter', title: ch.title, sub: g.title, src: { kind: 'chapter', guide: openId, idx: cur } })}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill={hasBookmark(saved, chapterId(openId, cur)) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"><path d="M6 4h12v17l-6-4-6 4z" /></svg>
+              </button>
+              <button type="button" className="rd-ib" onClick={onClose} aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+            </header>
+          </>
         )}
         <div className="drawer-head dsa-head g-hero">
           <button type="button" className="x" onClick={onClose} aria-label="Close">✕</button>
@@ -122,7 +172,7 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
           <div className="dsa-bar" aria-hidden="true"><i style={{ width: `${g ? gPct : totalCh ? Math.round((totalDone / totalCh) * 100) : 0}%` }} /></div>
         </div>
 
-        <ReadingControls />
+        {!g && <ReadingControls />}
 
         {!g && (
           <div className="glist">
@@ -148,51 +198,45 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
         )}
 
         {g && (
-          <>
-            <div className="drawer-body">
-              <nav className="drawer-nav">
-                <div className="edu-prog"><div className="edu-bar"><i style={{ width: gPct + '%' }} /></div><span>{gDone}/{g.chapters.length} done</span></div>
-                <input type="search" className="edu-search" placeholder="Search chapters" value={cq} onChange={(e) => setCq(e.target.value)} />
-                {g.chapters.map((c, i) => (!cq || c.title.toLowerCase().includes(cq.toLowerCase())) && (
-                  <button type="button" key={i} className={i === cur ? 'on' : ''} onClick={() => setCur(i)}>
-                    <span className={`edu-dot${done[dpKey(openId, i)] ? ' ok' : ''}`}>{done[dpKey(openId, i)] ? '✓' : i + 1}</span>
-                    <em>{c.title.replace(/^\d+\.\s*/, '')}</em>
-                  </button>
-                ))}
-              </nav>
-              <article className="drawer-chapter" key={`${openId}-${cur}`}>
-                {trail.length > 0 && guides[trail[trail.length - 1].id] && (
-                  <button type="button" className="backjump" onClick={back}>
-                    ← Back to {guides[trail[trail.length - 1].id].chapters[trail[trail.length - 1].cur]?.title}
-                  </button>
-                )}
-                <div className="edu-crumb"><span>Guides</span> › <span>{g.title}</span> › <span>Chapter {cur + 1}</span></div>
-                <h4>{ch.title.replace(/^\d+\.\s*/, '')}</h4>
-                <button
-                  type="button"
-                  className={`savechap${hasBookmark(saved, chapterId(openId, cur)) ? ' on' : ''}`}
-                  aria-pressed={hasBookmark(saved, chapterId(openId, cur))}
-                  onClick={() => toggleBookmark({ id: chapterId(openId, cur), type: 'chapter', title: ch.title, sub: g.title, src: { kind: 'chapter', guide: openId, idx: cur } })}
-                >
-                  {hasBookmark(saved, chapterId(openId, cur)) ? '★ Saved' : '☆ Save chapter'}
+          <div className="drawer-body">
+            {navOpen && <div className="rd-scrim" onClick={() => setNavOpen(false)} />}
+            <nav className="drawer-nav" ref={navRef} aria-label="Chapters">
+              <div className="edu-prog"><b>{g.title}</b><div className="edu-bar"><i style={{ width: gPct + '%' }} /></div><span>{gDone}/{g.chapters.length} chapters · {gPct}%</span></div>
+              <input type="search" className="edu-search" placeholder="Search chapters" value={cq} onChange={(e) => setCq(e.target.value)} />
+              {g.chapters.map((c, i) => (!cq || c.title.toLowerCase().includes(cq.toLowerCase())) && (
+                <button type="button" key={i} className={i === cur ? 'on' : ''} aria-current={i === cur ? 'page' : undefined} onClick={() => chapterGo(i)}>
+                  <span className={`edu-dot${done[dpKey(openId, i)] ? ' ok' : i === cur ? ' cur' : ''}`}>{done[dpKey(openId, i)] ? '✓' : i + 1}</span>
+                  <em>{strip(c.title)}</em>
                 </button>
+              ))}
+            </nav>
+            <article className="drawer-chapter rd-article" ref={art} onScroll={onScroll} key={`${openId}-${cur}`}>
+              <div className="rd-col">
+                {trail.length > 0 && guides[trail[trail.length - 1].id] && (
+                  <button type="button" className="backjump" onClick={back}>← Back to {guides[trail[trail.length - 1].id].chapters[trail[trail.length - 1].cur]?.title}</button>
+                )}
+                <div className="edu-crumb"><span>{g.title}</span> › <span>Chapter {cur + 1}</span></div>
+                <div className="rd-meta"><span>Chapter {cur + 1} of {g.chapters.length}</span><span>·</span><span>{readMinutes(ch.lines)} min read</span></div>
+                <h1 className="rd-h1">{strip(ch.title)}</h1>
                 {(ch.def || chapterDefs[openId]?.[cur]) && <div className={`defbox${lang === 'en' ? ' emph' : ''}`}><b>Interview definition</b><p><Inline text={ch.def || chapterDefs[openId][cur]} /></p></div>}
                 <GuideNav.Provider value={jump}>
-                <BookmarkSource.Provider value={{ src: { kind: 'chapter', guide: openId, idx: cur }, title: `${g.title}: ${ch.title}` }}>
-                  <Md lines={ch.lines} hl={{ ctx: `c|${openId}|${cur}`, src: { kind: 'chapter', guide: openId, idx: cur } }} />
-                </BookmarkSource.Provider>
+                  <BookmarkSource.Provider value={{ src: { kind: 'chapter', guide: openId, idx: cur }, title: `${g.title}: ${ch.title}` }}>
+                    <Md lines={ch.lines} hl={{ ctx: `c|${openId}|${cur}`, src: { kind: 'chapter', guide: openId, idx: cur } }} />
+                  </BookmarkSource.Provider>
                 </GuideNav.Provider>
-                <label className="cp done-btn">
-                  <input type="checkbox" checked={!!done[dpKey(openId, cur)]} onChange={(e) => { onToggle(dpKey(openId, cur), e.target.checked); if (e.target.checked) logActivity(); }} />
-                  <span>I read this chapter</span>
-                </label>
-                <div className="drawer-pager">
-                  <button type="button" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← Previous</button>
-                  <button type="button" disabled={cur === g.chapters.length - 1} onClick={() => setCur(cur + 1)}>Next →</button>
+                <div className="rdx-end">
+                  <label className={`rd-complete${done[dpKey(openId, cur)] ? ' on' : ''}`}>
+                    <input type="checkbox" checked={!!done[dpKey(openId, cur)]} onChange={(e) => { onToggle(dpKey(openId, cur), e.target.checked); if (e.target.checked) logActivity(); }} />
+                    <span>{done[dpKey(openId, cur)] ? 'Chapter complete' : 'Mark chapter as complete'}</span>
+                  </label>
+                  <div className="rd-pager">
+                    <button type="button" disabled={!prevCh} onClick={() => setCur(cur - 1)}><small>Previous</small><b>{prevCh ? strip(prevCh.title) : '-'}</b></button>
+                    <button type="button" className="next" disabled={!nextCh} onClick={() => setCur(cur + 1)}><small>Next</small><b>{nextCh ? strip(nextCh.title) : 'End of guide'}</b></button>
+                  </div>
                 </div>
-              </article>
-            </div>
-          </>
+              </div>
+            </article>
+          </div>
         )}
       </aside>
     </div>

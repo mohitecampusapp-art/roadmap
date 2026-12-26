@@ -87,11 +87,12 @@ import career from './career.js';
 import sdemap from './sdemap.js';
 import sdmaster from './sdmaster.js';
 import sdlong from './sdlong.js';
+import ragadv from './ragadv.js';
 
 // Har deep dive ka ek id (tick keys isi se). Naya guide: file banao, yahan import + add karo.
 export const guides = {
   python, numpy, tensors, sql, javascript, llm, pandas, git, linux, docker, restapi, fastapi,
-  playwright, sklearn, statistics, htmlcss, react, rag, dsa, cloud, systemdesign, security,
+  playwright, sklearn, statistics, htmlcss, react, rag, ragadv, dsa, cloud, systemdesign, security,
   excel, cicd, kubernetes, terraform,
   sdemap, sdmaster, sdlong, cs, algo, oscn, db, web, swe, arch, quality, ops, career,
 };
@@ -113,7 +114,7 @@ export const topicGuides = {
   'fde-2-4': ['cloud'],
   'fde-4-0': ['llm'],
   'fde-4-1': ['llm'],
-  'fde-4-2': ['rag'],
+  'fde-4-2': ['rag', 'ragadv'],
   'fde-4-3': ['llm'],
   'fde-4-4': ['llm'],
   'fde-4-5': ['security'],
@@ -137,7 +138,7 @@ export const topicGuides = {
   'sde-3-5': ['cloud', 'systemdesign', 'sdmaster', 'sdlong'],
   'sde-3-6': ['systemdesign', 'sdmaster', 'sdlong'],
   'sde-4-0': ['llm'],
-  'sde-4-1': ['rag'],
+  'sde-4-1': ['rag', 'ragadv'],
   'sde-4-2': ['llm'],
   'sde-4-3': ['llm'],
   'sde-4-5': ['security'],
@@ -185,7 +186,12 @@ export const topicGuides = {
   'aiml-3-6': ['python'],
   'aiml-4-0': ['llm'],
   'aiml-4-1': ['llm'],
-  'aiml-4-2': ['rag'],
+  'aiml-4-2': ['rag', 'ragadv'],
+  'aieng-2-0': ['rag', 'ragadv'],
+  'aieng-2-1': ['ragadv'],
+  'aieng-2-2': ['ragadv'],
+  'aieng-2-3': ['ragadv'],
+  'aieng-3-0': ['ragadv'],
   'aiml-4-4': ['llm'],
   'aiml-5-0': ['fastapi', 'docker', 'cloud'],
   'aiml-5-3': ['security'],

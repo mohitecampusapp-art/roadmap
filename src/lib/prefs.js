@@ -12,7 +12,7 @@ function read() {
     const p = JSON.parse(localStorage.getItem(KEY)) || {};
     // purani saved size mein list chhoti thi: v nahi -> +2, v:2 -> +1, v:3 -> as is
     const raw = Number.isInteger(p.size) ? p.size + (p.v === 3 ? 0 : p.v === 2 ? 1 : 2) : DEFAULT_SIZE;
-    return { theme: p.theme === 'light' ? 'light' : 'dark', size: Math.min(Math.max(raw, 0), SCALES.length - 1) };
+    return { theme: ['light','sepia'].includes(p.theme) ? p.theme : 'dark', size: Math.min(Math.max(raw, 0), SCALES.length - 1) };
   } catch {
     return { theme: 'dark', size: DEFAULT_SIZE };
   }
@@ -22,7 +22,8 @@ let state = read();
 
 function apply() {
   const el = document.documentElement;
-  el.dataset.theme = state.theme;
+  el.dataset.theme = state.theme === 'dark' ? 'dark' : 'light';
+  if (state.theme === 'sepia') el.dataset.tone = 'sepia'; else delete el.dataset.tone;
   el.style.setProperty('--fscale', String(FIXED_SCALE));
 }
 
@@ -41,6 +42,7 @@ function set(next) {
   listeners.forEach((l) => l());
 }
 
+export const setTheme = (t) => set({ theme: t });
 export const toggleTheme = () => set({ theme: state.theme === 'dark' ? 'light' : 'dark' });
 export const bigger = () => set({ size: Math.min(state.size + 1, SCALES.length - 1) });
 export const smaller = () => set({ size: Math.max(state.size - 1, 0) });

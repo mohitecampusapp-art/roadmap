@@ -10,6 +10,9 @@ import Flashcards from './Flashcards.jsx';
 import Phase from './Phase.jsx';
 import ReadingControls from './ReadingControls.jsx';
 import Toast from './Toast.jsx';
+import TrackReader from './TrackReader.jsx';
+import { getOpenTopic, setOpenTopic } from '../lib/openTopic.js';
+import { useActivity } from '../lib/activity.js';
 
 const hay = (t) =>
   [t.t, t.d, t.def, t.x, t.c, ...(t.k || []), ...(t.n || []), ...(t.f || []), ...(t.q || []), ...(t.q2 || [])]
@@ -27,6 +30,18 @@ export default function TrackView({ track, startJump }) {
   const [toast, setToast] = useState(null);
   const [jump, setJump] = useState(startJump || null);
   useEffect(() => { if (startJump) setJump(startJump); }, [startJump]);
+  const [overview, setOverview] = useState(false);
+  const lastRd = useActivity().last[track.id];
+  // track kholte hi dashboard: sidebar + pichla (ya pehla) topic khula
+  useEffect(() => {
+    if (startJump || overview) return;
+    if (getOpenTopic()) return;
+    const ph = lastRd && track.phases.find((p) => p.n === lastRd.phase) ? lastRd.phase : track.phases[0].n;
+    const idx = lastRd && lastRd.phase === ph && lastRd.idx < track.phases.find((p) => p.n === ph).tasks.length ? lastRd.idx : 0;
+    const si = stats.phases[track.phases.findIndex((p) => p.n === ph)];
+    if (!si || !si.locked) setOpenTopic({ phase: ph, idx });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [track.id]);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [cardsFocus, setCardsFocus] = useState(null);
   const [quizTick, setQuizTick] = useState(0);
@@ -188,7 +203,7 @@ export default function TrackView({ track, startJump }) {
         }}
       />
 
-      <RoadmapChart track={track} stats={stats} checks={checks} />
+      <RoadmapChart track={track} stats={stats} checks={checks} onToggle={state.setCheck} />
 
       {track.impact && (
         <section className="impact">
@@ -232,6 +247,7 @@ export default function TrackView({ track, startJump }) {
 
       {track.research && <section className="research" dangerouslySetInnerHTML={{ __html: track.research.replace(/<details\s+open/g, '<details') }} />}
 
+      <TrackReader track={track} stats={stats} state={state} />
       <main className="timeline">
         {track.phases.map((ph, i) => (
           <Phase
@@ -247,7 +263,7 @@ export default function TrackView({ track, startJump }) {
             matches={matches}
             defaultOpen={i === 0}
             jump={jump && jump.phase === ph.n ? jump : null}
-            onLockedClick={() => say(`🔒 First finish the Gate Check of Phase ${track.phases[i - 1].n}.`)}
+            onLockedClick={() => say(`🔒 First finish all topics (or the Gate Check) of Phase ${track.phases[i - 1].n}.`)}
           />
         ))}
       </main>

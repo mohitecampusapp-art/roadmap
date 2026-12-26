@@ -14,7 +14,7 @@ export function computeStats(phases, checks, lockOn) {
   let maxXp = 0;
   let doneTasks = 0;
   let totalTasks = 0;
-  let prevPassed = true;
+  let prevPassed = true; // pichla phase 'clear': gate pass YA saare topics done
 
   const perPhase = phases.map((ph, pi) => {
     const tasks = ph.tasks.length;
@@ -28,7 +28,7 @@ export function computeStats(phases, checks, lockOn) {
     const gatesDone = ph.gate.filter((_, i) => checks[gateKey(ph.n, i)]).length;
     const passed = gates > 0 && gatesDone === gates;
     const locked = lockOn && pi > 0 && !prevPassed;
-    prevPassed = passed;
+    prevPassed = passed || (tasks > 0 && tasksDone === tasks);
 
     xp += tasksDone * XP.task + cpsDone * XP.checkpoint + gatesDone * XP.gate + (passed ? XP.phaseClear : 0);
     maxXp += tasks * XP.task + cps * XP.checkpoint + gates * XP.gate + XP.phaseClear;

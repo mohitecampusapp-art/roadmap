@@ -8,7 +8,7 @@ const jumpTo = (n) => {
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-export default function RoadmapChart({ track, stats, checks }) {
+export default function RoadmapChart({ track, stats, checks, onToggle }) {
   const total = stats.phases.reduce((a, p) => a + p.tasks, 0);
   const done = stats.phases.reduce((a, p) => a + p.tasksDone, 0);
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -41,7 +41,7 @@ export default function RoadmapChart({ track, stats, checks }) {
       </ol>
       <details className="rd-wrap">
         <summary>View full roadmap diagram (start to goal)</summary>
-        <RoadmapDiagram track={track} stats={stats} checks={checks} />
+        <RoadmapDiagram track={track} stats={stats} checks={checks} onToggle={onToggle} />
       </details>
     </section>
   );

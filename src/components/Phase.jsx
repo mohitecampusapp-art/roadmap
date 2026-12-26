@@ -63,7 +63,7 @@ export default function Phase({ trackId, phase, stat, state, actions, expandKey,
           <i style={{ width: `${pct}%` }} />
         </div>
         {stat.locked && (
-          <div className="lockmsg">🔒 Finish the Gate Check of the previous phase to unlock this one (or turn Lock off in More).</div>
+          <div className="lockmsg">🔒 Finish all topics (or the Gate Check) of the previous phase to unlock this one (or turn Lock off in More).</div>
         )}
 
         {isOpen && (

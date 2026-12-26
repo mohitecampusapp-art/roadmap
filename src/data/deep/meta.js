@@ -72,6 +72,10 @@ export const guideMeta = {
     "title": "RAG (A to Z)",
     "chapters": 9
   },
+  "ragadv": {
+    "title": "Advanced RAG Techniques (A to Z)",
+    "chapters": 14
+  },
   "dsa": {
     "title": "DSA (A to Z)",
     "chapters": 14

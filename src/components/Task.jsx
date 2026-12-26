@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { setOpenTopic } from '../lib/openTopic.js';
 import { readMinutes, useLang } from '../lib/readtools.js';
 import { pushHistory } from '../lib/history.js';
 import Md, { Inline } from '../lib/Md.jsx';
@@ -81,7 +82,8 @@ function Toc({ lines }) {
   );
 }
 
-export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, onToggle, onCheckpoint, onNote, forceOpen }) {
+export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, onToggle, onCheckpoint, onNote, forceOpen: forceOpen0, reader }) {
+  const forceOpen = forceOpen0 || !!reader;
   const [panel, setPanelRaw] = useState(null);
   const ref = useRef(null);
 
@@ -114,13 +116,13 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
   useEffect(() => {
     if (!jump) return undefined;
     const first = jump.panel === 'f' ? 'n' : (jump.panel || (task.n || task.f ? 'n' : 'r'));
-    setPanelRaw(first);
-    const t = setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
-    return () => clearTimeout(t);
+    if (reader) return undefined;
+    setOpenTopic({ phase: phaseN, idx, panel: first });
+    return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [jump]);
 
-  const show = (id) => forceOpen || panel === id;
+  const show = (id) => (reader && id === 'r' ? false : forceOpen || panel === id);
   const markRead = (id, value) => {
     onToggle(readKey(id), value);
     if (id === 'n') onToggle(readKey('f'), value);
@@ -151,7 +153,7 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
     <li ref={ref} id={`t-${phaseN}-${idx}`} className={`task toc-row${done ? ' done' : ''}${panel || forceOpen ? ' open' : ''}`}>
       <div className="toc-line">
         <input type="checkbox" className="toc-chk" aria-label={`Done: ${task.t}`} checked={done} onChange={(e) => { onToggle(taskKey(phaseN, idx), e.target.checked); if (e.target.checked) logActivity(); }} />
-        <button type="button" className="toc-open" aria-expanded={!!panel || !!forceOpen} onClick={() => setPanel(panel ? null : (task.n || task.f ? 'n' : 'r'))}>
+        <button type="button" className="toc-open" aria-expanded={!!panel || !!forceOpen} onClick={() => { if (reader) return; setOpenTopic({ phase: phaseN, idx }); }}>
           <span className="toc-no">{phaseN}.{idx + 1}</span>
           <span className="toc-main">
             <b className="task-title">{task.t}</b>

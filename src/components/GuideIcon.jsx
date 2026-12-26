@@ -11,6 +11,7 @@ const GLYPH = {
   restapi: <><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14" /></>,
   playwright: <><path d="M5 12l4 4L19 7" /><rect x="3" y="3" width="18" height="18" rx="3" /></>,
   statistics: <><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></>,
+  ragadv: <><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5M8 11h6" /></>,
   rag: <><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5M9 11h4M11 9v4" /></>,
   dsa: <><circle cx="12" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" /><path d="M12 7v4M12 11l-6 6M12 11l6 6" /></>,
   cloud: <><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z" /></>,

@@ -1,4 +1,6 @@
 import { taskKey } from '../lib/game.js';
+import { logActivity } from '../lib/activity.js';
+import { setOpenTopic } from '../lib/openTopic.js';
 
 // roadmap.sh jaisa diagram: beech mein ek spine (Start se Goal tak), phases ke headings,
 // aur topics dono taraf shaakhon ki tarah. Topic par click = wahi topic khul jaata hai.
@@ -12,7 +14,7 @@ const jumpTo = (n, i) => {
   }, 220);
 };
 
-export default function RoadmapDiagram({ track, stats, checks }) {
+export default function RoadmapDiagram({ track, stats, checks, onToggle }) {
   return (
     <div className="rdia" role="group" aria-label={`${track.label} roadmap diagram, start to goal`}>
       <div className="rd-end">Start</div>
@@ -30,10 +32,12 @@ export default function RoadmapDiagram({ track, stats, checks }) {
                 const done = !!checks[taskKey(ph.n, i)];
                 return (
                   <li key={i} className={`${i % 2 ? 'r' : 'l'}${done ? ' done' : ''}`}>
-                    <button type="button" onClick={() => jumpTo(ph.n, i)} title={t.t}>
+                    <button type="button" className="rd-node" disabled={!onToggle || s.locked} role="checkbox" aria-checked={done}
+                      onClick={() => { onToggle(taskKey(ph.n, i), !done); if (!done) logActivity(); }} title={done ? 'Mark as not done' : 'Mark as done'}>
                       <span className="rd-tick" aria-hidden="true">{done ? '✓' : ''}</span>
                       <span>{t.t}</span>
                     </button>
+                    {!s.locked && <button type="button" className="rd-open" onClick={() => setOpenTopic({ phase: ph.n, idx: i })} aria-label={`Open ${t.t}`} title="Open topic">↗</button>}
                   </li>
                 );
               })}
