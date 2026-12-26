@@ -2,7 +2,7 @@
 // Ye script chhoti file banati hai. Tracks badalne par dobara chalao: node tools/gen-track-lite.cjs
 const fs = require('fs');
 const src = fs.readFileSync('src/data/tracks.js', 'utf8');
-const files = { fde: 'fde', sde: 'sde', ds: 'ds', aiml: 'aiml', qa: 'qa', da: 'da', devops: 'devops' };
+const files = { fde: 'fde', sde: 'sde', ds: 'ds', aiml: 'aiml', qa: 'qa', da: 'da', devops: 'devops', aieng: 'aieng' };
 const get = (block, k) => (block.match(new RegExp(`\\n    ${k}: '((?:[^'\\\\]|\\\\.)*)'`)) || [])[1];
 const blocks = src.split(/\n\s*\{\n\s*id: /).slice(1).map((b) => 'id: ' + b);
 const out = blocks.map((b) => {

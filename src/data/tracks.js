@@ -5,6 +5,7 @@ import aimlPhases from './aiml.json';
 import qaPhases from './qa.json';
 import daPhases from './da.json';
 import devopsPhases from './devops.json';
+import aiengPhases from './aieng.json';
 import fdeResearch from './research-fde.html?raw';
 import sdeResearch from './research-sde.html?raw';
 
@@ -178,6 +179,20 @@ export const tracks = [
     research: '',
     goalbox: { title: '🎯 Goal: DevOps / Cloud Engineer', text: 'Titles: DevOps Engineer, Cloud Engineer, SRE, Platform Engineer. Automation, reliability aur security teeno.' },
     footer: 'Sab kuch automate karo, sab kuch measure karo.',
+  },
+  {
+    id: 'aieng',
+    label: 'AI Engineer',
+    fullName: 'AI / GenAI Engineer',
+    storageKey: 'aieng-roadmap-v1',
+    title: 'AI Engineer Roadmap',
+    subtitle: 'Python aur API se shuru karke LLM, RAG, evals, agents aur deploy tak. Har phase ke baad ek project jo portfolio me jaaye.',
+    duration: '~14 weeks',
+    levelsStrip: ['Foundations', 'LLM + RAG', 'Evals + Agents', 'Ship + Hire'],
+    phases: aiengPhases,
+    research: '',
+    goalbox: { title: '🎯 Goal: AI / GenAI Engineer', text: 'Titles: AI Engineer, GenAI Engineer, LLM Application Developer, Applied AI Engineer. Engineering base + RAG + evals + deploy.' },
+    footer: 'Demo nahi, measured aur deployed system banao. Numbers dikhao.',
   },
 ];
 

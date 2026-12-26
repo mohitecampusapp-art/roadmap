@@ -21,6 +21,7 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
   const [openId, setOpenId] = useState(startId || null);
   const [cur, setCur] = useState(startId && Number.isInteger(startChapter) ? startChapter : 0);
   const [q, setQ] = useState('');
+  const [cq, setCq] = useState('');
   const lastGuide = useActivity().last.guide;
 
   // Kaun sa guide/chapter khula hai, yaad rakho
@@ -89,7 +90,16 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
   return (
     <div className="drawer-wrap">
       <div className="drawer-back" onClick={onClose} />
-      <aside className="drawer" role="dialog" aria-label="Guides">
+      <aside className={`drawer${g ? ' edu' : ''}`} role="dialog" aria-label="Guides">
+        {g && (
+          <div className="edu-top">
+            <button type="button" className="edu-back" onClick={() => { setTrail([]); setOpenId(null); }} aria-label="All guides">←</button>
+            <GuideIcon id={openId} size={22} />
+            <b className="edu-gt">{g.title}</b>
+            <span className="edu-pct">{gPct}%</span>
+            <button type="button" className="edu-x" onClick={onClose} aria-label="Close">✕</button>
+          </div>
+        )}
         <div className="drawer-head dsa-head g-hero">
           <button type="button" className="x" onClick={onClose} aria-label="Close">✕</button>
           {g ? (
@@ -141,9 +151,12 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
           <>
             <div className="drawer-body">
               <nav className="drawer-nav">
-                {g.chapters.map((c, i) => (
+                <div className="edu-prog"><div className="edu-bar"><i style={{ width: gPct + '%' }} /></div><span>{gDone}/{g.chapters.length} done</span></div>
+                <input type="search" className="edu-search" placeholder="Search chapters" value={cq} onChange={(e) => setCq(e.target.value)} />
+                {g.chapters.map((c, i) => (!cq || c.title.toLowerCase().includes(cq.toLowerCase())) && (
                   <button type="button" key={i} className={i === cur ? 'on' : ''} onClick={() => setCur(i)}>
-                    <span>{done[dpKey(openId, i)] ? '✅' : '○'}</span> {c.title}
+                    <span className={`edu-dot${done[dpKey(openId, i)] ? ' ok' : ''}`}>{done[dpKey(openId, i)] ? '✓' : i + 1}</span>
+                    <em>{c.title.replace(/^\d+\.\s*/, '')}</em>
                   </button>
                 ))}
               </nav>
@@ -153,7 +166,7 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
                     ← Back to {guides[trail[trail.length - 1].id].chapters[trail[trail.length - 1].cur]?.title}
                   </button>
                 )}
-                <div className="chap-no">Chapter {cur + 1}</div>
+                <div className="edu-crumb"><span>Guides</span> › <span>{g.title}</span> › <span>Chapter {cur + 1}</span></div>
                 <h4>{ch.title.replace(/^\d+\.\s*/, '')}</h4>
                 <button
                   type="button"

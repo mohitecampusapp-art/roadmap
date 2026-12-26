@@ -13,6 +13,7 @@ export const TRACK_INFO = {
   aiml: { name: 'Artificial Intelligence & Machine Learning', desc: 'Build a strong foundation in machine learning, deep learning, LLMs and intelligent applications.', tech: ['PyTorch', 'Maths', 'Deep learning', 'LLMs', 'RAG'] },
   qa: { name: 'QA Tester', desc: 'Learn manual testing, automation, API testing and software quality assurance.', tech: ['Test design', 'Postman', 'Playwright', 'SQL'] },
   da: { name: 'Data Analyst', desc: 'Master Excel, SQL, Power BI and data visualisation to turn raw data into useful insights.', tech: ['Excel', 'SQL', 'Power BI', 'Statistics'] },
+  aieng: { name: 'AI Engineer', desc: 'Build LLM apps: prompting, tool calling, RAG, evaluation, agents and deployment.', tech: ['Python', 'LLMs', 'RAG', 'Evals', 'FastAPI'] },
   devops: { name: 'DevOps Engineer', desc: 'Learn Linux, Git, Docker, Kubernetes, cloud computing and deployment automation.', tech: ['Linux', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD'] },
 };
 

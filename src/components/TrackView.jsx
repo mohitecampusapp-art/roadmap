@@ -2,10 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTrackState } from '../hooks/useTrackState.js';
 import { computeStats } from '../lib/game.js';
 import BackupControls from './BackupControls.jsx';
-import DailyCard from './DailyCard.jsx';
 import WeakTopics from './WeakTopics.jsx';
 import RevisionCard from './RevisionCard.jsx';
-import DailyPlanner from './DailyPlanner.jsx';
 import PlanBanner from './PlanBanner.jsx';
 import RoadmapChart from './RoadmapChart.jsx';
 import Flashcards from './Flashcards.jsx';
@@ -126,17 +124,6 @@ export default function TrackView({ track, startJump }) {
 
       <PlanBanner track={track} stats={stats} />
 
-      <DailyCard
-        track={track}
-        stats={stats}
-        checks={checks}
-        onFlashcards={() => setCardsOpen(true)}
-        onResume={(j) => {
-          setQuery('');
-          setJump({ ...j, n: Date.now() });
-        }}
-      />
-
       <div className="hud">
         <div className="hud-top">
           <b>
@@ -198,17 +185,6 @@ export default function TrackView({ track, startJump }) {
         onPractice={(keys) => {
           setCardsFocus(keys);
           setCardsOpen(true);
-        }}
-      />
-
-      <DailyPlanner
-        track={track}
-        stats={stats}
-        checks={checks}
-        onFlashcards={() => setCardsOpen(true)}
-        onGo={(j) => {
-          setQuery('');
-          setJump({ ...j, n: Date.now() });
         }}
       />
 

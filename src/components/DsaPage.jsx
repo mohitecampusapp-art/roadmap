@@ -108,19 +108,20 @@ export default function DsaPage({ done, onToggle, onHome }) {
         <button type="button" className="dsa-mockbtn" onClick={() => setMock(true)}>⏱ Take a mock round</button>
       </header>
 
-      <div className="dsa-body">
+      <div className="dsa-body edu">
         <button type="button" className="dsa-menu-btn" onClick={() => setMenu(!menu)}>☰ Chapters ({cur + 1}/{total})</button>
         <nav className={`dsa-nav${menu ? ' open' : ''}`} aria-label="DSA chapters">
           {g.chapters.map((c, i) => (
             <button key={c.title} type="button" className={i === cur ? 'on' : ''} onClick={() => go(i)}>
-              <span>{done[dpKey(i)] ? '✅' : '○'}</span> {c.title.replace(/^\d+\.\s*/, '')}
+              <span className={`edu-dot${done[dpKey(i)] ? ' ok' : ''}`}>{done[dpKey(i)] ? '✓' : i + 1}</span>
+              <em>{c.title.replace(/^\d+\.\s*/, '')}</em>
             </button>
           ))}
         </nav>
 
         {term && <TermPopup term={term} onClose={() => setTerm(null)} />}
         <article className="dsa-main book" key={cur}>
-          <p className="dsa-kicker">Chapter {cur + 1} of {total}</p>
+          <div className="edu-crumb"><span>DSA</span> › <span>Chapter {cur + 1} of {total}</span></div>
           <h2>{ch.title.replace(/^\d+\.\s*/, '')}</h2>
           <button
             type="button"

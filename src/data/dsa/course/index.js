@@ -15,3 +15,16 @@ import m14 from './m14.js';
 
 // DSA course ke modules, roadmap order me
 export const MODULES = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14];
+
+// Strong layer: har lesson ke liye pakki definition (top), diagram aur dry run (add)
+import S1 from './strong/s1.js';
+import S2 from './strong/s2.js';
+import S3 from './strong/s3.js';
+import S4 from './strong/s4.js';
+const STRONG = { ...S1, ...S2, ...S3, ...S4 };
+for (const m of MODULES) {
+  m.lessons = m.lessons.map((l) => {
+    const x = STRONG[l.id];
+    return x ? { ...l, lines: [...(x.top || []), ...l.lines, ...(x.add || [])] } : l;
+  });
+}

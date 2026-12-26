@@ -32,7 +32,7 @@ ok('lastRead save hota hai', JSON.parse(store.get('last-read-v1')).fde.idx === 2
 // 2) backup import: galat file reject, sahi file sirf known keys likhe
 const tracksSrc = fs.readFileSync(path.join(root, 'src/data/tracks.js'), 'utf8');
 const storageKeys = [...tracksSrc.matchAll(/storageKey: '([^']+)'/g)].map((m) => m[1]);
-ok('7 tracks ke storageKey mile', storageKeys.length === 7, storageKeys.join(','));
+ok('8 tracks ke storageKey mile', storageKeys.length === 8, storageKeys.join(','));
 const backup = await import(pathToFileURL(path.join(root, 'src/lib/backup.js')).href);
 const tracks = storageKeys.map((storageKey) => ({ storageKey }));
 const mk = (obj) => ({ size: 100, text: async () => JSON.stringify(obj) });

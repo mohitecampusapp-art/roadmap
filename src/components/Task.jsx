@@ -105,9 +105,9 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
 
   // Kaun kaun se sections hain (order yahi rahega)
   const sections = [
-    (task.n || task.f) && { id: 'n', label: '📖 Chapter', title: 'Chapter' },
-    { id: 'r', label: '🧠 Q&A + Checkpoints', title: 'Revision + Q&A + Checkpoints' },
-    { id: 'm', label: '✍️ My notes', title: 'My notes' },
+    (task.n || task.f) && { id: 'n', label: '📖 Chapter', short: 'Chapter', title: 'Chapter' },
+    { id: 'r', label: '🧠 Q&A + Checkpoints', short: 'Q&A', title: 'Revision + Q&A + Checkpoints' },
+    { id: 'm', label: '✍️ My notes', short: 'Notes', title: 'My notes' },
   ].filter(Boolean);
 
   // "Wahin se padho": is topic par scroll karo aur pichla section kholo
@@ -148,40 +148,34 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
 
   return (
     <BookmarkSource.Provider value={bsrc}>
-    <li ref={ref} id={`t-${phaseN}-${idx}`} className={`task${done ? ' done' : ''}`}>
-      <label className="task-head">
-        <input type="checkbox" checked={done} onChange={(e) => { onToggle(taskKey(phaseN, idx), e.target.checked); if (e.target.checked) logActivity(); }} />
-        <span className="task-title">{task.t}</span>
-        <span className="cp-count">{cpDone}/{task.cp.length}</span>
-      </label>
-      <div className="task-desc">{task.d} <span className="rt-badge">· ~{readMinutes(task.n, task.f)} min</span></div>
-
-      <div className="pills" role="tablist">
-        {sections.map((s) => {
-          const read = isRead(s.id);
-          return (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              aria-selected={panel === s.id}
-              className={`pill${panel === s.id ? ' on' : ''}${read ? ' read' : ''}`}
-              onClick={() => setPanel(panel === s.id ? null : s.id)}
-            >
-              {s.label}
-              {read && <span className="tickmark"> ✓</span>}
-            </button>
-          );
-        })}
-        <button
-          type="button"
-          className={`pill save${isSaved ? ' on' : ''}`}
-          aria-pressed={isSaved}
-          onClick={() => toggleBookmark({ id: bid, type: 'topic', title: task.t, sub: task.d, src: bsrc.src })}
-        >
-          {isSaved ? '★ Saved' : '☆ Save'}
+    <li ref={ref} id={`t-${phaseN}-${idx}`} className={`task toc-row${done ? ' done' : ''}${panel || forceOpen ? ' open' : ''}`}>
+      <div className="toc-line">
+        <input type="checkbox" className="toc-chk" aria-label={`Done: ${task.t}`} checked={done} onChange={(e) => { onToggle(taskKey(phaseN, idx), e.target.checked); if (e.target.checked) logActivity(); }} />
+        <button type="button" className="toc-open" aria-expanded={!!panel || !!forceOpen} onClick={() => setPanel(panel ? null : (task.n || task.f ? 'n' : 'r'))}>
+          <span className="toc-no">{phaseN}.{idx + 1}</span>
+          <span className="toc-main">
+            <b className="task-title">{task.t}</b>
+            <small className="task-desc">{task.d}</small>
+          </span>
+          <span className="toc-meta">{isRead('n') ? <i className="toc-read">✓ padha</i> : null}<span>{readMinutes(task.n, task.f)} min</span><span>{cpDone}/{task.cp.length}</span></span>
         </button>
       </div>
+
+      {(panel || forceOpen) && (
+        <div className="toc-tabs" role="tablist">
+          {sections.map((s) => (
+            <button key={s.id} type="button" role="tab" aria-selected={panel === s.id}
+              className={`toc-tab${panel === s.id ? ' on' : ''}${isRead(s.id) ? ' read' : ''}`}
+              onClick={() => setPanel(s.id)}>
+              {s.short}{isRead(s.id) && <span className="tickmark"> ✓</span>}
+            </button>
+          ))}
+          <button type="button" className={`toc-tab save${isSaved ? ' on' : ''}`} aria-pressed={isSaved}
+            onClick={() => toggleBookmark({ id: bid, type: 'topic', title: task.t, sub: task.d, src: bsrc.src })}>
+            {isSaved ? '★ Saved' : '☆ Save'}
+          </button>
+        </div>
+      )}
 
       {sections.map((s) =>
         show(s.id) ? (
