@@ -72,3 +72,7 @@ const subscribe = (l) => {
 export const useActivity = () => useSyncExternalStore(subscribe, () => snap);
 
 export const getActivity = () => snap;
+
+/** Din-wise activity ka poora map { 'YYYY-MM-DD': count } (profile heatmap ke liye). */
+export const getActivityMap = () => act;
+export const dayKeyOf = dayKey;

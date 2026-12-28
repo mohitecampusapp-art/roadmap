@@ -1403,3 +1403,86 @@ html body .ac .ac-ib{white-space:nowrap!important;flex:none}
 .ac-mt .ac-opt{font-style:normal;margin-left:8px;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);vertical-align:middle}
 .ac-mod li.ac-grp{margin:10px 0 2px;padding:0 10px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 html body .ac .ac-mod li button.soon{opacity:.62}
+
+/* ===== Command palette (Ctrl/Cmd + K) ===== */
+.cmdk-scrim { position: fixed; inset: 0; z-index: 200; background: rgba(5, 8, 16, .55); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 12px 0; }
+.cmdk { width: min(620px, 100%); max-height: 70vh; display: flex; flex-direction: column; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); overflow: hidden; }
+.cmdk-in { font: inherit; font-size: 1rem; padding: 14px 16px; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--line); outline: none; }
+.cmdk-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.cmdk-list li { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 8px; cursor: pointer; min-height: 44px; }
+.cmdk-list li.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.cmdk-kind { flex: none; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); width: 62px; }
+.cmdk-t { display: flex; flex-direction: column; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.cmdk-t small { color: var(--muted); font-weight: 400; font-size: .78rem; }
+.cmdk-empty { color: var(--muted); cursor: default !important; }
+.cmdk-foot { display: flex; gap: 14px; padding: 8px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .74rem; }
+.cmdk-foot kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 3px; font: inherit; }
+@media (max-width: 720px) { .cmdk-foot { display: none; } .cmdk-scrim { padding-top: 8vh; } }
+
+/* ===== Mobile bottom navigation ===== */
+.bn { display: none; }
+@media (max-width: 720px) {
+  .bn { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .bn button { background: transparent !important; border: 0 !important; border-radius: 0 !important; color: var(--muted) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; font: inherit; font-size: .68rem; font-weight: 600; padding: 6px 2px; }
+  .bn button.on { color: var(--accent) !important; }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+}
+
+/* ===== Profile ===== */
+.pf { max-width: 920px; margin: 0 auto; padding: 16px 16px 40px; }
+.pf-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.pf-head h1 { flex: 1; margin: 0; font-size: 1.35rem; }
+.pf-back, .pf-btn { font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 10px; padding: 9px 14px; min-height: 40px; cursor: pointer; }
+.pf-btn.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.pf-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pf-stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.pf-stat b { font-size: 1.5rem; line-height: 1.15; }
+.pf-stat span { color: var(--muted); font-size: .8rem; }
+.pf-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.pf-card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.pf-card h2 small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+.pf-note { color: var(--muted); margin: 10px 0 0; font-size: .86rem; }
+.hm { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+.hm i, .hm-leg i { width: 12px; height: 12px; border-radius: 3px; display: block; background: color-mix(in srgb, var(--muted) 18%, transparent); }
+.hm i.l1, .hm-leg i.l1 { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.hm i.l2, .hm-leg i.l2 { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.hm i.l3, .hm-leg i.l3 { background: color-mix(in srgb, var(--accent) 80%, transparent); }
+.hm i.l4, .hm-leg i.l4 { background: var(--accent); }
+.hm-leg { display: flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--muted); font-size: .72rem; }
+.pf-rm { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pf-rm button { width: 100%; display: grid; grid-template-columns: 64px 1fr 64px; gap: 10px; align-items: center; background: transparent; border: 0; color: var(--text); font: inherit; padding: 8px 4px; min-height: 40px; cursor: pointer; border-radius: 8px; text-align: left; }
+.pf-rm button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.pf-rm .n { font-weight: 700; }
+.pf-rm .p { color: var(--muted); font-size: .8rem; text-align: right; }
+.pf-rm .bar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--muted) 22%, transparent); overflow: hidden; }
+.pf-rm .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.pomo-modes { display: flex; gap: 6px; margin-bottom: 10px; }
+.pomo-modes button { font: inherit; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 99px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
+.pomo-modes button.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); border-color: var(--accent); }
+.pomo-time { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; margin: 4px 0 10px; }
+.pomo-btns { display: flex; gap: 8px; }
+.pf-badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pf-badges li { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; opacity: .6; }
+.pf-badges li.ok { opacity: 1; border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.pf-badges span { color: var(--muted); font-size: .78rem; }
+.pf-badges em { font-style: normal; font-size: .76rem; font-weight: 700; color: var(--accent); }
+@media (max-width: 480px) { .pf-rm button { grid-template-columns: 48px 1fr 54px; } }
+
+/* overrides: generic input/button/ul/li styles ko in naye widgets par chadhne se rokna */
+html body .cmdk .cmdk-in { width: 100% !important; box-sizing: border-box; display: block; margin: 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent !important; color: var(--text) !important; padding: 14px 16px !important; flex: none; }
+html body .cmdk .cmdk-list { width: 100%; box-sizing: border-box; margin: 0 !important; padding: 6px !important; flex: 1 1 auto; min-height: 0; }
+html body .cmdk .cmdk-list li { margin: 0 !important; list-style: none; width: 100%; box-sizing: border-box; }
+html body .pf-rm button { background: transparent !important; border: 0 !important; border-radius: 8px !important; padding: 8px 6px !important; box-shadow: none !important; }
+html body .pf-rm { padding: 0 !important; margin: 0 !important; }
+html body .pf-rm .n { white-space: nowrap; }
+html body .pf-rm button { grid-template-columns: 96px 1fr 56px; }
+html body .hm { grid-auto-columns: minmax(0, 1fr); overflow: hidden; }
+html body .hm i { width: auto; height: auto; aspect-ratio: 1; max-width: 16px; }
+html body .pf-badges, html body .pf-grid3 { padding: 0; margin-left: 0; margin-right: 0; }
+html body .pomo-modes button, html body .pf-btn, html body .pf-back { box-shadow: none; }
+@media (max-width: 480px) { html body .pf-rm button { grid-template-columns: 84px 1fr 52px; } }
+@media (max-width: 720px) {
+  html body .bn { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  html body .bn button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 360px) { html body .bn button { font-size: .62rem; } }

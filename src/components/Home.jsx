@@ -42,7 +42,7 @@ function Logo({ onClick }) {
   );
 }
 
-function Header({ onStart, onInterview, onBookmarks, bookmarkCount }) {
+function Header({ onStart, onInterview, onBookmarks, bookmarkCount, onSearch }) {
   const [open, setOpen] = useState(false);
   const p = usePrefs();
   const links = [['Home', 'top'], ['Roadmaps', 'roadmaps'], ['Guides', 'guides'], ['How It Works', 'how'], ['FAQs', 'faq']];
@@ -66,6 +66,9 @@ function Header({ onStart, onInterview, onBookmarks, bookmarkCount }) {
         <div className="lp-actions">
           <button type="button" className="lp-icon-btn" onClick={toggleTheme} aria-label={p.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {p.theme === 'dark' ? <Icon.Sun /> : <Icon.Moon />}
+          </button>
+          <button type="button" className="lp-icon-btn" onClick={onSearch} aria-label="Search (Ctrl K)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></svg>
           </button>
           <button type="button" className="lp-icon-btn lp-bm" onClick={onBookmarks} aria-label={`Bookmarks (${bookmarkCount})`}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
@@ -203,7 +206,7 @@ function ReviseToday({ onOpenDsa, onOpenInterview }) {
   );
 }
 
-export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookmarks, bookmarkCount = 0 }) {
+export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookmarks, onSearch, bookmarkCount = 0 }) {
   const act = useActivity();
   const data = useMemo(() => {
     let topics = 0;
@@ -228,10 +231,9 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
   } catch {
     /* ignore */
   }
-  const startId = tracks.some((t) => t.id === lastTab) ? lastTab : tracks[0].id;
   const returning = data.done > 0 || !!lastTab;
   const toRoadmaps = (e) => go('roadmaps')(e);
-  const start = () => (returning ? onOpenTrack(startId) : document.getElementById('roadmaps')?.scrollIntoView({ behavior: 'smooth' }));
+  const start = () => document.getElementById('roadmaps')?.scrollIntoView({ behavior: 'smooth' });
   const fde = tracks[0];
   const streak = act.streak;
   const real = data.done > 0 || streak > 0;
@@ -247,7 +249,7 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
         <button type="button" onClick={onOpenDsa}>DSA</button>
         <button type="button" onClick={onOpenInterview}>Interview</button>
       </div>
-      <Header onInterview={onOpenInterview} onStart={start} onBookmarks={onOpenBookmarks} bookmarkCount={bookmarkCount} />
+      <Header onSearch={onSearch} onInterview={onOpenInterview} onStart={start} onBookmarks={onOpenBookmarks} bookmarkCount={bookmarkCount} />
       <main>
         {/* HERO */}
         <section className="lp-hero lp-wrap">
@@ -256,7 +258,7 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
             <h1>Your tech career starts with a <em>clear roadmap.</em></h1>
             <p className="lp-lead">Learn programming, AI, data science and more with step-by-step roadmaps, simple Hinglish notes, practical projects and interview preparation. Completely free, without any login.</p>
             <div className="lp-cta">
-              <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={returning ? () => onOpenTrack(startId) : toRoadmaps}>
+              <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={toRoadmaps}>
                 {returning ? 'Continue Learning' : 'Explore Roadmaps'} <Icon.Arrow />
               </button>
               <button type="button" className="lp-btn lp-btn-lg" onClick={() => onOpenGuides()}>Browse Guides</button>
@@ -400,7 +402,7 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
             <div>
               <h2>Small steps. Real progress.</h2>
               <p className="lp-lead2">Complete topics, maintain your learning streak and unlock new phases as you build your skills.</p>
-              <button type="button" className="lp-btn lp-btn-mint lp-btn-lg" onClick={returning ? () => onOpenTrack(startId) : toRoadmaps}>Start Your Learning Journey <Icon.Arrow /></button>
+              <button type="button" className="lp-btn lp-btn-mint lp-btn-lg" onClick={toRoadmaps}>Start Your Learning Journey <Icon.Arrow /></button>
             </div>
             <div className="lp-dash" aria-label={real ? 'Your progress' : 'Sample progress preview'}>
               <p className="lp-mini-label">{real ? 'Your progress' : 'Preview with sample data'}</p>
@@ -429,7 +431,7 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
             <div>
               <h2>Ready to start learning?</h2>
               <p className="lp-lead2">Choose your roadmap and take the first step towards your tech career today.</p>
-              <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={returning ? () => onOpenTrack(startId) : toRoadmaps}>{returning ? 'Continue Learning' : 'Explore Free Roadmaps'} <Icon.Arrow /></button>
+              <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={toRoadmaps}>{returning ? 'Continue Learning' : 'Explore Free Roadmaps'} <Icon.Arrow /></button>
               <p className="lp-small">No login. No payment. Just learning.</p>
             </div>
             <Photo name="cta" alt="A student studying at home" ratio="4 / 3">
