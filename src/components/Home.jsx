@@ -3,7 +3,7 @@ import { useSrs, dueItems, reviewed } from '../lib/srs.js';
 import { DSA_CUR } from '../lib/dsaCur.js';
 import { guideMeta as guides } from '../data/deep/meta.js';
 import { tracks } from '../data/trackLite.js';
-import { getActivity, useActivity } from '../lib/activity.js';
+import { GOAL, getActivity, useActivity } from '../lib/activity.js';
 import { computeStats, taskKey } from '../lib/game.js';
 import { toggleTheme, usePrefs } from '../lib/prefs.js';
 import { FAQS, GUIDE_ICONS, TRACK_INFO, photos, TECH_GUIDE } from './landing/data.js';
@@ -24,6 +24,8 @@ const go = (id) => (e) => {
 };
 
 /** Real photo if the file exists in src/assets/photos, else the designed fallback. */
+const SHORT = { fde: 'FDE', sde: 'SDE', aiml: 'AI/ML' };
+
 function Photo({ name, alt, ratio, children }) {
   const src = photos[name];
   return (
@@ -74,7 +76,6 @@ function Header({ onStart, onInterview, onBookmarks, bookmarkCount, onSearch }) 
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
             {bookmarkCount > 0 && <span>{bookmarkCount}</span>}
           </button>
-          <button type="button" className="lp-btn lp-hide-sm" onClick={onInterview}>Interview</button>
           <button type="button" className="lp-btn lp-btn-primary lp-hide-sm" onClick={onStart}>Start Learning</button>
           <button type="button" className="lp-icon-btn lp-menu" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">
             {open ? <Icon.Close /> : <Icon.Menu />}
@@ -224,6 +225,11 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
     });
     return { per, topics, done, xp };
   }, []);
+  const next = useMemo(() => data.per.filter((x) => x.done > 0 && x.done < x.total).slice(0, 3).map(({ t }) => {
+    const checks = readJson(t.storageKey);
+    for (const p of t.phases) for (let i = 0; i < p.tasks.length; i += 1) if (!checks[taskKey(p.n, i)]) return { t, ph: p.n, title: p.tasks[i].t };
+    return null;
+  }).filter(Boolean), [data]);
   const chapters = useMemo(() => Object.values(guides).reduce((a, g) => a + g.chapters, 0), []);
   let lastTab = null;
   try {
@@ -245,17 +251,13 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
 
   return (
     <div className="lp" id="top">
-      <div className="lp-announce" role="region" aria-label="Announcement">
-        <button type="button" onClick={onOpenDsa}>DSA</button>
-        <button type="button" onClick={onOpenInterview}>Interview</button>
-      </div>
       <Header onSearch={onSearch} onInterview={onOpenInterview} onStart={start} onBookmarks={onOpenBookmarks} bookmarkCount={bookmarkCount} />
       <main>
         {/* HERO */}
         <section className="lp-hero lp-wrap">
           <div className="lp-hero-copy">
             <p className="lp-eyebrow">Free tech learning in Hinglish</p>
-            <h1>Your tech career starts with a <em>clear roadmap.</em></h1>
+            {real ? <h1>Welcome back. <em>Keep your streak going.</em></h1> : <h1>Your tech career starts with a <em>clear roadmap.</em></h1>}
             <p className="lp-lead">Learn programming, AI, data science and more with step-by-step roadmaps, simple Hinglish notes, practical projects and interview preparation. Completely free, without any login.</p>
             <div className="lp-cta">
               <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={toRoadmaps}>
@@ -270,18 +272,46 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
             </ul>
           </div>
           <div className="lp-hero-media">
-            <Photo name="hero" alt="A student studying programming on a laptop" ratio="5 / 4">
-              <div className="lp-hero-fallback">
-                <p className="lp-mini-label">Preview · {fde.label} roadmap</p>
-                <PathPreview track={fde} max={5} done={1} />
-                <div className="lp-bar"><i style={{ width: '24%' }} /></div>
-                <p className="lp-mini-note">Phase by phase, one topic at a time.</p>
+            {real ? (
+              <div className="lp-today" aria-label="Your day">
+                <div className="lp-today-top">
+                  <svg viewBox="0 0 80 80" width="92" height="92" role="img" aria-label={`Daily goal ${Math.min(show.today, GOAL)} of ${GOAL}`}>
+                    <circle cx="40" cy="40" r="33" fill="none" stroke="var(--line)" strokeWidth="8" />
+                    <circle cx="40" cy="40" r="33" fill="none" stroke="var(--green)" strokeWidth="8" strokeLinecap="round" strokeDasharray={207.3} strokeDashoffset={207.3 * (1 - Math.min(1, show.today / GOAL))} transform="rotate(-90 40 40)" />
+                    <text x="40" y="46" textAnchor="middle" fontSize="20" fontWeight="800" fill="var(--text)">{Math.min(show.today, GOAL)}/{GOAL}</text>
+                  </svg>
+                  <div><small>Today's goal</small><b>{show.today >= GOAL ? 'Goal complete' : (GOAL - show.today) + ' more to go'}</b></div>
+                </div>
+                <ul className="lp-today-stats">
+                  <li><b>{show.streak}</b><span>day streak</span></li>
+                  <li><b>{show.xp}</b><span>XP</span></li>
+                  <li><b>{show.done}/{show.total}</b><span>topics done</span></li>
+                </ul>
+                {next[0] ? (
+                  <div className="lp-today-next">
+                    <small>Up next · {next[0].t.label}</small>
+                    <b>{next[0].title}</b>
+                    <button type="button" className="lp-btn lp-btn-primary" onClick={() => onOpenTrack(next[0].t.id)}>Open roadmap</button>
+                  </div>
+                ) : (
+                  <div className="lp-today-next">
+                    <small>Pick something</small>
+                    <b>Revise with flashcards or try a DSA problem</b>
+                    <button type="button" className="lp-btn lp-btn-primary" onClick={onOpenDsa}>Open DSA practice</button>
+                  </div>
+                )}
               </div>
-            </Photo>
-            <div className="lp-float" aria-label="Sample progress">
-              <span>Today's goal</span><b>2 / 2 done</b>
-              <div className="lp-bar"><i style={{ width: '100%' }} /></div>
-            </div>
+            ) : (
+              <svg className="lp-illus" viewBox="0 0 480 400" role="img" aria-label="A learning path with milestones leading to a job-ready flag">
+                <rect x="20" y="20" width="440" height="360" rx="28" fill="var(--soft)" />
+                <path d="M70 330 C 160 330, 120 250, 220 250 S 300 170, 340 150 S 400 100, 410 90" fill="none" stroke="var(--green)" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 14" />
+                <g fill="var(--green)"><circle cx="70" cy="330" r="14" /><circle cx="220" cy="250" r="14" /><circle cx="340" cy="150" r="14" /></g>
+                <g fill="var(--card)" stroke="var(--line)" strokeWidth="2"><rect x="60" y="260" width="110" height="34" rx="10" /><rect x="180" y="180" width="120" height="34" rx="10" /><rect x="300" y="80" width="120" height="34" rx="10" /></g>
+                <g fontSize="14" fontWeight="700" fill="var(--text)" fontFamily="inherit"><text x="76" y="282">Basics</text><text x="196" y="202">Projects</text><text x="316" y="102">Job ready</text></g>
+                <path d="M405 90 V 40 L 440 52 L 405 64" fill="var(--green)" stroke="var(--green)" strokeWidth="4" strokeLinejoin="round" />
+                <g stroke="var(--text2)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d="M60 70 l-22 18 22 18" /><path d="M130 70 l22 18 -22 18" /><path d="M105 64 l-16 48" /></g>
+              </svg>
+            )}
           </div>
         </section>
 
@@ -294,6 +324,21 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
             <li><b>Free</b><span>Forever</span></li>
           </ul>
         </section>
+
+        {/* UP NEXT: asli progress se */}
+        {next.length > 0 && (
+          <section className="lp-sec lp-wrap" aria-label="Up next">
+            <div className="lp-head"><h2>Up next for you</h2><p>Your next unfinished topic in each roadmap you have started.</p></div>
+            <ul className="lp-next">
+              {next.map((n) => (
+                <li key={n.t.id}>
+                  <div><small>{n.t.label} · Phase {n.ph}</small><b>{n.title}</b></div>
+                  <button type="button" className="lp-btn" onClick={() => onOpenTrack(n.t.id)}>Open roadmap</button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* REVISE TODAY */}
         <ReviseToday onOpenDsa={onOpenDsa} onOpenInterview={onOpenInterview} />
@@ -308,22 +353,7 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
             {data.per.map(({ t, total, done }) => {
               const info = TRACK_INFO[t.id];
               return (
-                <article key={t.id} className="lp-card" data-t={t.id}>
-                  <Photo name={t.id} alt={`${info.name} roadmap`} ratio="16 / 10">
-                    <div className="lp-card-fallback">
-                      <PathPreview track={t} max={3} done={done > 0 ? 1 : 0} />
-                    </div>
-                  </Photo>
-                  <div className="lp-card-body">
-                    <p className="lp-card-meta">{t.label} · {t.duration.split('(')[0].trim()} · {total} topics</p>
-                    <h3>{info.name}</h3>
-                    <p>{info.desc}</p>
-                    <ul className="lp-tech">{info.tech.map((x) => (TECH_GUIDE[x] ? <li key={x}><button type="button" className="lp-tag" onClick={() => onOpenGuides(TECH_GUIDE[x])} title={`Open the ${x} guide`}>{x}</button></li> : <li key={x}>{x}</li>))}</ul>
-                    <button type="button" className="lp-link" onClick={() => onOpenTrack(t.id)}>
-                      {done > 0 ? `Continue roadmap (${done}/${total})` : 'Start roadmap'} <Icon.Arrow />
-                    </button>
-                  </div>
-                </article>
+                <button type="button" key={t.id} className="lp-tcard" data-t={t.id} onClick={() => onOpenTrack(t.id)} aria-label={`Open ${info.name} roadmap`}>{SHORT[t.id] || info.name}</button>
               );
             })}
           </div>

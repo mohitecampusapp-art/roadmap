@@ -8,6 +8,7 @@ const DsaPage = lazy(() => import('./components/DsaPage.jsx'));
 const ProfilePage = lazy(() => import('./components/ProfilePage.jsx'));
 const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'));
 import BottomNav from './components/BottomNav.jsx';
+import Sidebar from './components/Sidebar.jsx';
 import Home from './components/Home.jsx';
 const TrackRoute = lazy(() => import('./components/TrackRoute.jsx'));
 import { useBookmarks } from './lib/bookmarks.js';
@@ -104,7 +105,7 @@ export default function App() {
       </header>
       )}
       {isProf ? (
-        <ProfilePage onHome={() => setId('home')} onGo={(p) => setId(p)} />
+        <ProfilePage onHome={() => setId('home')} onGo={(p) => setId(p)} onGuides={() => setGuidesOpen(true)} />
       ) : isIv ? (
         <InterviewPage onHome={() => setId('home')} />
       ) : isDsa ? (
@@ -146,7 +147,8 @@ export default function App() {
         <GuidesPanel key={`${guideStart}-${guideChapter}`} startChapter={guideChapter} startId={guideStart} trackId={isHome ? 'fde' : id} done={guideDone} onToggle={toggleGuide} onClose={() => { setGuidesOpen(false); setGuideStart(null); setGuideChapter(null); }} />
       )}
       <HighlightBar />
-      <BottomNav id={id} trackIds={tracks.map((t) => t.id)} lastTrack={lastTrack} onGo={(p) => setId(p)} />
+      <BottomNav id={id} trackIds={tracks.map((t) => t.id)} lastTrack={lastTrack} onGo={(p) => setId(p)} onGuides={() => setGuidesOpen(true)} />
+      <Sidebar id={id} trackIds={tracks.map((t) => t.id)} lastTrack={lastTrack} onGo={(p) => setId(p)} onGuides={() => setGuidesOpen(true)} onSearch={() => setPalette(true)} onBookmarks={() => setBmOpen(true)} />
       {palette && <CommandPalette onClose={() => setPalette(false)} onGo={(p, jump) => { setId(p); if (jump) setStartJump({ ...jump, n: Date.now() }); }} />}
       {bmOpen && <BookmarksPanel onOpen={openBookmark} onClose={() => setBmOpen(false)} />}
     </Suspense>
