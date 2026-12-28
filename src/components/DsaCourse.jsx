@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Md, { Inline } from '../lib/Md.jsx';
 import { MODULES } from '../data/dsa/course/index.js';
+import { PRACTICE, lcUrl } from '../data/dsa/course/practice.js';
+import { OUTLINE } from '../data/dsa/course/outline.js';
 import { logActivity } from '../lib/activity.js';
 import {
-  PASS, buildQ, finalUnlocked, lessonDone, lessonUnlocked, loadCourse, moduleDone, sample, saveCourse,
+  PASS, buildQ, finalUnlocked, lessonDone, loadCourse, sample, saveCourse,
 } from '../lib/course.js';
 
 const letter = 'ABCD';
@@ -77,122 +79,274 @@ function Quiz({ rows, title, onDone, onBack }) {
   );
 }
 
+const UI_KEY = 'dsa-course-ui-v1'; // { done:{lessonId:1}, star:{lessonId:1}, notes:{lessonId:text}, open:{moduleId:1}, cur:{k,mi,li} }
+const loadUi = () => { try { const v = JSON.parse(localStorage.getItem(UI_KEY)); if (v && typeof v === 'object') return { done: v.done || {}, star: v.star || {}, notes: v.notes || {}, cur: v.cur || null }; } catch { /* ignore */ } return { done: {}, star: {}, notes: {}, cur: null }; };
+const saveUi = (s) => { try { localStorage.setItem(UI_KEY, JSON.stringify(s)); } catch { /* ignore */ } };
+const SOLVED = 'dsa-solved-v1';
+const loadSolved = () => { try { const v = JSON.parse(localStorage.getItem(SOLVED)); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
+const DIFF = { E: 'Easy', M: 'Medium', H: 'Hard' };
+const pKey = (t) => `cp|${t}`;
+const headings = (lines) => lines.filter((l) => l.startsWith('## ')).map((l) => l.slice(3).replace(/`|\*\*/g, ''));
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
 export default function DsaCourse({ onExit }) {
   const [st, setSt] = useState(loadCourse);
-  const [view, setView] = useState({ k: 'home' }); // home | lesson {mi,li} | quiz {mi,li,n} | mtest {mi,n} | final {n}
-  const [open, setOpen] = useState(() => { const f = MODULES.findIndex((m) => !moduleDone(m, loadCourse())); return f < 0 ? 0 : f; });
+  const [ui, setUi] = useState(loadUi);
+  const [solved, setSolved] = useState(loadSolved);
+  const [view, setView] = useState(() => (ui.cur && ui.cur.k && (ui.cur.k === 'intro' || ui.cur.mn != null) ? ui.cur : { k: 'intro' }));
+  const [navOpen, setNavOpen] = useState(false);
+  const [openMods, setOpenMods] = useState(() => ({ [ui.cur && ui.cur.mn != null ? ui.cur.mn : 1]: true }));
+  const [notesOpen, setNotesOpen] = useState(false);
+  const mainRef = useRef(null);
 
   const update = (fn) => setSt((p) => { const n = fn(p); saveCourse(n); return n; });
-  const totalL = MODULES.reduce((a, m) => a + m.lessons.length, 0);
-  const doneL = MODULES.reduce((a, m) => a + m.lessons.filter((x) => lessonDone(st, x.id)).length, 0);
+  const updUi = (fn) => setUi((p) => { const n = fn(p); saveUi(n); return n; });
+  const flipSolved = (k) => setSolved((o) => { const n = { ...o }; if (n[k]) delete n[k]; else n[k] = 1; try { localStorage.setItem(SOLVED, JSON.stringify(n)); } catch { /* ignore */ } return n; });
+
+  const isDone = (id) => lessonDone(st, id) || !!ui.done[id];
+  const mods = MODULES;
+  const totalL = mods.reduce((a, m) => a + m.lessons.length, 0);
+  const doneL = mods.reduce((a, m) => a + m.lessons.filter((x) => isDone(x.id)).length, 0);
   const pct = Math.round((doneL / totalL) * 100);
-  const home = () => setView({ k: 'home' });
+  const byId = useMemo(() => Object.fromEntries(mods.map((m, i) => [m.id, i])), [mods]);
+  const probs = (m) => PRACTICE[m.id] || [];
+  const solvedN = (m) => probs(m).filter(([t]) => solved[pKey(t)]).length;
 
-  if (view.k === 'lesson') {
-    const m = MODULES[view.mi]; const ls = m.lessons[view.li];
-    const nextL = view.li + 1 < m.lessons.length ? { mi: view.mi, li: view.li + 1 } : null;
-    return (
-      <div className="dsa-course book edu-read">
-        <button type="button" className="dsa-back" onClick={home}>← Course</button>
-        <div className="edu-crumb"><span>DSA course</span> › <span>Module {view.mi + 1}</span> › <span>Lesson {view.li + 1}/{m.lessons.length} · {ls.mins} min</span></div>
-        <h2>{ls.title}</h2>
-        {ls.def && <div className="defbox"><b>Interview definition</b><p>{ls.def}</p></div>}
-        <Md lines={ls.lines} />
-        <div className="cr-end">
-          <h3>Lesson quiz ({ls.quiz.length} sawal)</h3>
-          <p className="muted">Pass karne ke liye {PASS}% chahiye. Pass hone par agla lesson unlock hota hai.{lessonDone(st, ls.id) ? ` Best score: ${st.l[ls.id]}%.` : ''}</p>
-          <button type="button" className="mock-ok" onClick={() => setView({ k: 'quiz', mi: view.mi, li: view.li, n: Date.now() })}>Start quiz</button>
-          {lessonDone(st, ls.id) && nextL && <button type="button" className="cr-next" onClick={() => { setView({ k: 'lesson', ...nextL }); window.scrollTo(0, 0); }}>Next lesson →</button>}
-        </div>
-      </div>
-    );
-  }
-  if (view.k === 'quiz') {
-    const m = MODULES[view.mi]; const ls = m.lessons[view.li];
-    return (
-      <div className="dsa-course">
-        <Quiz key={view.n} rows={ls.quiz} title={ls.title} onBack={() => { setView({ k: 'lesson', mi: view.mi, li: view.li }); window.scrollTo(0, 0); }} onDone={(p) => { update((s) => ({ ...s, l: { ...s.l, [ls.id]: Math.max(s.l[ls.id] ?? 0, p) } })); logActivity(); }} />
-      </div>
-    );
-  }
-  if (view.k === 'mtest') {
-    const m = MODULES[view.mi];
-    const rows = sample(m.lessons.flatMap((x) => x.quiz), Math.min(10, m.lessons.flatMap((x) => x.quiz).length));
-    return (
-      <div className="dsa-course">
-        <Quiz key={view.n} rows={rows} title={`Module ${view.mi + 1} test`} onBack={home} onDone={(p) => { update((s) => ({ ...s, t: { ...s.t, [m.id]: Math.max(s.t[m.id] || 0, p) } })); logActivity(); }} />
-      </div>
-    );
-  }
-  if (view.k === 'final') {
-    const rows = sample(MODULES.flatMap((m) => m.lessons.flatMap((x) => x.quiz)), 30);
-    return (
-      <div className="dsa-course">
-        <Quiz key={view.n} rows={rows} title="Final exam" onBack={home} onDone={(p) => { update((s) => ({ ...s, f: Math.max(s.f || 0, p) })); logActivity(); }} />
-      </div>
-    );
-  }
+  // outline -> normalised model (module numbers 00.. sequential)
+  const model = useMemo(() => {
+    let n = -1;
+    return OUTLINE.map((ph) => ({ ...ph, mods: ph.mods.map((m) => {
+      n += 1; const mn = n;
+      const items = m.items.map((it, i) => {
+        const key = mn + '-' + i;
+        if (it[0] === 'G') return { k: 'group', title: it[1], key };
+        if (it[0] === 'S') return { k: 'soon', title: it[1], key, mn };
+        if (it[0] === 'L') { const [mid, li] = it[2].split('.'); return { k: 'lesson', title: it[1], mi: byId[mid], li: +li, key, mn }; }
+        const mi = byId[it[1]]; const all = PRACTICE[it[1]] || [];
+        const list = it[2] ? it[2].map((x) => all[x]).filter(Boolean) : all;
+        return { k: 'practice', title: 'Practice Problems', mi, list, key, mn };
+      });
+      return { ...m, mn, items };
+    }) }));
+  }, [byId]);
+  const allMods = useMemo(() => model.flatMap((p) => p.mods), [model]);
+  const flat = useMemo(() => allMods.flatMap((m) => m.items.filter((x) => x.k === 'lesson' || x.k === 'practice')), [allMods]);
+  const itemDone = (x) => (x.k === 'lesson' ? isDone(mods[x.mi].lessons[x.li].id) : x.k === 'practice' ? x.list.length > 0 && x.list.every(([t]) => solved[pKey(t)]) : false);
+  const real = (m) => m.items.filter((x) => x.k === 'lesson' || (x.k === 'practice' && x.list.length));
+  const same = (a, b) => a && b && a.k === b.k && a.mn === b.mn && (a.key ?? a.li ?? 0) === (b.key ?? b.li ?? 0);
+  const cur = view.k === 'lesson' ? flat.find((x) => x.k === 'lesson' && x.mn === view.mn && x.li === view.li && x.mi === view.mi) : view.k === 'practice' ? flat.find((x) => x.key === view.key) : null;
+  const at = cur ? flat.indexOf(cur) : -1;
+  const toView = (x) => (x.k === 'practice' ? { k: 'practice', mn: x.mn, mi: x.mi, key: x.key } : { k: 'lesson', mn: x.mn, mi: x.mi, li: x.li, key: x.key });
+  const prev = at > 0 ? toView(flat[at - 1]) : null;
+  const next = at >= 0 && at < flat.length - 1 ? toView(flat[at + 1]) : null;
+  const label = (v) => (v.k === 'lesson' ? flat.find((x) => x.key === v.key)?.title || mods[v.mi].lessons[v.li].title : `${allMods[v.mn].t}: Practice Problems`);
 
-  const fu = finalUnlocked(MODULES, st);
-  return (
-    <div className="dsa-course">
-      <button type="button" className="dsa-back" onClick={onExit}>← DSA chapters</button>
-      <header className="hero dsa-head cr-hero">
-        <p className="dsa-eyebrow">COURSE</p>
-        <h2>DSA: Zero se Interview-ready</h2>
-        <p>{MODULES.length} modules, {totalL} lessons. Har lesson ke baad quiz, har module ke baad test, end me final exam.</p>
-        <div className="dsa-stats">
-          <div><b>{doneL}</b><span>/{totalL} lessons</span></div>
-          <div><b>{pct}%</b><span>complete</span></div>
-          <div><b>{st.f ? `${st.f}%` : '–'}</b><span>final exam</span></div>
+  const go = (v) => {
+    setView(v); setNavOpen(false); setNotesOpen(false);
+    if (v.mn != null) setOpenMods((o) => ({ ...o, [v.mn]: true }));
+    if (v.k === 'lesson' || v.k === 'practice' || v.k === 'intro') updUi((s) => ({ ...s, cur: v }));
+    requestAnimationFrame(() => { if (mainRef.current) mainRef.current.scrollTop = 0; window.scrollTo(0, 0); });
+  };
+
+  useEffect(() => {
+    const el = document.querySelector('.ac-side .ac-mod li button.on');
+    if (el) el.scrollIntoView({ block: 'nearest' });
+  }, [view, openMods]);
+
+  const renderQuiz = () => {
+    if (view.k === 'quiz') {
+      const ls = mods[view.mi].lessons[view.li];
+      return <Quiz key={view.n} rows={ls.quiz} title={ls.title} onBack={() => go({ ...view, k: 'lesson', n: undefined })} onDone={(p) => { update((s) => ({ ...s, l: { ...s.l, [ls.id]: Math.max(s.l[ls.id] ?? 0, p) } })); logActivity(); }} />;
+    }
+    if (view.k === 'mtest') {
+      const m = mods[view.mi];
+      const all = m.lessons.flatMap((x) => x.quiz);
+      const rows = sample(all, Math.min(10, all.length));
+      return <Quiz key={view.n} rows={rows} title={`${m.title.split(':')[0]} test`} onBack={() => go({ ...view, k: 'practice', n: undefined })} onDone={(p) => { update((s) => ({ ...s, t: { ...s.t, [m.id]: Math.max(s.t[m.id] || 0, p) } })); logActivity(); }} />;
+    }
+    const rows = sample(mods.flatMap((m) => m.lessons.flatMap((x) => x.quiz)), 30);
+    return <Quiz key={view.n} rows={rows} title="Final exam" onBack={() => go({ k: 'intro' })} onDone={(p) => { update((s) => ({ ...s, f: Math.max(s.f || 0, p) })); logActivity(); }} />;
+  };
+
+  let main;
+  if (view.k === 'intro') {
+    const resumeItem = flat.find((x) => x.k === 'lesson' && !itemDone(x)) || flat[0];
+    const resume = toView(resumeItem);
+    main = (
+      <div className="ac-col">
+        <div className="ac-meta"><span>Welcome</span><span>·</span><span>2 min read</span></div>
+        <h1 className="ac-h1">DSA: Zero se Interview-ready</h1>
+        <p className="ac-lead">Ye course data structures aur algorithms ko <b>patterns</b> ke tareeke se sikhata hai. Har lesson me pehle interview definition, phir code ke saath intuition, dry run aur aakhir me quiz.</p>
+        <div className="ac-cards">
+          <div><b>{allMods.length}</b><span>modules</span></div>
+          <div><b>{totalL}</b><span>lessons</span></div>
+          <div><b>{Object.values(PRACTICE).reduce((a, l) => a + l.length, 0)}</b><span>practice problems</span></div>
         </div>
-        <div className="dsa-bar"><i style={{ width: `${pct}%` }} /></div>
-      </header>
-      <ol className="cr-mods">
-        {MODULES.map((m, mi) => {
-          const locked = !lessonUnlocked(MODULES, st, mi, 0);
-          const dn = m.lessons.filter((x) => lessonDone(st, x.id)).length;
-          const isOpen = open === mi && !locked;
-          return (
-            <li key={m.id} className={`cr-mod${locked ? ' locked' : ''}${dn === m.lessons.length ? ' done' : ''}`}>
-              <button type="button" className="cr-mh" disabled={locked} onClick={() => setOpen(isOpen ? -1 : mi)}>
-                <span className="cr-mn">{locked ? '🔒' : dn === m.lessons.length ? '✓' : mi + 1}</span>
-                <span className="cr-mt"><b>{m.title}</b><small>{m.blurb}</small></span>
-                <span className="cr-mp">{dn}/{m.lessons.length}</span>
-              </button>
-              {isOpen && (
-                <ul className="cr-ls">
-                  {m.lessons.map((x, li) => {
-                    const ok = lessonDone(st, x.id); const lk = !lessonUnlocked(MODULES, st, mi, li);
-                    return (
-                      <li key={x.id}>
-                        <button type="button" disabled={lk} className={ok ? 'ok' : ''} onClick={() => { setView({ k: 'lesson', mi, li }); window.scrollTo(0, 0); }}>
-                          <span>{lk ? '🔒' : ok ? '✓' : '○'}</span><span>{x.title}</span><small>{x.mins} min{st.l[x.id] != null ? ` · ${st.l[x.id]}%` : ''}</small>
-                        </button>
-                      </li>
-                    );
-                  })}
-                  <li>
-                    <button type="button" disabled={!moduleDone(m, st)} className="cr-test" onClick={() => setView({ k: 'mtest', mi, n: Date.now() })}>
-                      <span>{moduleDone(m, st) ? '📝' : '🔒'}</span><span>Module test</span><small>{st.t[m.id] != null ? `best ${st.t[m.id]}%` : '10 sawal'}</small>
-                    </button>
-                  </li>
-                </ul>
-              )}
+        <button type="button" className="ac-cta" onClick={() => go(resume)}>{doneL ? 'Continue learning →' : 'Start learning →'}</button>
+        <h2 className="ac-h2">Is course me kya hai</h2>
+        <ul className="ac-list">
+          {model.map((ph) => (
+            <li key={ph.id}><b>{ph.title}</b><span>{ph.mods.map((m) => m.t).join(' · ')}</span></li>
+          ))}
+        </ul>
+        <h2 className="ac-h2">Course ko kaise use karein</h2>
+        <ul className="ac-bul">
+          <li>Lesson padho, <b>Complete</b> dabao ya end ka quiz {PASS}%+ se pass karo. Koi lesson lock nahi hai, jahan se chaho shuru karo.</li>
+          <li>Har module ke end me <b>Practice Problems</b> hain. Khud solve karne ke baad tick karo, LeetCode link se seedha problem khulta hai.</li>
+          <li>Kisi lesson me kuch yaad rakhna ho to <b>Notes</b> me likho, aur important lesson ko <b>Star</b> karo.</li>
+          <li>Saare modules ke baad <b>Final exam</b> do: 30 random sawal.</li>
+        </ul>
+        <div className="ac-final">
+          <b>Final exam</b><span>{st.f ? `Best ${st.f}%` : '30 sawal · pass 60%'}</span>
+          <button type="button" onClick={() => go({ k: 'final', n: Date.now() })}>{st.f ? 'Dobara do' : 'Start'}</button>
+        </div>
+        {st.f >= PASS && <div className="cr-cert"><b>🎓 Course complete!</b><p>Final exam {st.f}% ke saath. Ab mock rounds se interview-ready ho jao.</p></div>}
+      </div>
+    );
+  } else if (view.k === 'quiz' || view.k === 'mtest' || view.k === 'final') {
+    main = <div className="ac-col">{renderQuiz()}</div>;
+  } else if (view.k === 'practice') {
+    const pi = flat.find((x) => x.key === view.key); const m = mods[view.mi]; const ps = pi ? pi.list : probs(m);
+    const sN = ps.filter(([t]) => solved[pKey(t)]).length;
+    main = (
+      <div className="ac-col">
+        <div className="edu-crumb"><span>{allMods[view.mn].t}</span> › <span>Practice</span></div>
+        <div className="ac-meta"><span>{sN}/{ps.length} solved</span></div>
+        <h1 className="ac-h1">Practice Problems</h1>
+        <p className="ac-lead">{allMods[view.mn].t}. Pehle khud 25-30 min try karo, phir solution dekho.</p>
+        <ul className="ac-probs">
+          {ps.map(([t, d]) => (
+            <li key={t} className={solved[pKey(t)] ? 'ok' : ''}>
+              <label><input type="checkbox" checked={!!solved[pKey(t)]} onChange={() => { flipSolved(pKey(t)); logActivity(); }} /><span>{t}</span></label>
+              <em className={`d${d}`}>{DIFF[d]}</em>
+              <a href={lcUrl(t)} target="_blank" rel="noreferrer">LeetCode ↗</a>
             </li>
-          );
-        })}
-        <li className={`cr-mod${fu ? '' : ' locked'}`}>
-          <button type="button" className="cr-mh" disabled={!fu} onClick={() => setView({ k: 'final', n: Date.now() })}>
-            <span className="cr-mn">{fu ? '🎓' : '🔒'}</span>
-            <span className="cr-mt"><b>Final exam</b><small>30 random sawal, saare modules se. Pass: {PASS}%.</small></span>
-            <span className="cr-mp">{st.f ? `${st.f}%` : ''}</span>
-          </button>
-        </li>
-      </ol>
-      {st.f >= PASS && (
-        <div className="cr-cert"><b>🎓 Course complete!</b><p>Final exam {st.f}% ke saath. Ab DSA mock rounds aur practice problems se interview-ready ho jao.</p></div>
-      )}
+          ))}
+        </ul>
+        <div className="ac-final">
+          <b>Module test</b><span>{st.t[m.id] != null ? `Best ${st.t[m.id]}%` : '10 sawal'}</span>
+          <button type="button" onClick={() => go({ ...view, k: 'mtest', n: Date.now() })}>{st.t[m.id] != null ? 'Dobara do' : 'Start'}</button>
+        </div>
+        <Pager prev={prev} next={next} label={label} go={go} />
+      </div>
+    );
+  } else if (view.k === 'soon') {
+    const sx = flat && allMods[view.mn].items.find((x) => x.key === view.key);
+    main = (
+      <div className="ac-col">
+        <div className="edu-crumb"><span>{allMods[view.mn].t}</span></div>
+        <div className="ac-meta"><span>Coming soon</span></div>
+        <h1 className="ac-h1">{sx ? sx.title : 'Lesson'}</h1>
+        <p className="ac-lead">Ye lesson abhi likha ja raha hai. Tab tak is module ke baaki lessons aur practice problems dekho.</p>
+        <button type="button" className="ac-cta" onClick={() => go({ k: 'intro' })}>← Course overview</button>
+      </div>
+    );
+  } else {
+    const m = mods[view.mi]; const ls = m.lessons[view.li];
+    const hs = headings(ls.lines);
+    const done = isDone(ls.id);
+    main = (
+      <div className="ac-col book edu-read" key={ls.id}>
+        <div className="edu-crumb"><span>{allMods[view.mn].t}</span> › <span>{cur ? cur.title : ls.title}</span></div>
+        <div className="ac-meta"><span>{ls.mins} min read</span>{st.l[ls.id] != null && <><span>·</span><span>Quiz {st.l[ls.id]}%</span></>}</div>
+        <h1 className="ac-h1">{ls.title}</h1>
+        <div className="ac-tools">
+          <button type="button" className={ui.star[ls.id] ? 'on' : ''} aria-pressed={!!ui.star[ls.id]} onClick={() => updUi((s) => { const star = { ...s.star }; if (star[ls.id]) delete star[ls.id]; else star[ls.id] = 1; return { ...s, star }; })}>{ui.star[ls.id] ? '★' : '☆'} Star</button>
+          <button type="button" className={ui.notes[ls.id] ? 'has' : ''} aria-expanded={notesOpen} onClick={() => setNotesOpen(!notesOpen)}>✎ Notes{ui.notes[ls.id] ? ' •' : ''}</button>
+          <button type="button" className={`cm${done ? ' on' : ''}`} aria-pressed={done} onClick={() => { updUi((s) => { const dn = { ...s.done }; if (dn[ls.id]) delete dn[ls.id]; else dn[ls.id] = 1; return { ...s, done: dn }; }); logActivity(); }}>{done ? '✓ Completed' : '○ Complete'}</button>
+        </div>
+        {notesOpen && (
+          <textarea className="ac-notes" placeholder="Is lesson ke notes (sirf is device par save hote hain)" value={ui.notes[ls.id] || ''} onChange={(e) => { const v = e.target.value; updUi((s) => { const notes = { ...s.notes }; if (v) notes[ls.id] = v; else delete notes[ls.id]; return { ...s, notes }; }); }} />
+        )}
+        {ls.def && <div className="defbox"><b>Interview definition</b><p>{ls.def}</p></div>}
+        {hs.length > 2 && (
+          <details className="ac-toc">
+            <summary>On this page ({hs.length})</summary>
+            <ol>{hs.map((h) => <li key={h}>{h}</li>)}</ol>
+          </details>
+        )}
+        <Md lines={ls.lines} />
+        <div className="ac-final">
+          <b>Lesson quiz</b><span>{ls.quiz.length} sawal · pass {PASS}%{st.l[ls.id] != null ? ` · best ${st.l[ls.id]}%` : ''}</span>
+          <button type="button" onClick={() => go({ ...view, k: 'quiz', n: Date.now() })}>{st.l[ls.id] != null ? 'Dobara do' : 'Start'}</button>
+        </div>
+        <Pager prev={prev} next={next} label={label} go={go} />
+      </div>
+    );
+  }
+
+  const fu = finalUnlocked(mods, st);
+  return (
+    <div className={`ac${navOpen ? ' nav-open' : ''}`}>
+      <header className="ac-top">
+        <button type="button" className="ac-ib ac-menu" aria-label="Course contents" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
+        <button type="button" className="ac-ib" onClick={onExit}>← DSA</button>
+        <div className="ac-title"><b>Data Structures and Algorithms</b><span>{doneL}/{totalL} lessons · {pct}%</span></div>
+        <div className="ac-topbar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+      </header>
+      {navOpen && <div className="ac-scrim" onClick={() => setNavOpen(false)} />}
+      <nav className="ac-side" aria-label="Course contents">
+        <button type="button" className={`ac-intro${view.k === 'intro' ? ' on' : ''}`} onClick={() => go({ k: 'intro' })}>
+          <b>Data Structures and Algorithms</b>
+          <span className="ac-pbar"><i style={{ width: `${pct}%` }} /></span>
+          <small>{pct}% · {doneL}/{totalL} lessons{fu ? ' · final exam open' : ''}</small>
+        </button>
+        {model.map((ph) => (
+          <section key={ph.id}>
+            <h4 className="ac-phase">{ph.title}</h4>
+            {ph.mods.map((m) => {
+              const rl = real(m); const dn = rl.filter(itemDone).length;
+              const open = !!openMods[m.mn];
+              return (
+                <div key={m.mn} className={`ac-mod${rl.length && dn === rl.length ? ' done' : ''}`}>
+                  <button type="button" className="ac-mh" aria-expanded={open} onClick={() => setOpenMods((o) => ({ ...o, [m.mn]: !o[m.mn] }))}>
+                    <span className="ac-chev">{open ? '▾' : '▸'}</span>
+                    <span className="ac-mt">{String(m.mn).padStart(2, '0')}. {m.t}{m.opt && <em className="ac-opt">Optional</em>}</span>
+                    <small>{dn}/{rl.length || m.items.filter((x) => x.k !== 'group').length}</small>
+                  </button>
+                  {open && (
+                    <ul>
+                      {m.intro && <li><button type="button" className={view.k === 'intro' ? 'on' : ''} onClick={() => go({ k: 'intro' })}><i className="ac-dot" /><span>Course Introduction</span></button></li>}
+                      {m.items.map((x) => {
+                        if (x.k === 'group') return <li key={x.key} className="ac-grp">{x.title}</li>;
+                        const v = x.k === 'soon' ? { k: 'soon', mn: x.mn, key: x.key } : toView(x);
+                        const on = same(view, v);
+                        const dnx = itemDone(x);
+                        const L = x.k === 'lesson' ? mods[x.mi].lessons[x.li] : null;
+                        return (
+                          <li key={x.key}>
+                            <button type="button" className={`${x.k === 'practice' ? 'pr' : ''}${x.k === 'soon' ? ' soon' : ''}${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined} onClick={() => go(v)}>
+                              <i className={`ac-dot${dnx ? ' ok' : ''}`}>{dnx ? '✓' : ''}</i>
+                              <span>{x.title}</span>
+                              {x.k === 'practice' && <small>{x.list.filter(([t]) => solved[pKey(t)]).length}/{x.list.length}</small>}
+                              {x.k === 'soon' && <small>Soon</small>}
+                              {L && ui.star[L.id] && <em>★</em>}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+        ))}
+        <section>
+          <h4 className="ac-phase">Finish</h4>
+          <div className="ac-mod"><ul><li><button type="button" className={`pr${view.k === 'final' ? ' on' : ''}`} onClick={() => go({ k: 'final', n: Date.now() })}><i className={`ac-dot${st.f >= PASS ? ' ok' : ''}`}>{st.f >= PASS ? '✓' : ''}</i><span>Final exam</span><small>{st.f ? `${st.f}%` : '30 Q'}</small></button></li></ul></div>
+        </section>
+      </nav>
+      <main className="ac-main" ref={mainRef}>{main}</main>
+    </div>
+  );
+}
+
+function Pager({ prev, next, label, go }) {
+  return (
+    <div className="rd-pager ac-pager">
+      <button type="button" className="prev" disabled={!prev} onClick={() => prev && go(prev)}><small>Previous</small><b>{prev ? label(prev) : 'Start of course'}</b></button>
+      <button type="button" className="next" disabled={!next} onClick={() => next && go(next)}><small>Next</small><b>{next ? label(next) : 'End of course'}</b></button>
     </div>
   );
 }
