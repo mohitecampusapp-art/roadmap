@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useLang } from '../lib/lang.js';
 import { ALL, FIELDS, TECHS, loadQuestions } from '../data/interview/index.js';
 import MockTest from './MockTest.jsx';
 import { SAVED, WEAK, loadSet, saveSet, removeWeak } from '../lib/ivstore.js';
@@ -13,6 +14,7 @@ const OPEN = 'interview-open-v1';
 
 // Sab categories ke Saved + Need revision sawal ek jagah
 function MyList({ onBack }) {
+  const { en } = useLang();
   const [rows, setRows] = useState(null);
   const [tick, setTick] = useState(0);
   const [open, setOpen] = useState(() => new Set());
@@ -59,7 +61,7 @@ function MyList({ onBack }) {
               </button>
               {on && (
                 <div className="iv-a">
-                  <p><b>Hinglish explanation</b>{r.h}</p>
+                  {!en && <p><b>Hinglish explanation</b>{r.h}</p>}
                   <p className="iv-en"><b>Interview answer (English)</b>{r.a}</p>
                   <button type="button" className="iv-save" onClick={() => drop(r)}>Remove from my list</button>
                 </div>
@@ -74,6 +76,7 @@ function MyList({ onBack }) {
 
 // Interview prep: category par tap -> 50 Q&A (basic se advanced), tap karke answer dekho.
 export default function InterviewPage({ onHome }) {
+  const { en } = useLang();
   const [pick, setPick] = useState(() => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } });
   const [active, setActive] = useState(null);
   const [qs, setQs] = useState([]);
@@ -132,7 +135,7 @@ export default function InterviewPage({ onHome }) {
           <div className="dsa-hero">
             <span className="dsa-eyebrow">INTERVIEW PREP</span>
             <h1>Interview preparation</h1>
-            <p>Pick a tech field or language. Get 50 questions, basic to advanced, with a Hinglish explanation and a professional English answer.</p>
+            <p>{en ? 'Pick a tech field or language. Get 50 questions, basic to advanced, each with a professional interview answer.' : 'Pick a tech field or language. Get 50 questions, basic to advanced, with a Hinglish explanation and a professional English answer.'}</p>
           </div>
           <ul className="dsa-stats">
             <li><b>{FIELDS.length + TECHS.length}</b><span>Categories</span></li>
@@ -192,7 +195,7 @@ export default function InterviewPage({ onHome }) {
               </button>
               {on && (
                 <div className="iv-a">
-                  <p><b>Hinglish explanation</b>{x.h}</p>
+                  {!en && <p><b>Hinglish explanation</b>{x.h}</p>}
                   <p className="iv-en"><b>Interview answer (English)</b>{x.a}</p>
                   <button type="button" className={`iv-save${saved.has(`${active}:${x.n}`) ? ' on' : ''}`} onClick={() => toggleSave(x.n)}>{saved.has(`${active}:${x.n}`) ? '★ Saved for revision' : '☆ Save for revision'}</button>
                 </div>

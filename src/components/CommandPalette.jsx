@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { tr, useLang } from '../lib/lang.js';
 import { tracks } from '../data/trackLite.js';
 import { toggleTheme } from '../lib/prefs.js';
 import { OUTLINE } from '../data/dsa/course/outline.js';
@@ -38,6 +39,7 @@ function search(index, q) {
 }
 
 export default function CommandPalette({ onClose, onGo }) {
+  useLang();
   const index = useMemo(buildIndex, []);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
@@ -73,7 +75,7 @@ export default function CommandPalette({ onClose, onGo }) {
               <span className="cmdk-t">{x.title}{x.sub && <small>{x.sub}</small>}</span>
             </li>
           ))}
-          {!results.length && <li className="cmdk-empty">Kuch nahi mila: "{q}". Dusre shabd try karo.</li>}
+          {!results.length && <li className="cmdk-empty">{tr(`No results for "${q}". Try different words.`, `Kuch nahi mila: "${q}". Dusre shabd try karo.`)}</li>}
         </ul>
         <div className="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
       </div>

@@ -39,10 +39,10 @@ export async function importBackup(file, tracks) {
   try {
     parsed = JSON.parse(await file.text());
   } catch {
-    throw new Error('Ye valid backup file nahi hai.');
+    throw new Error(tr('This is not a valid backup file.', 'Ye valid backup file nahi hai.'));
   }
   if (!parsed || parsed.app !== 'roadmaps-react' || typeof parsed.data !== 'object' || parsed.data === null) {
-    throw new Error('Ye is app ki backup file nahi lagti.');
+    throw new Error(tr('This does not look like a backup file from this app.', 'Ye is app ki backup file nahi lagti.'));
   }
   const allowed = new Set(backupKeys(tracks));
   const plain = (k) => k.endsWith('-lock') || k === 'roadmap-active-tab';

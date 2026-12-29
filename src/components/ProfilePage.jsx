@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { tr, useLang } from '../lib/lang.js';
+import LangSwitch from './LangSwitch.jsx';
 import { tracks } from '../data/trackLite.js';
 import { useActivity, getActivityMap, dayKeyOf, logActivity } from '../lib/activity.js';
 import { SAVED, WEAK, loadSet } from '../lib/ivstore.js';
@@ -26,10 +28,10 @@ function collect() {
 }
 
 const BADGES = [
-  ['Starter', 'Pehla din', (s) => s.days >= 1, (s) => `${Math.min(s.days, 1)}/1 din`],
-  ['3-day streak', '3 din lagatar', (s) => s.best >= 3, (s) => `${Math.min(s.best, 3)}/3`],
-  ['Week warrior', '7 din lagatar', (s) => s.best >= 7, (s) => `${Math.min(s.best, 7)}/7`],
-  ['Habit', '30 din lagatar', (s) => s.best >= 30, (s) => `${Math.min(s.best, 30)}/30`],
+  ['Starter', 'First day', (s) => s.days >= 1, (s) => `${Math.min(s.days, 1)}/1 day`],
+  ['3-day streak', '3 days in a row', (s) => s.best >= 3, (s) => `${Math.min(s.best, 3)}/3`],
+  ['Week warrior', '7 days in a row', (s) => s.best >= 7, (s) => `${Math.min(s.best, 7)}/7`],
+  ['Habit', '30 days in a row', (s) => s.best >= 30, (s) => `${Math.min(s.best, 30)}/30`],
   ['Roadmap walker', '25 topics tick', (s) => s.ticks >= 25, (s) => `${Math.min(s.ticks, 25)}/25`],
   ['Roadmap runner', '100 topics tick', (s) => s.ticks >= 100, (s) => `${Math.min(s.ticks, 100)}/100`],
   ['DSA beginner', '10 DSA lessons', (s) => s.dsaDone >= 10, (s) => `${Math.min(s.dsaDone, 10)}/10`],
@@ -68,10 +70,10 @@ function Heatmap({ map }) {
   const activeDays = cells.filter((c) => c.n > 0).length;
   return (
     <div>
-      <div className="hm" role="img" aria-label={`Pichhle 26 hafton me ${activeDays} din active, ${total} kaam`}>
-        {cells.map((c) => <i key={c.key} className={`l${lvl(c.n)}`} title={`${c.label}: ${c.n} kaam`} />)}
+      <div className="hm" role="img" aria-label={tr(`Last 26 weeks: ${activeDays} active days, ${total} activities`, `Pichhle 26 hafton me ${activeDays} din active, ${total} kaam`)}>
+        {cells.map((c) => <i key={c.key} className={`l${lvl(c.n)}`} title={`${c.label}: ${c.n} ${tr('activities', 'kaam')}`} />)}
       </div>
-      <div className="hm-leg"><span>Kam</span><i className="l0" /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /><span>Zyada</span></div>
+      <div className="hm-leg"><span>{tr('Less', 'Kam')}</span><i className="l0" /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /><span>{tr('More', 'Zyada')}</span></div>
     </div>
   );
 }
@@ -120,12 +122,13 @@ function Pomodoro() {
         {running ? <button type="button" className="pf-btn" onClick={pause}>Pause</button> : <button type="button" className="pf-btn pri" onClick={start}>{st.left ? 'Resume' : 'Start'}</button>}
         <button type="button" className="pf-btn" onClick={reset}>Reset</button>
       </div>
-      <p className="pf-note">Aaj {today} focus session. Har poora session aaj ke goal me 1 kaam gina jata hai.</p>
+      <p className="pf-note">{tr(`${today} focus sessions today. Each completed session counts as 1 activity toward today\'s goal.`, `Aaj ${today} focus session. Har poora session aaj ke goal me 1 kaam gina jata hai.`)}</p>
     </section>
   );
 }
 
 export default function ProfilePage({ onHome, onGo }) {
+  useLang();
   const act = useActivity();
   const prefs = usePrefs();
   const map = getActivityMap();
@@ -139,12 +142,13 @@ export default function ProfilePage({ onHome, onGo }) {
       <header className="pf-head">
         <button type="button" className="pf-back" onClick={onHome}>← Home</button>
         <h1>Profile and stats</h1>
+        <LangSwitch />
         <button type="button" className="pf-btn" onClick={toggleTheme}>{prefs.theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
       </header>
 
       <div className="pf-grid3">
         <div className="pf-stat"><b>{act.streak}</b><span>Day streak</span></div>
-        <div className="pf-stat"><b>{act.today}/{act.goal}</b><span>Aaj ka goal</span></div>
+        <div className="pf-stat"><b>{act.today}/{act.goal}</b><span>{tr("Today's goal", "Aaj ka goal")}</span></div>
         <div className="pf-stat"><b>{stat.days}</b><span>Active days</span></div>
         <div className="pf-stat"><b>{stat.best}</b><span>Best streak</span></div>
         <div className="pf-stat"><b>{data.ticks}</b><span>Roadmap topics</span></div>
@@ -188,8 +192,8 @@ export default function ProfilePage({ onHome, onGo }) {
 
       <section className="pf-card" aria-label="Interview">
         <h2>Interview prep</h2>
-        <p className="pf-note">Saved questions: <b>{data.saved}</b>. Revision wale (mock me galat): <b>{data.weak}</b>.</p>
-        <button type="button" className="pf-btn pri" onClick={() => onGo('interview')}>Interview section kholo</button>
+        <p className="pf-note">{tr('Saved questions', 'Saved questions')}: <b>{data.saved}</b>. {tr('Marked for revision (missed in mock)', 'Revision wale (mock me galat)')}: <b>{data.weak}</b>.</p>
+        <button type="button" className="pf-btn pri" onClick={() => onGo('interview')}>{tr('Open interview section', 'Interview section kholo')}</button>
       </section>
     </div>
   );

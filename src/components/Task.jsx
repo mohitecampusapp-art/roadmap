@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { tr } from '../lib/lang.js';
 import { setOpenTopic } from '../lib/openTopic.js';
 import { readMinutes, useLang } from '../lib/readtools.js';
 import { pushHistory } from '../lib/history.js';
@@ -159,7 +160,7 @@ export default function Task({ trackId, jump, task, phaseN, idx, checks, notes, 
             <b className="task-title">{task.t}</b>
             <small className="task-desc">{task.d}</small>
           </span>
-          <span className="toc-meta">{isRead('n') ? <i className="toc-read">✓ padha</i> : null}<span>{readMinutes(task.n, task.f)} min</span><span>{cpDone}/{task.cp.length}</span></span>
+          <span className="toc-meta">{isRead('n') ? <i className="toc-read">✓ {tr('read', 'padha')}</i> : null}<span>{readMinutes(task.n, task.f)} min</span><span>{cpDone}/{task.cp.length}</span></span>
         </button>
       </div>
 

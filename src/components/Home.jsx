@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import LangSwitch from './LangSwitch.jsx';
+import { tr, useLang } from '../lib/lang.js';
 import { useSrs, dueItems, reviewed } from '../lib/srs.js';
 import { DSA_CUR } from '../lib/dsaCur.js';
 import { guideMeta as guides } from '../data/deep/meta.js';
@@ -66,6 +68,7 @@ function Header({ onStart, onInterview, onBookmarks, bookmarkCount, onSearch }) 
           <a href="#interview" className="lp-nav-iv" onClick={(e) => { e.preventDefault(); setOpen(false); onInterview(); }}>Interview</a>
         </nav>
         <div className="lp-actions">
+          <LangSwitch className="lp-lang" />
           <button type="button" className="lp-icon-btn" onClick={toggleTheme} aria-label={p.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {p.theme === 'dark' ? <Icon.Sun /> : <Icon.Moon />}
           </button>
@@ -208,6 +211,7 @@ function ReviseToday({ onOpenDsa, onOpenInterview }) {
 }
 
 export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGuides, onOpenBookmarks, onSearch, bookmarkCount = 0 }) {
+  useLang();
   const act = useActivity();
   const data = useMemo(() => {
     let topics = 0;
@@ -256,9 +260,9 @@ export default function Home({ onOpenInterview, onOpenDsa, onOpenTrack, onOpenGu
         {/* HERO */}
         <section className="lp-hero lp-wrap">
           <div className="lp-hero-copy">
-            <p className="lp-eyebrow">Free tech learning in Hinglish</p>
+            <p className="lp-eyebrow">{tr('Free tech learning', 'Free tech learning in Hinglish')}</p>
             {real ? <h1>Welcome back. <em>Keep your streak going.</em></h1> : <h1>Your tech career starts with a <em>clear roadmap.</em></h1>}
-            <p className="lp-lead">Learn programming, AI, data science and more with step-by-step roadmaps, simple Hinglish notes, practical projects and interview preparation. Completely free, without any login.</p>
+            <p className="lp-lead">Learn programming, AI, data science and more with step-by-step roadmaps, {tr('clear notes', 'simple Hinglish notes')}, practical projects and interview preparation. Completely free, without any login.</p>
             <div className="lp-cta">
               <button type="button" className="lp-btn lp-btn-primary lp-btn-lg" onClick={toRoadmaps}>
                 {returning ? 'Continue Learning' : 'Explore Roadmaps'} <Icon.Arrow />

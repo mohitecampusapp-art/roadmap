@@ -1,4 +1,3 @@
-import { useSyncExternalStore } from 'react';
 
 // Padhne ka andaaza, plain text (read aloud ke liye) aur English/Hinglish choice.
 const WPM = 150; // technical content dheere padha jaata hai
@@ -15,12 +14,7 @@ export function speechText(lines, def) {
   return out.filter(Boolean);
 }
 
-const KEY = 'lang-v1';
-const listeners = new Set();
-let lang = (() => { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'hi'; } catch { return 'hi'; } })();
-export const useLang = () => useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => lang);
-export function setLang(v) {
-  lang = v === 'en' ? 'en' : 'hi';
-  try { localStorage.setItem(KEY, lang); } catch { /* ignore */ }
-  listeners.forEach((l) => l());
-}
+// Language ab lib/lang.js mein ek hi jagah (key 'lang-v1'). Purane imports chalte rahein.
+import { setLang as setLangMain, useLang as useLangMain } from './lang.js';
+export const useLang = () => useLangMain().lang;
+export const setLang = setLangMain;

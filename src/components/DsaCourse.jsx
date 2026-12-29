@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { tr, useLang } from '../lib/lang.js';
 import Md, { Inline } from '../lib/Md.jsx';
 import { MODULES } from '../data/dsa/course/index.js';
+import { modulesFor } from '../data/dsa/course/localized.js';
+import { isHi } from '../data/dsa/course/en/walk.js';
 import { PRACTICE, lcUrl } from '../data/dsa/course/practice.js';
 import { OUTLINE } from '../data/dsa/course/outline.js';
 import { logActivity } from '../lib/activity.js';
@@ -34,7 +37,7 @@ function Quiz({ rows, title, onDone, onBack }) {
       <div className="mock dsa-mock">
         <h2>{title}</h2>
         <p className="mock-score"><b>{score}/{qs.length}</b> correct ({pct}%)</p>
-        <p>{pct >= PASS ? 'Pass! Agla step unlock ho gaya.' : `Pass hone ke liye ${PASS}% chahiye. Lesson dobara padho aur phir try karo.`}</p>
+        <p>{pct >= PASS ? tr('Passed! Next step unlocked.', 'Pass! Agla step unlock ho gaya.') : tr(`You need ${PASS}% to pass. Re-read the lesson and try again.`, `Pass hone ke liye ${PASS}% chahiye. Lesson dobara padho aur phir try karo.`)}</p>
         {wrong.length > 0 && (
           <>
             <h3>Galat jawab ka review</h3>
@@ -104,7 +107,8 @@ export default function DsaCourse({ onExit }) {
   const flipSolved = (k) => setSolved((o) => { const n = { ...o }; if (n[k]) delete n[k]; else n[k] = 1; try { localStorage.setItem(SOLVED, JSON.stringify(n)); } catch { /* ignore */ } return n; });
 
   const isDone = (id) => lessonDone(st, id) || !!ui.done[id];
-  const mods = MODULES;
+  const { lang } = useLang();
+  const mods = useMemo(() => modulesFor(lang), [lang]);
   const totalL = mods.reduce((a, m) => a + m.lessons.length, 0);
   const doneL = mods.reduce((a, m) => a + m.lessons.filter((x) => isDone(x.id)).length, 0);
   const pct = Math.round((doneL / totalL) * 100);
@@ -121,14 +125,14 @@ export default function DsaCourse({ onExit }) {
         const key = mn + '-' + i;
         if (it[0] === 'G') return { k: 'group', title: it[1], key };
         if (it[0] === 'S') return { k: 'soon', title: it[1], key, mn };
-        if (it[0] === 'L') { const [mid, li] = it[2].split('.'); return { k: 'lesson', title: it[1], mi: byId[mid], li: +li, key, mn }; }
+        if (it[0] === 'L') { const [mid, li] = it[2].split('.'); return { k: 'lesson', title: lang === 'en' && isHi(it[1]) ? (mods[byId[mid]]?.lessons[+li]?.title || it[1]) : it[1], mi: byId[mid], li: +li, key, mn }; }
         const mi = byId[it[1]]; const all = PRACTICE[it[1]] || [];
         const list = it[2] ? it[2].map((x) => all[x]).filter(Boolean) : all;
         return { k: 'practice', title: 'Practice Problems', mi, list, key, mn };
       });
       return { ...m, mn, items };
     }) }));
-  }, [byId]);
+  }, [byId, lang, mods]);
   const allMods = useMemo(() => model.flatMap((p) => p.mods), [model]);
   const flat = useMemo(() => allMods.flatMap((m) => m.items.filter((x) => x.k === 'lesson' || x.k === 'practice')), [allMods]);
   const itemDone = (x) => (x.k === 'lesson' ? isDone(mods[x.mi].lessons[x.li].id) : x.k === 'practice' ? x.list.length > 0 && x.list.every(([t]) => solved[pKey(t)]) : false);
@@ -176,7 +180,7 @@ export default function DsaCourse({ onExit }) {
       <div className="ac-col">
         <div className="ac-meta"><span>Welcome</span><span>·</span><span>2 min read</span></div>
         <h1 className="ac-h1">DSA: Zero se Interview-ready</h1>
-        <p className="ac-lead">Ye course data structures aur algorithms ko <b>patterns</b> ke tareeke se sikhata hai. Har lesson me pehle interview definition, phir code ke saath intuition, dry run aur aakhir me quiz.</p>
+        <p className="ac-lead">{tr(<>This course teaches data structures and algorithms through <b>patterns</b>. Every lesson starts with an interview definition, then intuition with code, a dry run and a quiz at the end.</>, <>Ye course data structures aur algorithms ko <b>patterns</b> ke tareeke se sikhata hai. Har lesson me pehle interview definition, phir code ke saath intuition, dry run aur aakhir me quiz.</>)}</p>
         <div className="ac-cards">
           <div><b>{allMods.length}</b><span>modules</span></div>
           <div><b>{totalL}</b><span>lessons</span></div>
@@ -191,9 +195,9 @@ export default function DsaCourse({ onExit }) {
         </ul>
         <h2 className="ac-h2">Course ko kaise use karein</h2>
         <ul className="ac-bul">
-          <li>Lesson padho, <b>Complete</b> dabao ya end ka quiz {PASS}%+ se pass karo. Koi lesson lock nahi hai, jahan se chaho shuru karo.</li>
-          <li>Har module ke end me <b>Practice Problems</b> hain. Khud solve karne ke baad tick karo, LeetCode link se seedha problem khulta hai.</li>
-          <li>Kisi lesson me kuch yaad rakhna ho to <b>Notes</b> me likho, aur important lesson ko <b>Star</b> karo.</li>
+          <li>{tr(<>Read the lesson, press <b>Complete</b> or pass the quiz at the end with {PASS}%+. No lesson is locked, start wherever you like.</>, <>Lesson padho, <b>Complete</b> dabao ya end ka quiz {PASS}%+ se pass karo. Koi lesson lock nahi hai, jahan se chaho shuru karo.</>)}</li>
+          <li>{tr(<>Every module ends with <b>Practice Problems</b>. Tick them after solving on your own; the LeetCode link opens the problem directly.</>, <>Har module ke end me <b>Practice Problems</b> hain. Khud solve karne ke baad tick karo, LeetCode link se seedha problem khulta hai.</>)}</li>
+          <li>{tr(<>Write anything you want to remember in <b>Notes</b>, and <b>Star</b> the important lessons.</>, <>Kisi lesson me kuch yaad rakhna ho to <b>Notes</b> me likho, aur important lesson ko <b>Star</b> karo.</>)}</li>
           <li>Saare modules ke baad <b>Final exam</b> do: 30 random sawal.</li>
         </ul>
         <div className="ac-final">
@@ -213,7 +217,7 @@ export default function DsaCourse({ onExit }) {
         <div className="edu-crumb"><span>{allMods[view.mn].t}</span> › <span>Practice</span></div>
         <div className="ac-meta"><span>{sN}/{ps.length} solved</span></div>
         <h1 className="ac-h1">Practice Problems</h1>
-        <p className="ac-lead">{allMods[view.mn].t}. Pehle khud 25-30 min try karo, phir solution dekho.</p>
+        <p className="ac-lead">{allMods[view.mn].t}. {tr('Try on your own for 25-30 minutes first, then look at the solution.', 'Pehle khud 25-30 min try karo, phir solution dekho.')}</p>
         <ul className="ac-probs">
           {ps.map(([t, d]) => (
             <li key={t} className={solved[pKey(t)] ? 'ok' : ''}>
@@ -237,7 +241,7 @@ export default function DsaCourse({ onExit }) {
         <div className="edu-crumb"><span>{allMods[view.mn].t}</span></div>
         <div className="ac-meta"><span>Coming soon</span></div>
         <h1 className="ac-h1">{sx ? sx.title : 'Lesson'}</h1>
-        <p className="ac-lead">Ye lesson abhi likha ja raha hai. Tab tak is module ke baaki lessons aur practice problems dekho.</p>
+        <p className="ac-lead">{tr('This lesson is still being written. Meanwhile, check the other lessons and practice problems in this module.', 'Ye lesson abhi likha ja raha hai. Tab tak is module ke baaki lessons aur practice problems dekho.')}</p>
         <button type="button" className="ac-cta" onClick={() => go({ k: 'intro' })}>← Course overview</button>
       </div>
     );
@@ -256,7 +260,7 @@ export default function DsaCourse({ onExit }) {
           <button type="button" className={`cm${done ? ' on' : ''}`} aria-pressed={done} onClick={() => { updUi((s) => { const dn = { ...s.done }; if (dn[ls.id]) delete dn[ls.id]; else dn[ls.id] = 1; return { ...s, done: dn }; }); logActivity(); }}>{done ? '✓ Completed' : '○ Complete'}</button>
         </div>
         {notesOpen && (
-          <textarea className="ac-notes" placeholder="Is lesson ke notes (sirf is device par save hote hain)" value={ui.notes[ls.id] || ''} onChange={(e) => { const v = e.target.value; updUi((s) => { const notes = { ...s.notes }; if (v) notes[ls.id] = v; else delete notes[ls.id]; return { ...s, notes }; }); }} />
+          <textarea className="ac-notes" placeholder={tr('Notes for this lesson (saved only on this device)', 'Is lesson ke notes (sirf is device par save hote hain)')} value={ui.notes[ls.id] || ''} onChange={(e) => { const v = e.target.value; updUi((s) => { const notes = { ...s.notes }; if (v) notes[ls.id] = v; else delete notes[ls.id]; return { ...s, notes }; }); }} />
         )}
         {ls.def && <div className="defbox"><b>Interview definition</b><p>{ls.def}</p></div>}
         {hs.length > 2 && (

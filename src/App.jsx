@@ -134,7 +134,7 @@ export default function App() {
         <button type="button" className="bm-btn" onClick={() => setBmOpen(true)} aria-label={`Bookmarks (${bookmarks.length})`}>
           ☆{bookmarks.length > 0 && <span>{bookmarks.length}</span>}
         </button>
-        <button type="button" className="guides-btn" onClick={() => setGuidesOpen(true)} aria-label="Guides kholo">
+        <button type="button" className="guides-btn" onClick={() => setGuidesOpen(true)} aria-label="Open guides">
           📚 <span>Guides</span>
         </button>
       </div>

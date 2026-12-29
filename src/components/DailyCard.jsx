@@ -1,8 +1,10 @@
 import { GOAL, useActivity } from '../lib/activity.js';
+import { tr, useLang } from '../lib/lang.js';
 import { taskKey } from '../lib/game.js';
 
 // Upar ka card: streak, aaj ka target, aur "wahin se padho" button.
 export default function DailyCard({ track, stats, checks, onResume, onFlashcards }) {
+  useLang();
   const act = useActivity();
   const saved = act.last[track.id];
 
@@ -39,7 +41,7 @@ export default function DailyCard({ track, stats, checks, onResume, onFlashcards
       </div>
       <div className="bar"><i style={{ width: `${goalPct}%` }} /></div>
       {act.today < GOAL && (
-        <div className="muted daily-hint">Roz {GOAL} cheezein karo (ek section padho, topic tick, flashcard ya guide chapter) to streak chalti rahegi.</div>
+        <div className="muted daily-hint">{tr(`Do ${GOAL} things every day (read a section, tick a topic, review a flashcard or finish a guide chapter) to keep your streak going.`, `Roz ${GOAL} cheezein karo (ek section padho, topic tick, flashcard ya guide chapter) to streak chalti rahegi.`)}</div>
       )}
       <div className="daily-actions">
         {target ? (

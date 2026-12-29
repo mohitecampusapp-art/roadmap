@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { tr } from '../lib/lang.js';
 import { Inline } from '../lib/Md.jsx';
 import { logActivity } from '../lib/activity.js';
 import { record } from '../lib/quizstats.js';
@@ -132,7 +133,7 @@ export default function Flashcards({ track, onClose, focus }) {
               ) : (
                 <button type="button" className="fc-show" onClick={() => setShow(true)}>Show answer</button>
               )}
-              <div className="muted fc-left">{queue.length} cards baaki</div>
+              <div className="muted fc-left">{queue.length} {tr('cards left', 'cards baaki')}</div>
             </div>
           ) : (
             <div className="fc-card">

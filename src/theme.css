@@ -1606,3 +1606,12 @@ html body .rpn{position:absolute;transform:translateX(-50%);width:min(46%,300px)
 @media (prefers-reduced-motion:no-preference){.rpn.now .rpn-dot{animation:rpnp 2s ease-in-out infinite}@keyframes rpnp{50%{box-shadow:0 0 0 10px transparent}}}
 .rpn-card{padding:12px 14px;text-align:center}
 html body .rpn{z-index:1}
+
+.lang-sw{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+html body .lang-sw button{min-height:36px;padding:0 12px;border:0!important;border-radius:8px;background:transparent!important;color:var(--text);font:700 .8rem var(--font-h);cursor:pointer;width:auto!important}
+html body .lang-sw button.on{background:var(--accent)!important;color:var(--on-accent)!important}
+html body .sb .lang-sw{width:100%}
+html body .sb .lang-sw button{flex:1;justify-content:center;padding:0 6px!important}
+.sb.col .lang-sw{display:none}
+@media (max-width:520px){.lp-actions .lang-sw button{padding:0 8px;font-size:.72rem}}
+@media (max-width:720px){.lp-actions .lp-lang{display:none}}

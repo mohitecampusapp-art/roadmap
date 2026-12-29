@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { tr } from './lang.js';
 
 // SVG diagrams for guides: flow (boxes and arrows), seq (sequence), bar, line, ring (consistent hashing).
 // Spec JSON `% {...}` line se aata hai (Md.jsx). Flow nodes: [id, label, x, y, kind, w, h]; edges: [from, to, label, opts]
@@ -229,7 +230,7 @@ export default function Diagram({ spec }) {
     <figure className="dg">
       {spec.title && <figcaption>{spec.title}</figcaption>}
       <div className="dg-scroll">{body}</div>
-      {(spec.t === "seq" || !spec.t) && <p className="dg-hint">← side me swipe karo →</p>}
+      {(spec.t === "seq" || !spec.t) && <p className="dg-hint">{tr('← swipe sideways →', '← side me swipe karo →')}</p>}
       {spec.note && <p className="dg-note">{spec.note}</p>}
     </figure>
   );

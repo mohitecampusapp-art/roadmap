@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { tr } from '../lib/lang.js';
 import { pushHistory } from '../lib/history.js';
 import { useLang } from '../lib/readtools.js';
 import { guides, topicGuides } from '../data/deep/index.js';
@@ -158,7 +159,7 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
           <div className="dsa-hero">
             <span className="dsa-eyebrow">{g ? 'GUIDE' : 'GUIDES A TO Z'}</span>
             <h3 className="drawer-title">{g ? <><GuideIcon id={openId} size={26} /> {g.title}</> : 'Guides: A to Z'}</h3>
-            <p>{g ? `Chapter ${cur + 1} of ${g.chapters.length}` : 'Ek chapter chuno aur kitaab ki tarah padho.'}</p>
+            <p>{g ? `Chapter ${cur + 1} of ${g.chapters.length}` : tr('Pick a chapter and read it like a book.', 'Ek chapter chuno aur kitaab ki tarah padho.')}</p>
           </div>
           {!g && (
           <ul className="dsa-stats">
@@ -178,19 +179,19 @@ export default function GuidesPanel({ trackId, done, onToggle, onClose, startId,
           <div className="glist">
             {lastGuide && guides[lastGuide.id] && !q && (
               <button type="button" className="resume" onClick={() => open(lastGuide.id, lastGuide.cur)}>
-                ▶ Wahin se padho: {guides[lastGuide.id].title}, {guides[lastGuide.id].chapters[Math.min(lastGuide.cur, guides[lastGuide.id].chapters.length - 1)].title}
+                ▶ {tr('Resume:', 'Wahin se padho:')} {guides[lastGuide.id].title}, {guides[lastGuide.id].chapters[Math.min(lastGuide.cur, guides[lastGuide.id].chapters.length - 1)].title}
               </button>
             )}
             <input type="search" className="gsearch" placeholder="🔍 Search guides (SQL, Python...)" value={q} onChange={(e) => setQ(e.target.value)} />
             {mine.filter(match).length > 0 && (
               <>
-                <h4 className="gsec">Is track ke liye</h4>
+                <h4 className="gsec">{tr('For this track', 'Is track ke liye')}</h4>
                 {mine.filter(match).map((id) => <Card key={id} id={id} />)}
               </>
             )}
             {others.filter(match).length > 0 && (
               <>
-                <h4 className="gsec">Baaki sab guides</h4>
+                <h4 className="gsec">{tr('All other guides', 'Baaki sab guides')}</h4>
                 {others.filter(match).map((id) => <Card key={id} id={id} />)}
               </>
             )}

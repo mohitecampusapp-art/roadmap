@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { toggleTheme, usePrefs } from '../lib/prefs.js';
+import LangSwitch from './LangSwitch.jsx';
 
 const P = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
 const I = {
@@ -43,6 +44,7 @@ export default function Sidebar({ id, trackIds, lastTrack, onGo, onGuides, onSea
         ))}
       </nav>
       <div className="sb-foot">
+        <LangSwitch />
         <button type="button" onClick={onBookmarks} title="Bookmarks">{I.mark}<span>Bookmarks</span></button>
         <button type="button" onClick={toggleTheme} title="Toggle theme">{I.theme}<span>Theme</span></button>
         <button type="button" onClick={() => set(!col)} title={col ? 'Expand' : 'Collapse'} aria-label={col ? 'Expand sidebar' : 'Collapse sidebar'} className="sb-col">{I.collapse}<span>Collapse</span></button>
