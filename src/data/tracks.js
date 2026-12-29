@@ -1,3 +1,4 @@
+import { localizeFull } from './en/localize.js';
 import fdePhases from './fde.json';
 import sdePhases from './sde.json';
 import dsPhases from './ds.json';
@@ -10,7 +11,7 @@ import fdeResearch from './research-fde.html?raw';
 import sdeResearch from './research-sde.html?raw';
 
 // Har track ki saari jankari yahin hai. Naya track jodna ho to yahan ek object badhao.
-export const tracks = [
+export const tracks = localizeFull([
   {
     id: 'fde',
     label: 'FDE',
@@ -194,6 +195,6 @@ export const tracks = [
     goalbox: { title: '🎯 Goal: AI / GenAI Engineer', text: 'Titles: AI Engineer, GenAI Engineer, LLM Application Developer, Applied AI Engineer. Engineering base + RAG + evals + deploy.' },
     footer: 'Demo nahi, measured aur deployed system banao. Numbers dikhao.',
   },
-];
+]);
 
 export const getTrack = (id) => tracks.find((t) => t.id === id) ?? tracks[0];

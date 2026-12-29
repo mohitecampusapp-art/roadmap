@@ -1615,3 +1615,18 @@ html body .sb .lang-sw button{flex:1;justify-content:center;padding:0 6px!import
 .sb.col .lang-sw{display:none}
 @media (max-width:520px){.lp-actions .lang-sw button{padding:0 8px;font-size:.72rem}}
 @media (max-width:720px){.lp-actions .lp-lang{display:none}}
+
+/* floating language button */
+.lang-fab{position:fixed;right:14px;bottom:84px;z-index:90;display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card,var(--bg));box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer;font:800 .75rem var(--font-h)}
+.lang-fab span{min-width:34px;min-height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;color:var(--text)}
+.lang-fab span.on{background:var(--accent);color:var(--on-accent)}
+@media (min-width:1024px){.lang-fab{bottom:20px;right:20px}}
+html body .lang-fab{gap:8px;padding:6px 12px 6px 8px;align-items:center;color:var(--text)}
+.lang-fab .lf-track{width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.lang-fab .lf-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.lang-fab.on .lf-track{background:var(--accent)}
+.lang-fab.on .lf-knob{transform:translateX(16px)}
+.lang-fab .lf-label{font:800 .78rem var(--font-h);min-width:58px;text-align:left}
+html body .lang-fab{z-index:100000;bottom:16px}
+@media (max-width:1023px){html body .lang-fab{bottom:76px}}
+body:has(.drawer-wrap) .lang-fab,body:has(.ac) .lang-fab{bottom:16px}

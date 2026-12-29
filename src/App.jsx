@@ -9,6 +9,7 @@ const ProfilePage = lazy(() => import('./components/ProfilePage.jsx'));
 const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'));
 import BottomNav from './components/BottomNav.jsx';
 import Sidebar from './components/Sidebar.jsx';
+import LangFab from './components/LangFab.jsx';
 import Home from './components/Home.jsx';
 const TrackRoute = lazy(() => import('./components/TrackRoute.jsx'));
 import { useBookmarks } from './lib/bookmarks.js';
@@ -148,6 +149,7 @@ export default function App() {
       )}
       <HighlightBar />
       <BottomNav id={id} trackIds={tracks.map((t) => t.id)} lastTrack={lastTrack} onGo={(p) => setId(p)} onGuides={() => setGuidesOpen(true)} />
+      <LangFab />
       <Sidebar id={id} trackIds={tracks.map((t) => t.id)} lastTrack={lastTrack} onGo={(p) => setId(p)} onGuides={() => setGuidesOpen(true)} onSearch={() => setPalette(true)} onBookmarks={() => setBmOpen(true)} />
       {palette && <CommandPalette onClose={() => setPalette(false)} onGo={(p, jump) => { setId(p); if (jump) setStartJump({ ...jump, n: Date.now() }); }} />}
       {bmOpen && <BookmarksPanel onOpen={openBookmark} onClose={() => setBmOpen(false)} />}
